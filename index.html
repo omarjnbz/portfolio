@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f8f6f2">
@@ -253,7 +254,7 @@ html{-webkit-tap-highlight-color:transparent}
 .cur{position:fixed;left:0;top:0;z-index:120;pointer-events:none;will-change:transform}
 .cur__in{display:block;padding:.6rem .85rem;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--soft)}
 .cur.on .cur__in{transform:translate(-50%,-50%) scale(1)}
-body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
+body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper);color:var(--ink)}
 @media (hover:none){.cur{display:none}}
 
 /* ─── the page of one piece, on paper. Its name huge on the left; under it one row:
@@ -342,6 +343,16 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
 .sheet__close{position:fixed;top:.75rem;right:var(--gutter);z-index:3;text-transform:uppercase;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;color:var(--paper);background:var(--ink);border:0;padding:.55rem .8rem;cursor:pointer}
 .sheet__close:hover{opacity:.8}
 .sheet__close:focus:not(:focus-visible){outline:none}
+/* a picture opened large, over the page it belongs to */
+.zoom{position:fixed;inset:0;z-index:6;background:rgba(5,5,5,.94);cursor:zoom-out}
+.zoom[hidden]{display:none}
+.zoom__pan{position:absolute;inset:0;display:flex;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:58px clamp(16px,3vw,56px) 46px}
+.zoom__pan img{display:block;flex:none;max-width:none;margin:auto;background:var(--frame);will-change:transform}
+.zoom__cap{position:absolute;left:var(--gutter);right:var(--gutter);bottom:.95rem;margin:0;color:rgba(248,246,242,.6);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zoom__cap b{font-weight:400;color:var(--paper)}
+.zoom__close{position:absolute;top:.75rem;right:var(--gutter);text-transform:uppercase;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;color:var(--ink);background:var(--paper);border:0;padding:.55rem .8rem;cursor:pointer}
+.zoom__close:hover{opacity:.8}
+.fr__box[data-zoom]{cursor:zoom-in}
 .fly{position:fixed;z-index:101;background:var(--ink);padding:0;pointer-events:none;will-change:transform;overflow:hidden}
 .fly img{position:absolute;left:3.9%;top:5.1%;width:92.2%;height:89.8%;object-fit:cover;object-position:top}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -484,7 +495,6 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
       <div class="pj__body g12">
         <div class="frs" data-s-frames></div>
         <aside class="pj__aside" data-s-aside aria-label="Details">
-          <div><p class="tagc">Credits</p><dl class="cred__list"><dt>Design</dt><dd>Omar</dd><dt>Development</dt><dd>Omar</dd></dl></div>
           <div><p class="tagc">Built with</p><dl class="cred__list" data-s-spec></dl></div>
           <div><p class="tagc">What it does</p><ul class="cred__rows" data-s-rows></ul></div>
         </aside>
@@ -494,6 +504,11 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
   </div>
   <p class="sheet__crumb"><button type="button" data-s-back>Work</button><b data-s-crumb></b></p>
   <button class="sheet__close" type="button" data-s-close>Close_Esc</button>
+  <div class="zoom" data-zoom-view hidden role="dialog" aria-modal="true" aria-label="The picture, large">
+    <div class="zoom__pan" data-zoom-pan><img data-zoom-img alt=""></div>
+    <p class="zoom__cap mono" data-zoom-cap></p>
+    <button class="zoom__close" type="button" data-zoom-close>Close_Esc</button>
+  </div>
 </div>
 
 <script src="vendor/gsap.min.js"></script>
@@ -513,11 +528,11 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
   /* ── the work, in the order it passes. shots: picture, its short name, its
      title, its sentence, and its shape when it is not 16 by 10 ── */
   var WORK = [
-    { id: "hero_damsted", sum: "The same firm as an editorial site, with an AI guide", group: "Web", name: "DAMST · Editorial", cat: "New work_AI guide", url: "https://damst-editorial.vercel.app/", loop: true,
+    { id: "hero_damsted", sum: "The same firm as an editorial site, with a guide that takes you there", group: "Web", name: "DAMST · Editorial", cat: "New work_Editorial site", url: "https://damst-editorial.vercel.app/", loop: true,
       cap: "Scroll, and the site scrolls with you",
       scrub: { main: ["img/loop/hero_damsted_s.mp4", 10.3], tour: ["img/walk/hero_damsted_tour.mp4", 29] },
       loopn: "Film", loopt: "The whole site, in one scroll", loopp: "The live site from its first screen to its last. With a pointer, it moves as you scroll",
-      line: "The same firm as an editorial site. Its AI guide answers from the firm's own material, moves the page to what you asked about, and takes your enquiry",
+      line: "The same firm as an editorial site. Its guide answers from the firm's own material, moves the page to what you asked about, and takes your enquiry",
       shots: [
         ["damst/ed-ai-show", "Guide", "Ask, and the page goes there", "“Warehouses in Paraná”: the guide answers from the firm's material and moves the page to Industrial"],
         ["damst/ed-ai-brief", "Enquiry", "It takes the enquiry for you", "“I want to talk to a broker”: it asks for a name and a way to reach you and fills in the form. Nothing is sent until you press"],
@@ -525,10 +540,10 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
         ["damst/ed-markets", "Markets", "From the capital to the coast", "The five markets, one view at a time"]
       ],
       does: ["Ask in one line, from any page", "The guide answers from the firm's own material and nothing else", "Ask about a market and the page moves there", "It takes your enquiry and fills in the form; nothing is sent until you press", "Prices go to a broker, your own case to an adviser"],
-      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["AI", "A guide that reads the firm's material and moves the page"], ["Hosting", "Vercel"]] },
-    { id: "hero_damst", sum: "A real estate site told as one day, with an AI that moves the page", group: "Web", name: "DAMST · One Sun", cat: "New work_AI runs the site", url: "https://damst-one-sun.vercel.app/", loop: true,
-      cap: "The AI raises a 14-storey office, floor by floor",
-      line: "A real estate site told as one day under one sun, with an AI guide that answers by moving the page: it flies you there, sets the light, and raises the building you describe",
+      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["Hosting", "Vercel"]] },
+    { id: "hero_damst", sum: "A real estate site told as one day, with a guide that moves the page", group: "Web", name: "DAMST · One Sun", cat: "New work_Interactive 3D", url: "https://damst-one-sun.vercel.app/", loop: true,
+      cap: "A 14-storey office rises, floor by floor",
+      line: "A real estate site told as one day under one sun, with a guide that answers by moving the page: it flies you there, sets the light, and raises the building you describe",
       loopn: "Live", loopt: "Ask for a building, and it builds it", loopp: "The question, then a 14-storey office with shops rising on the empty plot. Recorded on the live site",
       shots: [
         ["damst/sun-ask", "Ask", "One line, and no chat window", "Press / and ask. The sun is the agent: it answers by moving the scene, with a caption for the words"],
@@ -536,8 +551,8 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
         ["damst/sun-show", "Show", "It takes you there", "“Warehouses near Curitiba” flies to industrial and logistics and opens what the firm does there"],
         ["damst/sun-light", "Light", "It studies the light", "Ask about a west-facing balcony at 5 pm in June: it sets the clock and the calendar, turns the camera to that side, and reads out the real sun data"]
       ],
-      does: ["Ask in one line: the AI answers by moving the scene, not by chatting", "It builds what you describe, floor by floor, on the empty plot", "It flies to a market or a place and circles it in light", "It sets the clock and the calendar to study the light, with computed sun data", "It takes an enquiry as a conversation; nothing is sent until the visitor presses", "It talks: live speech in and out, with the same tools", "It can use eight tools and nothing else, and its facts are the firm's own brief"],
-      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["3D", "Three.js, every scene generated in code"], ["AI", "A language model limited to eight tools"], ["Voice", "Live speech to speech over WebRTC"], ["Fallback", "A rule-based guide in the browser, so it never goes quiet"], ["Hosting", "Vercel"]] },
+      does: ["Ask in one line: the site answers by moving the scene, not by chatting", "It builds what you describe, floor by floor, on the empty plot", "It flies to a market or a place and circles it in light", "It sets the clock and the calendar to study the light, with computed sun data", "It takes an enquiry as a conversation; nothing is sent until the visitor presses", "It talks: live speech in and out, with the same tools", "It can use eight tools and nothing else, and its facts are the firm's own brief"],
+      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["3D", "Three.js, every scene generated in code"], ["Voice", "Live speech to speech over WebRTC"], ["Fallback", "A rule-based guide in the browser, so it never goes quiet"], ["Hosting", "Vercel"]] },
     { id: "hero_kash", sum: "A DJ press kit with records you can play", group: "Web", name: "KAS5H", cat: "Concept_Press kit", url: "https://kas5h.vercel.app/", loop: true,
       line: "A press kit for a Delhi selector with two aliases: the sets as records you can play, two characters on one page, and every link a promoter needs",
       loopn: "Live", loopt: "The site, playing", loopp: "A silent loop of the live site",
@@ -574,8 +589,10 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
         ["tools/ivr2-checks", "Three reviewers", "Checked before a client hears it", "Wiring, test calls and the script are each reviewed, and a failure keeps the flow from reaching the client"]
       ],
       does: ["Studio: write a prompt, tag its delivery, voice it with any of three providers, add background music", "Flow Builder: IVR and OBD calls as flows you draw, import or describe", "A Copilot on every page: say the change in plain words and it edits the flow", "A simulator that plays the call on a handset, with test callers", "Three reviewers before a client hears it: wiring, test calls and the script", "One bundle to ship: the voiced audio, the flow file, the PDF and the sign-off", "Analysis agents that read the daily numbers and say which prompt to fix first"],
-      tech: [["Front end", "React, Vite, Tailwind"], ["Server", "Node, Express"], ["AI", "Claude and the Claude Agent SDK"], ["Voice", "Three text-to-speech engines"]] },
-    { id: "pulse", sum: "A status dashboard you can read in a minute", group: "Tools", name: "Tracker", cat: "Tool_Status dashboard", where: "Private_Shown on demo data",
+      tech: [["Front end", "React, Vite, Tailwind"], ["Server", "Node, Express"], ["Voice", "Three text-to-speech engines"]] },
+    { id: "pulse", sum: "A status dashboard you can read in a minute", group: "Tools", name: "Tracker", cat: "Tool_Status dashboard", where: "Private_Shown on demo data", loop: true,
+      cap: "The dashboard, feature by feature",
+      loopn: "Film", loopt: "The whole app in about a minute", loopp: "Recorded in the running app on demo data. The picture moves in on each part as it is used: the four numbers, the tasks behind a number, the floating bar, the road to go-live, one account and where it is stuck, the checklist, the guide, and the dark theme",
       line: "A status dashboard built around its interface: four numbers, colour only where it means something, one floating bar for the whole app, and every figure opens what it counts",
       shots: [
         ["tools/pulse-brief", "Brief", "For anyone with a minute", "Four number tiles, then every account grouped by status with its go-live, phase, open work and blocker"],
@@ -747,11 +764,12 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
   }, { rootMargin: "25% 0px", threshold: .01 }) : null;
   WORK.forEach(function (it, i) {
     it.n = i + 1; it.shots = it.shots || [];
+    it.slug = it.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (it.group !== grp) {
       grp = it.group;
       if (CHAP[grp]) { var c = document.createElement("div"); c.className = "chap" + (CHAP[grp][1] ? " chap--big" : ""); c.innerHTML = '<p class="mono dim">' + CHAP[grp][0] + "</p>" + (CHAP[grp][1] ? "<h2>" + CHAP[grp][1] + "</h2>" : ""); pieces.appendChild(c); }
     }
-    var art = document.createElement("article"), href = it.url || "#", stack = !it.panel && !it.loop && it.shots.length > 1, sc = !!it.scrub && scrubOK();
+    var art = document.createElement("article"), href = "/work/" + it.slug, stack = !it.panel && !it.loop && it.shots.length > 1, sc = !!it.scrub && scrubOK();
     art.className = "show"; art.dataset.id = it.id; art._it = it; art._k = 0;
     art.innerHTML = '<div class="show__l"><h3 class="show__name">' + it.name + '</h3><p class="show__cat mono dim">' + it.cat + "</p></div>" +
       '<a class="show__frame" href="' + href + '" aria-label="' + it.name + ", " + it.cat.replace(/_/g, ", ") + '. Show the details"><div class="show__box" data-flip><div class="scr' + (stack ? " scr--stack" : "") + '">' +
@@ -762,8 +780,8 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
     var frame = art.querySelector(".show__frame"), v = art.querySelector("video");
     [frame, art.querySelector(".show__view")].forEach(function (a) {
       a.addEventListener("click", function (e) {
-        if (it.url && (e.metaKey || e.ctrlKey || e.shiftKey || e.button)) return;
-        e.preventDefault(); openSheet(it, art);
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault(); visit(it, art);
       });
     });
     if (v && sc) {
@@ -864,7 +882,7 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
     c.addEventListener("click", function (e) {
       /* a card may carry a way into the piece it speaks of */
       var go = e.target.closest && e.target.closest("[data-go]");
-      if (go) { var it = WORK.filter(function (w) { return w.id === go.dataset.go; })[0]; if (it && svcOn === k) return openSheet(it, c); }
+      if (go) { var it = WORK.filter(function (w) { return w.id === go.dataset.go; })[0]; if (it && svcOn === k) return visit(it, c); }
       pickSvc(svcOn === k ? (k + 1) % SVC.length : k);
     });
     deck.appendChild(c); cards.push(c);
@@ -896,7 +914,7 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
   addEventListener("resize", function () { layDeck(0); });
 
   /* ── the bridge: a small picture changes among the giant words; it opens the first piece ── */
-  var CHIP = [["damst/sun-build", "AI builds"], ["tools/pulse-brief", "Dashboard"], ["tools/ivr2-canvas", "Flow builder"], ["damst/ed-ai-show", "AI guide"], ["tools/sputnik-clipboard", "Mac app"]];
+  var CHIP = [["damst/sun-build", "Built as you ask"], ["tools/pulse-brief", "Dashboard"], ["tools/ivr2-canvas", "Flow builder"], ["damst/ed-ai-show", "Guide"], ["tools/sputnik-clipboard", "Mac app"]];
   var chip = document.querySelector("[data-chip]"), chipLabel = document.querySelector("[data-chip-label]"), chipOn = 0;
   CHIP.forEach(function (c, k) { var im = document.createElement("img"); im.src = img(c[0], true); im.alt = ""; im.loading = "lazy"; if (!k) im.className = "on"; chip.appendChild(im); });
   chipLabel.textContent = CHIP[0][1];
@@ -907,7 +925,7 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
   var bridgeA = document.querySelector("[data-bridge]");
   bridgeA.addEventListener("click", function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); openSheet(WORK[0], bridgeA);
+    e.preventDefault(); visit(WORK[0], bridgeA);
   });
 
   /* ── the page of one piece ──
@@ -921,7 +939,7 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
      words. The first frame leads; the ones after it take the right and the left in turn */
   function fr(n, name, inner, title, text, o) {
     o = o || {};
-    var open = o.href ? '<a class="fr__box" href="' + o.href + '" target="_blank" rel="noopener" aria-label="' + (o.label || title || name) + '">' : '<div class="fr__box' + (o.cls || "") + '"' + (o.attr || "") + ">";
+    var open = o.href ? '<a class="fr__box" href="' + o.href + '"' + (o.zoom ? " data-zoom" : ' target="_blank" rel="noopener"') + ' aria-label="' + (o.label || title || name) + '">' : '<div class="fr__box' + (o.cls || "") + '"' + (o.attr || "") + ">";
     var words = '<span class="mono dim">' + two(n) + "_" + name + (o.sub || "") + "</span>" + (title ? '<b class="fr__t">' + title + '</b><span class="fr__x">' + text + "</span>" : "") + (o.side || "");
     var pic = open + '<div class="scr" style="aspect-ratio:' + (o.r || 1.6) + '">' + inner + "</div>" + (o.href ? "</a>" : "</div>");
     /* the first frame is a stage of its own: the picture, and its words under it once it has arrived */
@@ -945,7 +963,7 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
         after: tour ? '<div class="tour"><div class="tour__bar"><i data-tour-fill></i></div><p class="mono dim"><span>Keep scrolling</span><span data-tour-t>00:00/' + mmss(it.scrub.tour[1]) + "</span></p></div>" : "" });
     }
     it.shots.forEach(function (s) {
-      add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">', s[2], s[3], { r: s[4], href: img(s[0]), label: s[1] + ", opens full size" });
+      add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">', s[2], s[3], { r: s[4], href: img(s[0]), zoom: true, label: s[1] + ", opens large" });
     });
     if (!n) add("Home", '<img src="' + img(it.id, touch) + '" alt="' + it.name + '" loading="lazy">', "The first screen", "As it opens on the live site", { href: it.url, label: it.name + ", opens the live site" });
     if (W) add("Walk-through", '<video muted loop playsinline preload="none" poster="img/walk/' + it.id + '.jpg" data-src="img/walk/' + it.id + '.mp4" data-walk-vid aria-label="A walk through the live site"></video>',
@@ -1101,7 +1119,7 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
         scrollTrigger: { scroller: sScroll, trigger: b.closest(".fr"), start: "top 98%", end: "top 52%", scrub: .5 } }));
     });
   }
-  q("[data-s-next]").addEventListener("click", function () { swapTo(WORK[sIt.n % WORK.length]); });
+  q("[data-s-next]").addEventListener("click", function () { if (!sOpen || sBusy) return; var nx = WORK[sIt.n % WORK.length]; put(nx, false); swapTo(nx); });
   function kick() { [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { var r = v.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > 0 && !v._held) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }); }
   function flyBox(it, r) {
     var f = document.createElement("div"), p = picOf(it); f.className = "fly";
@@ -1109,12 +1127,24 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
     f.style.left = r.left + "px"; f.style.top = r.top + "px"; f.style.width = r.width + "px"; f.style.height = r.height + "px";
     document.body.appendChild(f); return f;
   }
-  function openSheet(it, card) {
+  function openSheet(it, card, instant) {
     if (sBusy || sOpen) return;
     sCard = card; sBusy = true;
     fill(it);
     sheet.hidden = false; sScroll.scrollTop = 0;
     document.documentElement.style.overflow = "hidden"; document.body.classList.add("sheet-open");
+    if (instant) {
+      /* reached by its own address: the page is simply there, measured once the type is in,
+         and the work column under it waits at this piece */
+      var went = false, land = function () {
+        if (went) return; went = true;
+        var r = card.getBoundingClientRect(); scrollTo(0, Math.max(0, scrollY + r.top - innerHeight * .2));
+        sheetMotion(); sBusy = false; sOpen = true; kick();
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(land, land);
+      setTimeout(land, 1200);
+      return;
+    }
     sheetMotion();
     var first = framesEl.querySelector(".fr__box"), done = function () { first.style.visibility = ""; sBusy = false; sOpen = true; q("[data-s-close]").focus({ preventScroll: true }); kick(); };
     if (!hasGsap) return done();
@@ -1182,9 +1212,104 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
       .to(".sheet__bg", { opacity: 0, duration: .25 * d, ease: "power2.in" }, .15 * d)
       .set([".pj", ".sheet__close", ".sheet__crumb"], { opacity: 1 });
   }
-  q("[data-s-close]").addEventListener("click", function () { closeSheet(); });
-  q("[data-s-back]").addEventListener("click", function () { closeSheet(); });
-  addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  q("[data-s-close]").addEventListener("click", function () { leave(); });
+  q("[data-s-back]").addEventListener("click", function () { leave(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") leave(); });
+
+  /* ── a picture opened large ──
+     It grows out of its frame over the page it belongs to and never leaves that page:
+     the button, Esc, a press anywhere or the browser's Back puts it away. On an upright
+     phone it stands as tall as the screen allows and is slid across */
+  var zEl = q("[data-zoom-view]"), zPan = q("[data-zoom-pan]"), zImg = q("[data-zoom-img]"), zCap = q("[data-zoom-cap]"), zClose = q("[data-zoom-close]");
+  var zOn = false, zFrom = null, zAr = 1.6;
+  function zFit() {
+    var W = zEl.clientWidth, H = zEl.clientHeight, tall = W < 760 && H > W, room = H - 58 - 46, side = Math.max(16, Math.min(56, W * .03));
+    var h = tall ? room * .84 : Math.min(room, (W - side * 2) / zAr, 1760 / zAr);
+    zImg.style.height = Math.round(h) + "px"; zImg.style.width = Math.round(h * zAr) + "px";
+    return tall;
+  }
+  function zTag(word) { var c = document.querySelector(".cur__in"); if (c) c.textContent = word; document.body.classList.toggle("zoomed", word === "Close"); }
+  function zRect(a) { return (a.querySelector(".scr") || a).getBoundingClientRect(); }
+  function zoomOn(a) {
+    if (zOn || sBusy || !sOpen) return;
+    var th = a.querySelector("img"), figure = a.closest(".fr"), n = figure.querySelector(".mono"), t = figure.querySelector(".fr__t");
+    zOn = true; zFrom = a; zTag("Close");
+    zAr = th && th.naturalWidth ? th.naturalWidth / th.naturalHeight : zRect(a).width / zRect(a).height;
+    zImg.src = th.currentSrc || th.src; zImg.alt = th.alt;
+    var big = new Image(); big.onload = function () { if (zOn && zFrom === a) zImg.src = big.src; }; big.src = a.getAttribute("href");
+    zEl.hidden = false;
+    var tall = zFit(); zPan.scrollLeft = 0; zPan.scrollTop = 0;
+    zCap.innerHTML = (n ? n.textContent : "") + (t ? " · <b>" + t.textContent + "</b>" : "") + (tall ? " · Slide across" : "");
+    try { var st = history.state || {}; history.pushState({ p: st.p || null, home: !!st.home, zoom: 1 }, ""); } catch (e) {}
+    zClose.focus({ preventScroll: true });
+    if (!animate) return;
+    var f = zRect(a), to = zImg.getBoundingClientRect();
+    zPan.style.overflow = "hidden";
+    gsap.killTweensOf([zEl, zImg, zCap, zClose]);
+    gsap.fromTo(zEl, { backgroundColor: "rgba(5,5,5,0)" }, { backgroundColor: "rgba(5,5,5,.94)", duration: .35, ease: "power2.out" });
+    gsap.fromTo(zImg, { x: f.left - to.left, y: f.top - to.top, scaleX: f.width / to.width, scaleY: f.height / to.height, transformOrigin: "0 0" },
+      { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .6, ease: "expo.out", onComplete: function () { zPan.style.overflow = ""; } });
+    gsap.fromTo([zCap, zClose], { opacity: 0 }, { opacity: 1, duration: .3, delay: .22 });
+  }
+  function zoomOff() {
+    if (!zOn) return; zOn = false; zTag("Enlarge");
+    var a = zFrom, end = function () {
+      zEl.hidden = true; zImg.removeAttribute("src"); zPan.style.overflow = "";
+      if (hasGsap) { gsap.set(zImg, { clearProps: "transform" }); gsap.set([zCap, zClose], { clearProps: "opacity" }); gsap.set(zEl, { clearProps: "backgroundColor" }); }
+      if (a && a.isConnected && a.focus) a.focus({ preventScroll: true });
+    };
+    if (!animate || !a || !a.isConnected) return end();
+    var f = zRect(a), to = zImg.getBoundingClientRect();
+    zPan.style.overflow = "hidden";
+    gsap.killTweensOf([zEl, zImg, zCap, zClose]);
+    gsap.to([zCap, zClose], { opacity: 0, duration: .15 });
+    gsap.to(zEl, { backgroundColor: "rgba(5,5,5,0)", duration: .36, ease: "power2.in" });
+    gsap.to(zImg, { x: "+=" + (f.left - to.left), y: "+=" + (f.top - to.top), scaleX: f.width / to.width * (gsap.getProperty(zImg, "scaleX") || 1), scaleY: f.height / to.height * (gsap.getProperty(zImg, "scaleY") || 1), transformOrigin: "0 0", duration: .42, ease: "power3.inOut", onComplete: end });
+  }
+  function unzoom() { if (history.state && history.state.zoom) history.back(); else zoomOff(); }
+  framesEl.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-zoom]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); zoomOn(a);
+  });
+  zEl.addEventListener("click", function () { unzoom(); });
+  addEventListener("resize", function () { if (zOn) zFit(); });
+
+  /* ── every piece has its own address: /work/its-name ──
+     Opening a piece puts its address in the bar, so it can be sent to someone and the
+     browser's Back closes it. Next moves on to the next address. An address opened
+     directly shows that piece at once, over the work column */
+  var HOME = /^\/work\//.test(location.pathname) ? "/" : location.pathname + location.search, HOMET = document.title;
+  function slugNow() { var m = location.pathname.match(/^\/work\/([a-z0-9-]+)\/?$/); return m ? m[1] : null; }
+  function bySlug(g) { for (var i = 0; g && i < WORK.length; i++) if (WORK[i].slug === g) return WORK[i]; return null; }
+  function cardOf(it) { return pieces.querySelector('[data-id="' + it.id + '"]'); }
+  function named(it) { document.title = it ? it.name + " · " + HOMET : HOMET; }
+  function put(it, home) { try { history.pushState({ p: it ? it.slug : null, home: !!home }, "", it ? "/work/" + it.slug : HOME); } catch (e) {} named(it); }
+  function visit(it, card) { if (sBusy || sOpen) return; put(it, true); openSheet(it, card); }
+  function leave() {
+    if (zOn) return unzoom();
+    if (!sOpen || sBusy) return;
+    if (history.state && history.state.home) history.back(); else { put(null); closeSheet(); }
+  }
+  function sync() {
+    if (sBusy) return setTimeout(sync, 120);
+    if (zOn && !(history.state && history.state.zoom)) zoomOff();
+    var it = bySlug(slugNow());
+    if (it && !sOpen) openSheet(it, cardOf(it));
+    else if (it && sIt !== it) swapTo(it);
+    else if (!it && sOpen) closeSheet();
+    named(it);
+  }
+  addEventListener("popstate", sync);
+  var DEEP = bySlug(slugNow());
+  if (slugNow() && !DEEP) { try { history.replaceState(null, "", "/"); } catch (e) {} }
+  if (DEEP) { try { history.replaceState({ p: DEEP.slug, home: false }, ""); } catch (e) {} named(DEEP); openSheet(DEEP, cardOf(DEEP), true); }
+  /* a link to a place on this page scrolls there, whatever address the page is at */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    var id = a.getAttribute("href"), el = id.length > 1 ? document.querySelector(id) : null; e.preventDefault();
+    if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  });
 
   /* ── clock ── */
   var clockEl = document.querySelector("[data-clock]");
@@ -1250,6 +1375,7 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
       onEnterBack: function () { gsap.to(foot, { opacity: 1, y: 0, duration: .5, overwrite: true }); } });
   }
   (function start() {
+    if (DEEP) { document.body.classList.remove("loading"); setupShows(); requestAnimationFrame(function () { ScrollTrigger.refresh(); find(); }); return; }
     [].slice.call(title.childNodes).forEach(function (c) {
       if (c.nodeType !== 3 || !c.textContent.trim()) return;
       var frag = document.createDocumentFragment();
@@ -1307,8 +1433,8 @@ body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
     var mx = gsap.quickTo(cur, "x", { duration: .32, ease: "power3.out" }), my = gsap.quickTo(cur, "y", { duration: .32, ease: "power3.out" }), over = false;
     addEventListener("pointermove", function (e) {
       mx(e.clientX); my(e.clientY);
-      var t = e.target.closest && e.target.closest(".show__frame, [data-bridge], .fr__box[href], .walk__box"), o = !!t;
-      if (o) cur.firstChild.textContent = t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.classList.contains("fr__box") ? "Open ↗" : "View";
+      var t = e.target.closest && e.target.closest(".show__frame, [data-bridge], .fr__box[href], .walk__box, .zoom"), o = !!t;
+      if (o) cur.firstChild.textContent = t.classList.contains("zoom") ? "Close" : t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.hasAttribute("data-zoom") ? "Enlarge" : t.classList.contains("fr__box") ? "Open ↗" : "View";
       if (o !== over) { over = o; cur.classList.toggle("on", o); }
     }, { passive: true });
   })();

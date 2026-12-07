@@ -16,3 +16,5 @@ everything.html
 build-projects.js
 build-named.js
 icon-mark.svg
+dev-server.js
+.recorders/

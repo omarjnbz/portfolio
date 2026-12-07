@@ -18,3 +18,5 @@ build-projects.js
 icon-mark.svg
 build-named.js
 .named-files.txt
+dev-server.js
+.recorders
