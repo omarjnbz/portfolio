@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f8f6f2">
-<meta name="description" content="Hey, I'm Omar. I build websites, applications and much more with AI. Every piece of work opens the real, live site">
+<meta name="description" content="Hey, I'm Omar. I design and build websites, tools and the AI that runs inside them, from the first screen to the running product">
 <link rel="canonical" href="https://omarjnbz.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omar">
@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://omarjnbz.vercel.app/og.png?v=3">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Omar — Work</title>
+<title>Omar — Design, code and AI</title>
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -33,117 +33,173 @@
 :root{
   --paper:#f8f6f2;
   --ink:#050505;
-  --grey:#8a8a8a;
+  --frame:#141311;
+  --grey:#6b6862;
+  --clay:#b8573a;
   --line:rgba(5,5,5,.12);
+  --fg:var(--ink);
   --f-sans:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
   --f-mono:"Martian Mono",ui-monospace,Menlo,monospace;
   --gutter:clamp(1rem,2vw,2rem);
+  --gap:clamp(1rem,2vw,2rem);
   --ease:cubic-bezier(.16,1,.3,1);
-  --p:125%;
+  --soft:cubic-bezier(.32,.72,0,1);
 }
-body{--fg:var(--ink)}
-body.dark{--fg:var(--paper);--line:rgba(248,246,242,.14)}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--fg);font-family:var(--f-sans);font-size:1rem;line-height:1.4;-webkit-font-smoothing:antialiased;transition:color .5s}
+body{margin:0;background:var(--paper);color:var(--fg);font-family:var(--f-sans);font-size:1rem;line-height:1.4;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.mono{font-variant-numeric:slashed-zero;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;line-height:1.55}
+button{font:inherit;color:inherit}
+.mono{font-variant-numeric:slashed-zero;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.02em;text-transform:uppercase;line-height:1.55}
 .dim{color:var(--grey)}
-
-/* ─── the start: the headline arrives word by word, then the first site rises under it ─── */
-body.loading .hdr{opacity:0}
-/* clipped sideways: the headline starts at 1.5x and must not widen a phone page */
-.stage{--fw:min(640px,44vw,calc((100svh - 26rem) * 1.6));position:relative;overflow-x:clip;padding:0 var(--gutter) clamp(4rem,10vh,7rem)}
-.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(5.5rem,12vh,8rem);min-height:calc(100svh - var(--fw) * .625 - 3rem)}
-.hero__title{margin:0;font-size:clamp(2.6rem,6vw,6.2rem);font-weight:500;line-height:.95;letter-spacing:-.05em;cursor:default;will-change:transform}
-.hero__title .hw{display:inline-block;will-change:transform}
-.hero__credit{margin:auto 0 clamp(.9rem,2vh,1.3rem)}
-/* the mark: a few clay pixels under the headline that keep finding a new shape */
-.mark{--px:7px;position:relative;width:calc(var(--px) * 7);height:calc(var(--px) * 7);margin:clamp(1.6rem,5vh,3rem) auto 0;flex:none}
-.mark i{position:absolute;left:0;top:0;width:var(--px);height:var(--px);background:var(--clay);will-change:transform}
-@media (max-width:560px){.hero__title .hb{display:none}}
-
-/* the dark comes in as a soft edge you scroll through */
-.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--paper) calc(var(--p) - 30%),var(--ink) calc(var(--p) + 22%))}
-.grid{position:fixed;inset:0;z-index:0;pointer-events:none;padding-inline:var(--gutter);display:grid;grid-template-columns:repeat(12,1fr);opacity:.55}
-.grid i{border-left:1px dashed var(--line);transition:border-color .5s}
-.grid i:last-child{border-right:1px dashed var(--line)}
-@media (max-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.grid i:nth-child(n+5){display:none}}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.5rem var(--gap)}
 
 /* ─── header ─── */
-.hdr{position:fixed;left:0;right:0;top:0;z-index:50;overflow-x:clip;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--gutter);font-size:.6rem;transition:opacity .6s}
+body.loading .hdr{opacity:0}
+.hdr{position:fixed;left:0;right:0;top:0;z-index:50;overflow-x:clip;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--gutter);font-size:.64rem;color:var(--ink);transition:opacity .6s var(--soft),color .5s var(--soft)}
+body.dark .hdr{color:var(--paper)}
 .hdr nav{display:flex;gap:clamp(1rem,2.2vw,2.2rem);align-items:center}
 .hdr nav a{position:relative;padding:.15rem 0}
 .hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .hdr nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.hdr .talk{background:var(--fg);color:var(--paper);padding:.25rem .45rem;transition:background .5s,color .5s}
-body.dark .hdr .talk{color:var(--ink)}
+.hdr .talk{background:var(--ink);color:var(--paper);padding:.25rem .45rem;transition:background .5s var(--soft),color .5s var(--soft)}
+body.dark .hdr .talk{background:var(--paper);color:var(--ink)}
 .hdr .talk::after{display:none}
+/* on a phone the work passes right under the bar, so there the bar fades the page out beneath it */
+@media (max-width:760px){.hdr nav a,.hdr .talk{padding-block:.75rem}.hdr .talk{padding-inline:.6rem}.hdr{padding-bottom:1.4rem;background:linear-gradient(var(--paper) 60%,rgba(248,246,242,0))}body.dark .hdr{background:linear-gradient(var(--ink) 60%,rgba(5,5,5,0))}}
 @media (max-width:560px){.hdr nav{gap:.9rem}.hdr nav a[href="#services"]{display:none}}
 
-/* ─── every section is one screen, centred ─── */
 main{position:relative;z-index:1}
-.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5.5rem var(--gutter) 3rem;position:relative}
-.label{margin:0 0 clamp(.9rem,2vh,1.4rem)}
-.big{margin:0;font-size:clamp(2.6rem,6.2vw,6.8rem);font-weight:500;line-height:.95;letter-spacing:-.045em}
+html{-webkit-tap-highlight-color:transparent}
 
-/* water: text is drawn through a moving noise field that calms to nothing */
-.wv{opacity:0}
-[data-w]{display:inline-block}
-/* caption-style highlight: each word of a statement lights up in turn as you scroll */
-.cw{transition:color .25s}
-
-/* roll: on hover each word slides out of its slot and back in, lighting up in reading order */
-.rw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.rw>span{display:inline-block}
-/* the bottom row stays put while the sites pass, then leaves with them */
+/* ─── the start: the headline arrives word by word, then the first piece rises under it ─── */
+/* clipped sideways: the headline starts at 1.5x and must not widen a phone page */
+.stage{--fw:min(640px,44vw,calc((100svh - 26rem) * 1.6));position:relative;overflow-x:clip;padding:0 var(--gutter) clamp(3.5rem,9vh,6rem)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(5.5rem,12vh,8rem);min-height:calc(100svh - var(--fw) * .625 - 3rem)}
+.hero__title{margin:0;font-size:clamp(2.6rem,6vw,6.2rem);font-weight:500;line-height:.95;letter-spacing:-.05em;cursor:default;will-change:transform}
+.hero__title .hw{display:inline-block;will-change:transform}
+.hero__credit{margin:auto 0 clamp(.9rem,2vh,1.3rem)}
+@media (max-width:560px){.hero__title .hb{display:none}}
+/* the mark: a few clay pixels under the headline that keep finding a new shape */
+.mark{--px:7px;position:relative;width:calc(var(--px) * 7);height:calc(var(--px) * 7);margin:clamp(1.6rem,5vh,3rem) auto 0;flex:none}
+.mark i{position:absolute;left:0;top:0;width:var(--px);height:var(--px);background:var(--clay);will-change:transform}
+/* the bottom row stays put while the work passes, then leaves with it */
 .hero__foot{position:fixed;left:var(--gutter);right:var(--gutter);bottom:1.4rem;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 .hero__foot>*{pointer-events:auto}
-.hero__line{margin:0;max-width:17ch;text-align:left;font-family:var(--f-sans);font-size:1rem;font-weight:500;letter-spacing:-.015em;line-height:1.25;text-transform:none}
-/* links, as in the reference: grey words, a dark arrow, the word darkens on hover */
+.hero__line{margin:0;max-width:19ch;text-align:left;font-family:var(--f-sans);font-size:1rem;font-weight:500;letter-spacing:-.015em;line-height:1.25;text-transform:none}
+.rw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.rw>span{display:inline-block}
 .links{display:flex;flex-wrap:wrap;gap:.5rem clamp(1.4rem,2.6vw,2.6rem)}
-.links a{color:var(--grey);transition:color .35s}
-.links a i{font-style:normal;font-family:var(--f-sans);color:var(--fg);margin-left:.3em;font-size:1.35em;font-weight:700;line-height:0;vertical-align:-.05em;transition:color .5s}
+.links a{color:var(--grey);transition:color .35s var(--soft)}
+.links a i{font-style:normal;font-family:var(--f-sans);color:var(--fg);margin-left:.3em;font-size:1.35em;font-weight:700;line-height:0;vertical-align:-.05em}
 .links a:hover{color:var(--fg)}
 @media (max-width:760px){.hero__foot{display:none}}
 
-/* work: one centred column, as on the reference. Each site is a framed silent
-   loop of the real thing, its name on the left and View on the right, and they
-   pass through the middle of the screen one after another */
-.column{padding-top:0}
-.show{display:grid;grid-template-columns:minmax(0,1fr) var(--fw) minmax(0,1fr);align-items:center;column-gap:clamp(1rem,2.6vw,2.6rem);width:100%;margin:0 auto clamp(3rem,8vh,5.5rem)}
-.show__name{grid-row:1;margin:0;justify-self:end;text-align:right;font-size:clamp(1.3rem,2.1vw,2rem);font-weight:500;letter-spacing:-.03em;line-height:1.05;opacity:0;transform:translateY(24%);transition:opacity .6s cubic-bezier(.32,.72,0,1),transform .8s cubic-bezier(.32,.72,0,1)}
-.show__view{grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:.55em;font-size:clamp(1.1rem,1.6vw,1.5rem);font-weight:500;letter-spacing:-.02em;opacity:0;transform:translateY(24%);transition:opacity .6s cubic-bezier(.32,.72,0,1),transform .8s cubic-bezier(.32,.72,0,1)}
-.show__view i{font-style:normal;color:var(--clay);transition:transform .5s cubic-bezier(.32,.72,0,1)}
-.show__view:hover i{transform:translateX(4px)}
-.show.is-on .show__name,.show.is-on .show__view{opacity:1;transform:none}
-.show__frame{grid-row:1;grid-column:2;display:block;position:relative}
-@media (hover:hover){.show__frame{cursor:none}}
-/* the bezel: a black screen with the loop inset, like a monitor */
-.show__box{position:relative;aspect-ratio:16/10;background:var(--ink);padding:6.2% 7.4%;transition:transform .9s cubic-bezier(.32,.72,0,1),box-shadow .9s cubic-bezier(.32,.72,0,1);will-change:transform}
-.show__box video,.show__box img{display:block;width:100%;height:100%;object-fit:cover;background:#141311}
+/* ─── work: one centred column. Each piece is a black frame with the real thing
+   playing in it. The one in the middle of the screen says its name on the left
+   and View on the right; the others pass in silence ─── */
+.show{display:grid;grid-template-columns:minmax(0,1fr) var(--fw) minmax(0,1fr);align-items:center;width:100%;margin:0 auto clamp(3rem,8vh,5.5rem)}
+.show__l,.show__view,.show__cap{opacity:0;transform:translateY(14px);transition:opacity .6s var(--soft),transform .8s var(--soft)}
+.show.is-on .show__l,.show.is-on .show__view,.show.is-on .show__cap{opacity:1;transform:none}
+.show__l{grid-column:1;grid-row:1;justify-self:start;padding-right:1rem}
+.show__name{margin:0;font-size:clamp(1.4rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.show__cat{margin:.45rem 0 0}
+.show__frame{grid-column:2;grid-row:1;display:block;position:relative}
+.show__view{grid-column:3;grid-row:1;display:flex;justify-content:space-between;align-items:center;padding-left:clamp(1.2rem,4.5vw,4.5rem);font-size:clamp(1.4rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.035em}
+.show__view i{font-style:normal;color:var(--clay);transition:transform .5s var(--soft)}
+.show__view:hover i{transform:translateX(5px)}
+.show__cap{grid-column:2;grid-row:2;margin:.7rem 0 0;min-height:1.1rem;text-align:center}
+/* the bezel: a black screen with the picture inset, like a monitor */
+.show__box{background:var(--ink);padding:6.2% 7.4%;container-type:inline-size;transition:transform .9s var(--soft),box-shadow .9s var(--soft);will-change:transform}
 .show__frame:hover .show__box{transform:scale(1.025);box-shadow:0 50px 100px -50px rgba(40,30,20,.45),0 18px 40px -26px rgba(40,30,20,.25)}
-.show .kind{background:var(--paper);color:var(--ink)}
-.show.is-concept .show__box{outline:2px solid var(--clay);outline-offset:6px}
-.show.is-concept .show__name,.show.is-concept .show__view{color:var(--clay)}
-.show .more{grid-column:2;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line)}
-.more{display:flex;justify-content:space-between;align-items:center;gap:1.2rem}
-.more__t{font-size:clamp(1.05rem,1.4vw,1.35rem);font-weight:500;letter-spacing:-.025em;line-height:1.1}
-.more__t small{display:block;margin-bottom:.35rem;font-family:var(--f-mono);font-size:.66rem;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
-.more__b{display:inline-flex;align-items:center;gap:1rem;padding:.3rem .3rem .3rem 1rem;background:var(--ink);color:var(--paper);border:0;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:transform .4s cubic-bezier(.32,.72,0,1)}
-.more__b i{display:grid;place-items:center;width:2.2rem;height:2.2rem;background:var(--paper);color:var(--ink);font-style:normal;font-family:var(--f-sans);font-size:1.15rem;transition:transform .5s cubic-bezier(.32,.72,0,1)}
-.more__b:hover i{transform:translateX(3px)}
-.more__b:active{transform:scale(.98)}
+.scr{position:relative;width:100%;aspect-ratio:1.6;overflow:hidden;background:var(--frame)}
+.show__box .scr{aspect-ratio:1.7}
+.scr img,.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.scr--stack img{opacity:0;transition:opacity .8s var(--soft)}
+.scr--stack img.on{opacity:1}
+.chap{margin:clamp(2rem,7vh,5rem) 0 clamp(2.4rem,7vh,5rem);text-align:center}
+.chap p{margin:0}
+.chap--big{margin:clamp(6rem,20vh,13rem) 0 clamp(3.5rem,10vh,7rem)}
+.chap--big h2{margin:1rem auto 0;max-width:14ch;font-size:clamp(2.2rem,5vw,5.2rem);font-weight:500;line-height:.95;letter-spacing:-.05em}
+.show__frame:focus-visible,.show__view:focus-visible,.idx a:focus-visible,.pj a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media (hover:hover){.show__frame,.fr__box[href],.walk__box{cursor:none}}
+/* Daily Track has no screens to show yet, so its frame holds its voice: the orb, the two
+   words you say to it, and one flag the way it is read out */
+.maya{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:3.2cqw 3.6cqw;color:var(--paper);background:radial-gradient(120% 95% at -5% 64%,rgba(250,128,100,.5),rgba(148,48,18,.34) 34%,rgba(26,13,9,0) 68%),linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,0) 42%),#1c0f0b}
+.maya__top{display:flex;justify-content:space-between;gap:1rem;font-family:var(--f-mono);font-size:max(.46rem,1.7cqw);letter-spacing:.02em;text-transform:uppercase;color:rgba(248,246,242,.6)}
+.maya__mid{display:flex;flex-direction:column;align-items:center;gap:1.9cqw;text-align:center}
+.maya__orb{position:relative;display:grid;place-items:center;width:16cqw;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 9cqw rgba(250,128,115,.4)}
+.maya__orb canvas{display:block;width:100%;height:100%}
+.maya__orb::before,.maya__orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(252,178,140,.5);animation:ring 3.2s var(--ease) infinite}
+.maya__orb::after{animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+.maya__say{margin:0;font-size:9.5cqw;font-weight:500;line-height:.95;letter-spacing:-.05em}
+.maya__state{display:flex;align-items:baseline;gap:1.6cqw;margin:0;padding:.9cqw 2cqw;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:max(.58rem,2.1cqw);font-weight:500;letter-spacing:-.005em}
+.maya__sub{color:rgba(248,246,242,.6)}
+.maya__sub:empty{display:none}
+.dtw{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:1.6cqw;padding:2.4cqw 2.2cqw 2cqw;color:rgba(255,255,255,.9);font-size:1.22cqw;line-height:1.3;background:radial-gradient(120% 95% at -5% 64%,rgba(250,128,100,.5),rgba(148,48,18,.34) 34%,rgba(26,13,9,0) 68%),linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,0) 42%),#1c0f0b}
+.dtw p{margin:0}
+.dtw .bad{color:#ff7a74}.dtw .warn{color:#f7c05a}
+.pw__l{min-width:0}
+.pw__hi{font-family:"New York","Iowan Old Style",Georgia,serif;font-size:3.3cqw;line-height:1;letter-spacing:-.01em}
+.pw__sum{margin-top:1.1cqw!important;font-size:1.75cqw;font-weight:500}
+.pw__chips,.pw__tabs,.pw__acts{display:flex;flex-wrap:wrap;gap:.7cqw}
+.pw__chips{margin-top:1.2cqw!important}
+.pw__chips span,.pw__acts span{padding:.35cqw .8cqw;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-weight:500}
+.pw__tabs{margin-top:1.3cqw!important;width:max-content;padding:.35cqw;border-radius:99px;background:rgba(0,0,0,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.pw__tabs span{padding:.45cqw 1cqw;border-radius:99px;color:rgba(255,255,255,.66);font-weight:500}
+.pw__tabs span.on{background:rgba(255,255,255,.12);color:#fff}
+.pw__tabs b{font-weight:500;color:#f58f4f;margin-left:.3em}
+.pw__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw;margin-top:1.5cqw}
+.pw__card{padding:1.2cqw;border-radius:1.4cqw;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.pw__ch{display:flex;align-items:center;gap:.8cqw}
+.pw__ch i{flex:none;width:2.6cqw;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 .35cqw rgba(255,255,255,.3)}
+.pw__ch span{display:flex;flex-direction:column;min-width:0}
+.pw__ch b{font-size:1.6cqw;font-weight:500;letter-spacing:-.01em}
+.pw__ch small{font-size:1.05cqw;color:rgba(255,255,255,.5)}
+.pw__ch em{margin-left:auto;font-style:normal;font-size:2cqw;font-weight:500;color:#ff7a74}
+.pw__ct{margin-top:.9cqw!important;color:rgba(255,255,255,.72)}
+.pw__acts{margin-top:1cqw!important;font-size:1.08cqw}
+.pw__fc{display:flex;flex-direction:column;align-items:flex-start;gap:.25cqw;padding:.9cqw 1cqw .95cqw 1.3cqw;border-radius:1.2cqw;background:rgba(255,255,255,.055);box-shadow:inset .3cqw 0 0 var(--c),inset 0 0 0 1px rgba(255,255,255,.1)}
+.pw__fc b{font-size:1.45cqw;font-weight:500;letter-spacing:-.01em}
+.pw__fc small{font-size:1.02cqw}
+.pw__fc span{margin-top:.45cqw;padding:.3cqw .75cqw;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:1.05cqw;font-weight:500}
+.pw__lh{margin-top:1.1cqw!important;font-weight:500;color:rgba(255,255,255,.6)}
+.pw__li{display:flex;align-items:center;gap:.7cqw;margin-top:.45cqw!important;padding:.55cqw .9cqw;border-radius:.9cqw;background:rgba(255,255,255,.04);font-weight:500}
+.pw__li i{flex:none;width:.7cqw;aspect-ratio:1;border-radius:50%;background:#ff7a74}
+.pw__say ul{margin:.5cqw 0 0;padding-left:1.5cqw}
+.pw__r{display:flex;flex-direction:column;gap:1cqw;min-width:0}
+.pw__rail,.pw__say{padding:1.1cqw;border-radius:1.4cqw;background:rgba(0,0,0,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.pw__rh{display:flex;justify-content:space-between;align-items:baseline;gap:.6cqw;margin-bottom:.6cqw!important}
+.pw__rh b{font-weight:500;font-size:1.4cqw}
+.pw__rh small{font-size:.95cqw;color:#f7c05a}
+.pw__row{display:grid;grid-template-columns:1.5cqw minmax(0,1fr);gap:.1cqw .6cqw;padding:.55cqw 0;border-top:1px solid rgba(255,255,255,.08)}
+.pw__row i{grid-row:1/3;width:1.4cqw;aspect-ratio:1;border-radius:50%;background:#35c48d;margin-top:.15cqw}
+.pw__row b{font-weight:500}
+.pw__row span{color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw__say{margin-top:auto;font-size:1.3cqw;line-height:1.35;color:rgba(255,255,255,.86)}
+.pw__foot{display:flex;justify-content:flex-end;align-items:center;gap:1cqw}
+.pw__foot .maya__state{font-size:1.15cqw;padding:.55cqw 1.2cqw;white-space:nowrap}
+.pw__foot .maya__orb{width:6.4cqw}
+.maya__flag{display:flex;align-items:baseline;gap:2cqw;margin:0;padding-top:1.6cqw;border-top:1px solid rgba(248,246,242,.18);font-size:max(.6rem,2.3cqw);font-weight:500;letter-spacing:-.005em}
+.maya__flag .k{flex:none;font-family:var(--f-mono);font-size:max(.46rem,1.7cqw);letter-spacing:.02em;text-transform:uppercase;color:rgba(248,246,242,.6)}
+
+/* ─── the page goes from paper to ink before Services ─── */
+/* the work ends and the night begins on one clean edge, a short step under the last piece */
+#pieces .show:last-child{margin-bottom:0}
+.night{background:var(--ink);color:var(--paper);--fg:var(--paper);--grey:#9d998f;--line:rgba(248,246,242,.14)}
+.label{margin:0 0 clamp(.9rem,2vh,1.4rem)}
+
 /* services: the sentence is the menu. Each word brings its card to the top of the deck */
-.svc{position:relative;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(6rem,14vh,9rem) var(--gutter) clamp(4rem,10vh,6rem)}
-.svc__title{margin:0;max-width:22ch;font-size:clamp(1.9rem,3.8vw,3.8rem);font-weight:500;line-height:1.02;letter-spacing:-.04em;color:rgba(248,246,242,.34)}
-.svc__w{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:color .5s cubic-bezier(.32,.72,0,1)}
+.svc{position:relative;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(4rem,10vh,7rem) var(--gutter) clamp(4rem,10vh,6rem)}
+.svc__title{margin:0;max-width:26ch;font-size:clamp(1.7rem,3.3vw,3.3rem);font-weight:500;line-height:1.02;letter-spacing:-.04em;color:rgba(248,246,242,.34)}
+.svc__w{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:color .5s var(--soft)}
 .svc__w:hover{color:rgba(248,246,242,.7)}
 .svc__w.is-on{color:var(--paper)}
 .svc__w:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
-.deck{--cw:clamp(210px,21vw,290px);position:relative;width:calc(var(--cw) * 2.6);max-width:100%;height:calc(var(--cw) * 1.95);margin-top:clamp(2rem,5vh,3.4rem);perspective:1600px}
+.deck{--cw:clamp(200px,19vw,270px);position:relative;width:calc(var(--cw) * 3.6);max-width:100%;height:calc(var(--cw) * 1.95);margin-top:clamp(2rem,5vh,3.4rem);perspective:1600px}
 .card{position:absolute;left:50%;top:0;width:var(--cw);height:calc(var(--cw) * 1.4);margin-left:calc(var(--cw) / -2);transform-style:preserve-3d;cursor:pointer;will-change:transform}
 .card__f,.card__b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}
 .card__f{display:flex;flex-direction:column;justify-content:space-between;padding:1rem;background:var(--paper);color:var(--ink);text-align:left;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
@@ -151,12 +207,14 @@ main{position:relative;z-index:1}
 .card__b svg{position:absolute;inset:8%;width:84%;height:84%}
 .card__top,.card__bot{display:flex;justify-content:space-between;align-items:flex-start}
 .card__bot{transform:rotate(180deg)}
-.card__t{font-size:clamp(1rem,1.25vw,1.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.05}
-.card__n{display:block;margin-bottom:.4rem;color:var(--grey)}
-.card__d{margin:0;max-width:22ch;font-size:.8rem;line-height:1.4;color:#3d3b37}
+.card__t{margin:0;font-size:clamp(1rem,1.25vw,1.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.card__n{display:block;margin-bottom:.4rem;color:#6b6862}
+.card__d{margin:0;max-width:24ch;font-size:.82rem;line-height:1.4;color:#3d3b37}
+.card__go{display:inline-flex;align-items:center;gap:.7em;margin-top:.7rem;padding:.42rem .6rem;border:0;background:var(--ink);color:var(--paper);font-size:.6rem;cursor:pointer}
+.card__go i{font-style:normal;color:#e7906f}
 .card svg.ic{width:22px;height:22px;flex:none}
-/* the bridge: giant words come in from both sides, a small live picture of the system sits among them */
-/* clipped sideways: the words wait off to the side before they come in */
+
+/* the bridge: giant words come in from both sides, a small live picture sits among them */
 .bridge{overflow-x:clip;padding:clamp(5rem,12vh,8rem) var(--gutter) clamp(6rem,14vh,9rem)}
 .bridge__a{display:block;width:min(100%,1180px);margin:0 auto}
 .bl{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,2.4vw,2.4rem);font-size:clamp(3.2rem,9.6vw,9.6rem);font-weight:500;line-height:.92;letter-spacing:-.055em}
@@ -167,160 +225,178 @@ main{position:relative;z-index:1}
 .bridge__k{align-self:flex-end;margin-bottom:.9em;font-size:.66rem;letter-spacing:.02em;font-weight:400;color:var(--grey)}
 .chip{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:none}
 .chip__pic{position:relative;width:clamp(4.4rem,7vw,7rem);aspect-ratio:16/10;overflow:hidden;background:#1b1916}
-.chip__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s cubic-bezier(.32,.72,0,1)}
+.chip__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s var(--soft)}
 .chip__pic img.on{opacity:1}
 .chip .mono{font-size:.6rem;letter-spacing:.02em;color:var(--grey);font-weight:400}
-.bridge__arrow{font-style:normal;color:var(--clay);transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.bridge__arrow{font-style:normal;color:var(--clay);transition:transform .6s var(--soft)}
 .bridge__a:hover .bridge__arrow{transform:translateX(.12em)}
 .bridge__a:focus-visible{outline:2px solid var(--paper);outline-offset:8px}
-@media (max-width:760px){
-  .bl,.bl.l1,.bl.l3,.bl.l4{justify-content:center;padding:0}
-  .bridge__k{display:none}
-  .deck{--cw:min(62vw,240px);width:100%;height:calc(var(--cw) * 2)}
-}
 
-/* the cursor: over a site it becomes a View tag that follows the pointer */
-.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}
-.cur__in{display:block;padding:.6rem .85rem;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;transform:translate(-50%,-50%) scale(0);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+/* the rest of the work: an index, one line each */
+.idx{width:min(100%,1180px);margin:0 auto;padding:0 var(--gutter) clamp(5rem,12vh,8rem)}
+.idx__h{margin:0 0 1rem;display:flex;justify-content:space-between}
+.idx ul{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--gap)}
+.idx li{break-inside:avoid;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.idx a,.idx li>span{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0}
+.idx b{font-size:clamp(1.05rem,1.35vw,1.3rem);font-weight:500;letter-spacing:-.025em;transition:transform .5s var(--soft)}
+.idx a:hover b{transform:translateX(6px)}
+.idx .mono i{font-style:normal;color:var(--clay);margin-left:.6em}
+
+/* get in touch */
+.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5.5rem var(--gutter) 3rem;position:relative}
+.touch__big{margin:0;font-size:clamp(4rem,16vw,19rem);font-weight:500;line-height:.9;letter-spacing:-.05em;white-space:nowrap}
+.touch__sub{margin:clamp(1rem,2.5vh,1.6rem) 0 0;font-size:clamp(1.05rem,1.6vw,1.45rem);font-weight:500;letter-spacing:-.015em}
+.foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:1.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
+.foot b{font-weight:400;color:var(--fg)}
+
+/* the cursor: over a piece it becomes a tag that follows the pointer */
+.cur{position:fixed;left:0;top:0;z-index:120;pointer-events:none;will-change:transform}
+.cur__in{display:block;padding:.6rem .85rem;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--soft)}
 .cur.on .cur__in{transform:translate(-50%,-50%) scale(1)}
-body.dark .cur__in{background:var(--paper);color:var(--ink)}
+body.dark:not(.sheet-open) .cur__in{background:var(--paper);color:var(--ink)}
 @media (hover:none){.cur{display:none}}
+
+/* ─── the page of one piece, on paper. Its name huge on the left; under it one row:
+   its number, what it is, and the way in. The first frame waits small under the
+   way in and grows to the full width as you scroll, leaning a little on the way.
+   The frames after it take the right and the left in turn, their words beside them ─── */
+.sheet{position:fixed;inset:0;z-index:100;color:var(--ink);--fg:var(--ink);--grey:#6b6862;--line:rgba(5,5,5,.12)}
+.sheet[hidden]{display:none}
+.sheet__bg{position:absolute;inset:0;background:var(--paper)}
+.sheet__scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.sheet::after{content:"";position:absolute;left:0;right:0;top:0;height:3.5rem;z-index:2;pointer-events:none;background:linear-gradient(var(--paper) 30%,rgba(248,246,242,0))}
+.pj{width:min(100%,1760px);margin:0 auto;padding:clamp(6rem,17vh,11rem) var(--gutter) 0}
+.pj__name{margin:0;font-size:clamp(3rem,7.4vw,8rem);font-weight:500;line-height:.92;letter-spacing:-.055em}
+.pj__meta{align-items:start;margin-top:clamp(1.6rem,4.5vh,3rem)}
+.pj__n,.pj__sum,.pj__link{margin:0;font-size:clamp(.95rem,1.05vw,1.08rem);font-weight:500;line-height:1.2;letter-spacing:-.015em}
+.pj__n{grid-column:1/3;font-variant-numeric:tabular-nums}
+.pj__sum{grid-column:3/7;max-width:26ch}
+.pj__link{grid-column:8/-1}
+.pj__link b{font-weight:500;margin-right:.6em}
+.pj__link .dim{transition:color .35s var(--soft)}
+.pj__link a:hover .dim{color:var(--ink)}
+/* the page under the name: the frames in one column on the left, one under the other,
+   and on the right what it is built with and what it does, which stays while they pass */
+.pj__body{align-items:start;margin-top:.8rem}
+.frs{grid-column:1/8;display:flex;flex-direction:column;gap:clamp(2.6rem,7vh,4.5rem);min-width:0}
+.fr{margin:0;display:flex;flex-direction:column;gap:.85rem;width:var(--fw,100%)}
+.fr__main{order:1;min-width:0}
+.fr__cap,.stage__side{order:2;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:.4rem var(--gap);align-items:start}
+.fr__cap>.mono,.stage__side>.mono{grid-column:1;grid-row:1/span 4;padding-top:.28rem}
+.fr__cap>:not(.mono),.stage__side>:not(.mono){grid-column:2}
+.fr__t{font-size:clamp(1.15rem,1.5vw,1.5rem);font-weight:500;line-height:1.08;letter-spacing:-.035em}
+.fr__x{max-width:44ch;font-size:.98rem;line-height:1.4;color:var(--grey)}
+.pj__aside{grid-column:9/-1;position:sticky;top:calc(var(--aside-top,6rem) - var(--drift,0px));display:flex;flex-direction:column;gap:clamp(1.8rem,5vh,3rem);min-width:0}
+.tagc{display:inline-block;margin:0 0 .9rem;padding:.24rem .5rem .28rem;border:1px solid rgba(5,5,5,.16);border-radius:5px;font-size:.84rem;font-weight:500;letter-spacing:-.01em;line-height:1}
+.cred__list,.cred__rows{margin:0;padding:0 0 0 .95rem;list-style:none}
+.cred__list{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.3rem var(--gap)}
+.cred__list dt,.cred__list dd{margin:0;font-size:clamp(1.02rem,1.32vw,1.42rem);font-weight:500;line-height:1.16;letter-spacing:-.032em}
+.cred__list dd{color:var(--grey)}
+.cred__rows li{padding:.5rem 0;border-top:1px solid var(--line);font-size:clamp(.93rem,1.02vw,1.04rem);font-weight:500;line-height:1.28;letter-spacing:-.012em}
+.cred__rows li:last-child{border-bottom:1px solid var(--line)}
+/* a long list is set a size smaller so the column still stands on one screen */
+.pj__aside.is-tight{gap:1.5rem}
+.is-tight .tagc{margin-bottom:.6rem}
+.is-tight .cred__list dt,.is-tight .cred__list dd{font-size:clamp(.95rem,1.08vw,1.12rem)}
+.is-tight .cred__rows li{padding:.34rem 0;font-size:.86rem;line-height:1.24}
+.fr__box{display:block;background:var(--ink);padding:3.2% 3.9%;container-type:inline-size;will-change:transform}
+/* the first frame. Standing: the picture, then its words. Staged (a pointer, a wide
+   screen, motion welcome): held on the screen, the picture set where it will end and
+   moved from where it starts, its words beside it */
+.fr--lead{display:block}
+.stage__side{margin-top:.85rem}
+.is-staged{width:100%}
+.is-staged .stage__pin{position:sticky;top:0;height:100svh}
+.is-staged .fr__box{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden}
+.is-staged .stage__side{position:absolute;left:0;margin:0}
+.tour{margin-top:.5rem}
+.tour__bar{height:2px;background:rgba(5,5,5,.14)}
+.tour__bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.tour p{display:flex;justify-content:space-between;gap:1rem;margin:.5rem 0 0}
+/* a chapter of its own inside the page, such as the system behind a site */
+.pj__sysh{width:var(--fw,100%);margin-top:clamp(1rem,4vh,2.5rem);padding-top:1.4rem;border-top:1px solid var(--ink)}
+.pj__h2{margin:0;font-size:clamp(2rem,4vw,4.2rem);font-weight:500;line-height:.94;letter-spacing:-.05em}
+.pj__lead2{margin:1rem 0 0;max-width:46ch;font-size:clamp(.95rem,1.05vw,1.08rem);font-weight:500;line-height:1.3;letter-spacing:-.015em;color:var(--grey)}
+.pj__k{margin:0 0 .7rem;font-size:.82rem;font-weight:500;color:var(--grey)}
+/* one large line of what it is, under the first frame */
+.pj__lead{margin:0;width:var(--fw,100%);max-width:36ch;font-size:clamp(1.3rem,1.95vw,1.95rem);font-weight:500;line-height:1.14;letter-spacing:-.035em}
+/* the walk through a site: the film, a line of its length with a mark at each chapter, and the chapters beside it */
+.walk__bar{position:relative;height:22px;margin-top:.5rem;cursor:pointer}
+.walk__bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(5,5,5,.2)}
+.walk__bar i{position:absolute;left:0;top:50%;height:1px;width:0;background:var(--ink)}
+.walk__bar b{position:absolute;top:50%;width:1px;height:9px;margin-top:-4px;background:rgba(5,5,5,.45)}
+.walk__ch{list-style:none;margin:.3rem 0 0;padding:0;border-bottom:1px solid var(--line)}
+.walk__ch button{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.4rem;align-items:baseline;width:100%;padding:.5rem 0;border:0;border-top:1px solid var(--line);background:none;color:rgba(5,5,5,.42);font-size:.92rem;font-weight:500;letter-spacing:-.01em;line-height:1.3;text-align:left;cursor:pointer;transition:color .4s var(--soft)}
+.walk__ch button:hover,.walk__ch li.on button{color:var(--ink)}
+/* the way to the next piece, as large as its own name will be */
+.pj__next{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(.8rem,2vw,2rem);margin-top:clamp(4rem,12vh,8rem);padding:1.4rem 0 clamp(5rem,14vh,9rem);border:0;border-top:1px solid var(--ink);background:none;width:100%;text-align:left;cursor:pointer}
+.pj__next .pj__k{flex:0 0 100%}
+.pj__nextname,.pj__next i{font-size:clamp(2.6rem,7.4vw,8rem);font-weight:500;line-height:.92;letter-spacing:-.055em}
+.pj__next i{font-style:normal;color:var(--clay);transition:transform .6s var(--soft)}
+.pj__next:hover i{transform:translateX(.12em)}
+/* where you are, kept at the top: Work, which takes you back, and the piece you are in */
+.sheet__crumb{position:absolute;left:var(--gutter);top:.75rem;z-index:3;display:flex;align-items:center;gap:.45rem;margin:0;font-size:.8rem;font-weight:500;letter-spacing:-.005em}
+.sheet__crumb button{border:0;background:none;padding:.3rem 0;color:var(--grey);cursor:pointer;transition:color .35s var(--soft)}
+.sheet__crumb button:hover{color:var(--ink)}
+.sheet__crumb b{font-weight:500;padding:.3rem .5rem;background:#e9e6df}
+.sheet__close{position:fixed;top:.75rem;right:var(--gutter);z-index:3;text-transform:uppercase;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;color:var(--paper);background:var(--ink);border:0;padding:.55rem .8rem;cursor:pointer}
+.sheet__close:hover{opacity:.8}
+.sheet__close:focus:not(:focus-visible){outline:none}
+.fly{position:fixed;z-index:101;background:var(--ink);padding:0;pointer-events:none;will-change:transform;overflow:hidden}
+.fly img{position:absolute;left:3.9%;top:5.1%;width:92.2%;height:89.8%;object-fit:cover;object-position:top}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .pj__n,.pj__sum,.pj__link,.frs,.pj__aside{grid-column:1/-1;grid-row:auto}
+  .pj__sum{max-width:34ch}
+  .frs{gap:clamp(3rem,9vh,5rem)}
+  .fr__cap,.stage__side{display:flex;flex-direction:column;gap:.55rem}
+  .fr .fr__cap{order:0}
+  .pj__aside{position:static;margin-top:clamp(3.5rem,10vh,6rem);padding-top:1.4rem;border-top:1px solid var(--ink)}
+  .cred__list,.cred__rows{padding-left:0}
+}
 @media (max-width:760px){
   .stage{--fw:100%}
   .hero{min-height:0;padding-bottom:1.5rem}
   .hero__credit{margin-top:clamp(2rem,6vh,3rem)}
-  .show{grid-template-columns:1fr;row-gap:.6rem;margin-bottom:3.5rem}
-  .show__name{grid-row:auto;justify-self:start;text-align:left}
-  .show__frame{grid-row:auto;grid-column:1}
-  .show__view{grid-row:auto}
-  .show__name,.show__view{opacity:1;transform:none}
-  .show .more{grid-column:1;flex-direction:column;align-items:flex-start}
+  .show{grid-template-columns:1fr;row-gap:.6rem;margin-bottom:3.4rem}
+  .show__l,.show__frame,.show__view,.show__cap{grid-column:1;grid-row:auto}
+  .show__l,.show__view,.show__cap{opacity:1;transform:none}
+  .show__l{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;width:100%;padding:0}
+  .show__cat{margin:0;text-align:right}
+  .show__view{padding:0;justify-content:flex-start;gap:.5em;font-size:1.15rem}
+  .show__cap{order:3;text-align:left;margin:0;min-height:0}
+  .bl,.bl.l1,.bl.l3,.bl.l4{justify-content:center;padding:0}
+  .bridge__k{display:none}
+  .deck{--cw:min(62vw,240px);width:100%;height:calc(var(--cw) * 2)}
+  .idx ul{columns:1}
 }
-
-/* the detail sheet: the picture flies from its card to the sheet, then the text sets itself */
-.sheet{position:fixed;inset:0;z-index:100;color:var(--ink);--fg:var(--ink);--line:rgba(5,5,5,.12)}
-.sheet[hidden]{display:none}
-.sheet__bg{position:absolute;inset:0;background:var(--paper)}
-.sheet__scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
-.sheet__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,4.5rem);width:min(100%,1380px);margin:0 auto;padding:clamp(4.5rem,10vh,6.5rem) var(--gutter) clamp(3rem,8vh,5rem);min-height:100%}
-.sheet__media{position:sticky;top:clamp(4.5rem,10vh,6.5rem);align-self:start}
-.sheet__pic{position:relative}
-.sheet__media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;visibility:hidden}
-/* the system: as its chapters pass the middle of the screen, the picture on the left changes with them */
-.sheet__stack{position:absolute;inset:0;pointer-events:none}
-.sheet__stack img,.sheet__stack video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;visibility:visible;opacity:0;transition:opacity .7s cubic-bezier(.32,.72,0,1)}
-.sheet__stack .on{opacity:1}
-.sheet__sysbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;margin:1.3rem 0 0;padding:.4rem .4rem .4rem 1.1rem;background:var(--ink);color:var(--paper);border:0;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.02em;text-transform:uppercase;text-align:left;cursor:pointer}
-.sheet__sysbar[hidden]{display:none}
-.sheet__sysbar i{display:inline-flex;align-items:center;gap:.6em;padding:.55rem .75rem;background:var(--paper);color:var(--ink);font-style:normal;white-space:nowrap;transition:transform .4s cubic-bezier(.32,.72,0,1)}
-.sheet__sysbar:hover i{transform:translateY(2px)}
-.sys{margin-top:clamp(3.5rem,8vh,5.5rem);padding-bottom:28vh}
-.sys[hidden]{display:none}
-.sys__head{padding-top:1.4rem;border-top:1px solid var(--ink)}
-.sys__head>.mono{margin:0}
-.sys__h{margin:.7rem 0 0;font-size:clamp(2rem,3.8vw,3.8rem);font-weight:500;line-height:.95;letter-spacing:-.045em}
-.sys__lead{margin:1.1rem 0 0;font-size:clamp(1rem,1.2vw,1.15rem);font-weight:500;line-height:1.4;letter-spacing:-.01em;max-width:44ch;color:#3d3b37}
-.ch{padding:clamp(1.4rem,3vh,2rem) 0;border-top:1px solid var(--line)}
-.ch:first-of-type{border-top:0;margin-top:clamp(1.2rem,2.5vh,1.8rem)}
-.ch__top{margin:0;display:flex;justify-content:space-between}
-.ch__t{margin:.5rem 0 0;font-size:clamp(1.4rem,2.1vw,2rem);font-weight:500;line-height:1.05;letter-spacing:-.035em}
-.ch__p{margin:.7rem 0 0;max-width:46ch;line-height:1.45;color:#3d3b37}
-.ch__fig{display:none;margin:1rem 0 0}
-.ch__fig img,.ch__fig video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--line)}
-.ch__fig .opt{display:block;margin-top:.8rem}
-.ch__fig .opt video{aspect-ratio:16/9}
-.ch__fig .opt .mono{display:block;margin-top:.4rem}
-.sys__head,.ch{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.32,.72,0,1),transform .9s cubic-bezier(.32,.72,0,1)}
-.sys__head.in,.ch.in{opacity:1;transform:none}
-/* the openings: two rows; hovering one plays it on the left, opening one runs it full screen */
-.ops{list-style:none;margin:1rem 0 0;padding:0}
-.ops a{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.8rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--line)}
-.ops li:last-child a{border-bottom:1px solid var(--line)}
-.ops b{display:block;font-weight:500;font-size:clamp(1rem,1.2vw,1.15rem);letter-spacing:-.01em}
-.ops b+.mono{display:block;margin-top:.2rem;text-transform:none;letter-spacing:0}
-.ops .go{white-space:nowrap}
-.ops .go i{font-style:normal;margin-left:.35em;display:inline-block;transition:transform .5s cubic-bezier(.32,.72,0,1)}
-.ops a:hover .go i{transform:translate(3px,-3px)}
-.ch__note{margin:1rem 0 0;padding:.85rem 1rem;border:1px solid var(--ink);font-size:.72rem;line-height:1.6;text-transform:none;max-width:52ch}
-.sys .sheet__open{margin-top:clamp(1.6rem,4vh,2.6rem)}
-@media (max-width:860px){.sheet__stack{display:none}.ch__fig{display:block}.ops .go{display:none}.sys{padding-bottom:0}}
-.sheet__media .mono{margin-top:.7rem;display:flex;justify-content:space-between}
-.sheet__top{margin:0;display:flex;justify-content:space-between}
-.sheet__name{margin:.6rem 0 0;font-size:clamp(2.6rem,5.6vw,6rem);font-weight:500;line-height:.92;letter-spacing:-.05em}
-/* what kind of work: client sites in ink, ideas dashed, concepts in clay so they read as different at a glance */
-:root{--clay:#b8573a}
-.kind{position:absolute;top:clamp(.6rem,1.2vw,1rem);left:clamp(.6rem,1.2vw,1rem);padding:.4rem .6rem;background:var(--ink);color:var(--paper);pointer-events:none}
-.is-idea .kind{background:rgba(248,246,242,.92);color:var(--ink);outline:1px dashed var(--ink);outline-offset:-4px}
-.is-concept .kind{background:var(--clay);color:#fff}
-.is-product .kind{background:rgba(248,246,242,.92);color:var(--ink)}
-.sheet__kind{margin:1.3rem 0 0;padding:.9rem 1rem;border:1px solid var(--line);line-height:1.6;max-width:52ch;text-transform:none;font-size:.72rem}
-.sheet__kind b{display:block;margin-bottom:.3rem;font-weight:400;text-transform:uppercase}
-.sheet__kind.is-concept{border-color:var(--clay);color:var(--clay)}
-.sheet__kind.is-idea{border-style:dashed}
-.sheet__sum{margin:1.2rem 0 0;font-size:clamp(1.05rem,1.35vw,1.3rem);font-weight:500;line-height:1.35;letter-spacing:-.015em;max-width:38ch}
-.sheet__rows{margin-top:clamp(1.6rem,4vh,2.6rem)}
-.row{position:relative;padding:1rem 0 0}
-.row>p{margin:0 0 .4rem}
-.row::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:left;transform:scaleX(var(--ln,1))}
-.row ul{list-style:none;margin:0;padding:0}
-.row li b{display:inline-block;width:2.4rem;font-weight:400}
-.row li{padding:.55rem 0;border-bottom:1px solid var(--line);font-size:clamp(1rem,1.2vw,1.15rem);font-weight:500;letter-spacing:-.01em;line-height:1.35}
-.mk{display:block;overflow:hidden}
-.mk>span{display:block}
-.sheet__open{display:inline-flex;gap:.6em;align-items:center;margin-top:1.6rem;padding:.85rem 1.1rem;background:var(--ink);color:var(--paper);transition:transform .4s cubic-bezier(.32,.72,0,1)}
-.sheet__open:active{transform:scale(.98)}
-.sheet__open i{font-style:normal;transition:transform .5s cubic-bezier(.32,.72,0,1)}
-.sheet__open:hover i{transform:translate(3px,-3px)}
-.sheet__close{position:fixed;top:.75rem;right:var(--gutter);z-index:3;font:inherit;text-transform:uppercase;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;color:var(--paper);background:var(--ink);border:0;padding:.55rem .8rem;cursor:pointer}
-.sheet__close:hover{opacity:.8}
-.sheet__close:focus:not(:focus-visible){outline:none}
-.fly{position:fixed;z-index:101;background-size:cover;background-position:top;pointer-events:none;will-change:transform}
-@media (max-width:860px){.sheet__grid{grid-template-columns:1fr;padding-top:4rem}.sheet__media{position:relative;top:0}}
-
-.slice{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--line);display:flex}
-.slice i{flex:1 0 0;margin-right:-1px;background-size:auto 100%;background-repeat:no-repeat;will-change:transform;transform:translateY(104%)}
-.slice.in i{transform:none;transition:transform .9s var(--ease)}
-.slice.in i:nth-child(n){transition-delay:calc(var(--d) * 45ms)}
-
-/* about: one screen, small, centred */
-.about__pic{width:clamp(9rem,17vw,15rem);aspect-ratio:1;margin:0 0 clamp(1.4rem,3.5vh,2.2rem);overflow:hidden;background:#111}
-.about__pic img{width:100%;height:100%;object-fit:cover}
-.about .big{max-width:20ch}
-.about__copy{margin:clamp(1.4rem,3.5vh,2.2rem) auto 0;max-width:46ch}
-.about__copy p{margin:0 0 .9rem}
-
-/* latest work: one screen, 2 by 2 on its own panel */
-.latest .big{font-size:clamp(2rem,4.2vw,4.6rem)}
-.panel{margin-top:clamp(1.2rem,3vh,2rem);width:min(100%,760px,96vh);padding:clamp(.9rem,1.6vw,1.4rem);background:#1b1916;border:1px solid rgba(248,246,242,.1);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.4rem);text-align:left}
-.frame{display:block}
-.frame .cap{margin-top:.5rem;display:flex;justify-content:space-between;gap:.8rem}
-.frame .cap b{font-weight:400}
-.frame .line{margin:.15rem 0 0}
-.latest__open{margin-top:clamp(1rem,2.4vh,1.6rem)}
-.latest__open:hover{opacity:.5}
-@media (max-width:760px){.panel{grid-template-columns:1fr}}
-/* get in touch */
-.touch__sub{margin:clamp(1rem,2.5vh,1.6rem) 0 0;font-size:clamp(1.05rem,1.6vw,1.45rem);font-weight:500;letter-spacing:-.015em}
-.touch__big{font-size:clamp(4rem,16vw,19rem);font-weight:500;line-height:.9;letter-spacing:-.05em;white-space:nowrap}
-.foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:1.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
-.foot b{font-weight:400;color:var(--fg)}
 
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
-  .slice i{transform:none!important}
-  .wv{opacity:1}
 }
+/* ─── this copy says whose work it is ─── */
+.hdr__me{font-weight:500;margin-right:1.1em}
+@media (max-width:560px){.hdr nav a[href="#about"]{display:none}}
+.about{width:min(100%,1180px);margin:0 auto;padding:clamp(1rem,6vh,4rem) var(--gutter) clamp(5rem,14vh,9rem)}
+.about__in{align-items:start}
+.about__pic{grid-column:1/5;margin:0;background:var(--frame);padding:5.5%}
+.about__pic img{display:block;width:100%;height:auto}
+.about__txt{grid-column:6/-1}
+.about__h{margin:0;font-size:clamp(1.8rem,3.5vw,3.5rem);font-weight:500;line-height:1.03;letter-spacing:-.045em;color:var(--grey)}
+.about__h b{font-weight:500;color:var(--fg)}
+.about__p{margin:1.1rem 0 0;max-width:48ch;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.42;color:var(--grey)}
+.about__cred{margin-top:clamp(1.8rem,5vh,3rem);max-width:30rem}
+.night .tagc{border-color:rgba(248,246,242,.24)}
+.about .cred__list{padding-left:.95rem}
+@media (max-width:760px){.about__pic{grid-column:1/-1;max-width:13rem;margin-bottom:1.8rem}.about__txt{grid-column:1/-1}}
 </style>
-<!-- Vercel Web Analytics: served from this domain, no cookies -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="loading">
-<div class="veil" aria-hidden="true"></div>
-<div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="hdr mono">
-  <a href="#top" class="dim"><span data-clock>--:--</span></a>
+  <a href="#top"><b class="hdr__me">Omar</b><span data-clock>--:--</span></a>
   <nav>
     <a href="#work">Work</a>
     <a href="#services">Services</a>
@@ -333,80 +409,90 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
 
   <div class="stage">
     <section class="hero" aria-label="Start">
-      <h1 class="hero__title" data-title>Websites that feel <br class="hb">as good as they look</h1>
+      <h1 class="hero__title" data-title>Design, code and AI. <br class="hb">You get everything</h1>
       <div class="mark" data-mark aria-hidden="true"></div>
-      <p class="hero__credit mono dim" data-credit>Omar · Designer &amp; Developer</p>
+      <p class="hero__credit mono dim" data-credit>01_Websites</p>
     </section>
     <section class="column" id="work" aria-label="Work">
       <div id="pieces"></div>
     </section>
     <div class="hero__foot mono" data-hfoot>
-      <p class="hero__line" data-roll data-foot="left">I build websites, applications and much more with AI</p>
-      <span class="links" data-foot="right"><a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Instagram<i>↗</i></a><a href="https://www.linkedin.com/in/omarjnbz" target="_blank" rel="noopener">LinkedIn<i>↗</i></a><a href="mailto:Omarjnbz@gmail.com">Email<i>↗</i></a></span>
+      <p class="hero__line" data-roll data-foot="left">Software, websites and the AI that runs inside them</p>
+      <span class="dim" data-foot="right">Omar_Designer &amp; Developer</span>
     </div>
   </div>
 
-  <section class="svc" id="services" aria-label="Services">
-    <p class="label mono dim" data-w>Services_In every project</p>
-    <h2 class="svc__title">Every project includes <button type="button" class="svc__w is-on" data-svc="0" aria-pressed="true">design,</button> <button type="button" class="svc__w" data-svc="1" aria-pressed="false">development,</button> <button type="button" class="svc__w" data-svc="2" aria-pressed="false">motion</button> and <button type="button" class="svc__w" data-svc="3" aria-pressed="false">the system behind it</button></h2>
-    <div class="deck" data-deck></div>
-  </section>
 
-  <section class="bridge" aria-label="Next chapter">
-    <a class="bridge__a" href="#arminak" data-bridge aria-label="Explore the details of my work: the system behind Arminak Caravan">
-      <span class="bl l1" aria-hidden="true"><span class="bridge__k mono">Next_Chapter</span><span class="bw" data-side="left">Explore</span></span>
-      <span class="bl l2" aria-hidden="true"><span class="bw" data-side="right">the</span><span class="chip"><span class="chip__pic" data-flip data-chip></span><span class="mono" data-chip-label>Logo</span></span><span class="bw" data-side="left">details</span></span>
-      <span class="bl l3" aria-hidden="true"><span class="bw" data-side="right">of my</span></span>
-      <span class="bl l4" aria-hidden="true"><span class="bw" data-side="left">work</span><i class="bridge__arrow bw" data-side="right">→</i></span>
-    </a>
-  </section>
+  <div class="night" data-night>
 
-  <section class="screen about" id="about">
-    <figure class="about__pic" data-w><img src="img/omar.jpg" alt="Omar"></figure>
-    <p class="label mono dim" data-w>About_Omar</p>
-    <h2 class="big" data-w data-caption>I explore ideas and build them into websites</h2>
-    <div class="about__copy mono">
-      <p data-w data-bold>In my free time I take an idea and turn it into a live site, designed, built and launched with AI, finished properly at the highest level. Got an idea? Let me know, and let's build it together.</p>
-      <p class="dim" data-w data-bold>Commodity trading_Real estate_A festival_Two DJs_A voice agent</p>
-    </div>
-  </section>
+    <section class="svc" id="services" aria-label="Services">
+      <p class="label mono dim">Services_In every project</p>
+      <h2 class="svc__title">Every project includes <button type="button" class="svc__w is-on" data-svc="0" aria-pressed="true">design,</button> <button type="button" class="svc__w" data-svc="1" aria-pressed="false">interaction,</button> <button type="button" class="svc__w" data-svc="2" aria-pressed="false">3D,</button> <button type="button" class="svc__w" data-svc="3" aria-pressed="false">development,</button> <button type="button" class="svc__w" data-svc="4" aria-pressed="false">automation,</button> <button type="button" class="svc__w" data-svc="5" aria-pressed="false">AI</button> and <button type="button" class="svc__w" data-svc="6" aria-pressed="false">the system behind it</button></h2>
+      <div class="deck" data-deck></div>
+    </section>
 
-  <section class="screen latest" id="latest">
-    <p class="label mono dim" data-w>Currently working on_KAS5H concept</p>
-    <h2 class="big" data-w data-caption>What I'm building right now</h2>
-    <div class="panel" id="frames"></div>
-    <a class="latest__open mono" href="https://kas5h.vercel.app/" target="_blank" rel="noopener" data-w>Open the site ↗</a>
-  </section>
+    <section class="bridge" aria-label="Next chapter">
+      <a class="bridge__a" href="#work" data-bridge aria-label="Explore the details of the work">
+        <span class="bl l1" aria-hidden="true"><span class="bridge__k mono">Next_Chapter</span><span class="bw" data-side="left">Explore</span></span>
+        <span class="bl l2" aria-hidden="true"><span class="bw" data-side="right">the</span><span class="chip"><span class="chip__pic" data-flip data-chip></span><span class="mono" data-chip-label></span></span><span class="bw" data-side="left">details</span></span>
+        <span class="bl l3" aria-hidden="true"><span class="bw" data-side="right">of the</span></span>
+        <span class="bl l4" aria-hidden="true"><span class="bw" data-side="left">work</span><i class="bridge__arrow bw" data-side="right">→</i></span>
+      </a>
+    </section>
 
-  <section class="screen touch" id="contact">
-    <p class="label mono dim" data-w>Contact</p>
-    <a class="touch__big" href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener" data-w data-slow>Get in touch</a>
-    <p class="touch__sub" data-w data-bold>I'm ready to build anything<br><span class="dim">Message me on Instagram</span></p>
-    <div class="foot mono">
-      <span class="links"><a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener" data-w>Instagram<i>↗</i></a><a href="https://www.linkedin.com/in/omarjnbz" target="_blank" rel="noopener" data-w>LinkedIn<i>↗</i></a><a href="mailto:Omarjnbz@gmail.com" data-w>Email<i>↗</i></a></span>
-      <span class="dim" data-w>©2026_Designed by <b>Omar</b></span>
-    </div>
-  </section>
+    <section class="idx" aria-label="More work">
+      <p class="idx__h mono dim"><span>More work</span><span data-idx-n></span></p>
+      <ul id="index"></ul>
+    </section>
 
+    <section class="about" id="about" aria-label="About">
+      <div class="about__in g12">
+        <figure class="about__pic"><img src="img/omar.jpg" alt="Omar" width="900" height="900" loading="lazy"></figure>
+        <div class="about__txt">
+          <p class="label mono dim">About_Omar</p>
+          <h2 class="about__h">I’m Omar. I have ideas, AI has the tools, and <b>I make things happen.</b></h2>
+          <p class="about__p">I experiment with the latest models in code, image, video, and voice to push what’s possible and turn random ideas into things that actually exist.</p>
+          <p class="about__p">No fixed playbook. No creative limits. Just ideas, cutting-edge AI, and the obsession to build something different.</p>
+          <div class="about__cred"><p class="tagc">Credits</p><dl class="cred__list"><dt>Design</dt><dd>Omar</dd><dt>Development</dt><dd>Omar</dd><dt>Web animation</dt><dd>Omar</dd></dl></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen touch" id="contact" aria-label="Contact">
+      <p class="label mono dim">Contact</p>
+      <a class="touch__big" href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Get in touch</a>
+      <p class="touch__sub">I’m ready to build anything<br><span class="dim">Message me on Instagram</span></p>
+      <div class="foot mono">
+        <span class="links"><a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Instagram<i>↗</i></a><a href="https://www.linkedin.com/in/omarjnbz" target="_blank" rel="noopener">LinkedIn<i>↗</i></a><a href="mailto:Omarjnbz@gmail.com">Email<i>↗</i></a></span>
+        <span class="dim">©2026_Designed and built by <b>Omar</b></span>
+      </div>
+    </section>
+
+  </div>
 </main>
 
 <div class="sheet" data-sheet hidden role="dialog" aria-modal="true" aria-labelledby="sheetName">
   <div class="sheet__bg"></div>
   <div class="sheet__scroll">
-    <div class="sheet__grid">
-      <div class="sheet__media"><div class="sheet__pic"><img data-s-img alt=""><div class="sheet__stack" data-s-stack aria-hidden="true"></div></div><p class="mono dim"><span data-s-url></span><span data-s-state></span></p></div>
-      <div class="sheet__body">
-        <p class="sheet__top mono dim"><span class="mk"><span data-s-n></span></span><span class="mk"><span data-s-sector></span></span></p>
-        <h3 class="sheet__name mk" id="sheetName"><span data-s-name></span></h3>
-        <p class="sheet__sum" data-s-sum></p>
-        <p class="sheet__kind mono" data-s-kind></p>
-        <button type="button" class="sheet__sysbar" data-s-sysbar hidden><span>Not just a good-looking website</span><i>See the system ↓</i></button>
-        <div class="sheet__rows" data-s-rows></div>
-        <a class="sheet__open mono" data-s-open target="_blank" rel="noopener">Open the live site<i>↗</i></a>
-        <div class="sys" data-s-sys hidden></div>
+    <article class="pj">
+      <h3 class="pj__name" id="sheetName" data-s-name></h3>
+      <div class="pj__meta g12">
+        <p class="pj__n dim" data-s-n></p>
+        <p class="pj__sum" data-s-sum></p>
+        <p class="pj__link"><a data-s-open target="_blank" rel="noopener"><b data-s-openl>View site</b><span class="dim" data-s-url></span></a><span class="dim" data-s-where hidden></span></p>
       </div>
-    </div>
+      <div class="pj__body g12">
+        <div class="frs" data-s-frames></div>
+        <aside class="pj__aside" data-s-aside aria-label="Details">
+          <div><p class="tagc">Credits</p><dl class="cred__list"><dt>Design</dt><dd>Omar</dd><dt>Development</dt><dd>Omar</dd></dl></div>
+          <div><p class="tagc">Built with</p><dl class="cred__list" data-s-spec></dl></div>
+          <div><p class="tagc">What it does</p><ul class="cred__rows" data-s-rows></ul></div>
+        </aside>
+      </div>
+      <button type="button" class="pj__next" data-s-next><span class="pj__k" data-s-nextn></span><span class="pj__nextname" data-s-nextname></span><i>→</i></button>
+    </article>
   </div>
+  <p class="sheet__crumb"><button type="button" data-s-back>Work</button><b data-s-crumb></b></p>
   <button class="sheet__close" type="button" data-s-close>Close_Esc</button>
 </div>
 
@@ -419,65 +505,239 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   var animate = hasGsap && !reduced;
+  function pad(n) { return String(n).padStart(3, "0"); }
+  function two(n) { return String(n).padStart(2, "0"); }
+  /* a picture by its name under img/, and its smaller copy for a touch screen */
+  function img(p, small) { var k = p.lastIndexOf("/") + 1; return "img/" + p.slice(0, k) + (small ? "sm/" : "") + p.slice(k) + ".jpg"; }
 
-  /* ── the sites ── */
-  var P = [
-    ["hero_arminak", "Arminak Caravan", "Commodity trading", "E-commerce with a full admin panel CMS: catalogue, spec sheets, trade map and quotation desk", "https://arminakcaravantrading.com/", ["Product catalogue with spec sheets", "Her own admin to edit the catalogue", "3D trade-route globe", "Quotation request desk", "English and Russian"], "A trading house site that works like a catalogue", "client"],
-    ["hero_ariana", "Ariana Integrity", "Real estate", "Built entirely on Zoho CRM, fully connected and live, with a full video in the hero", "https://www.arianaintegrity.com/", ["Live property listings from the CRM", "Sale and rent search with filters", "Property pages with gallery and enquiry", "Mortgage and investment calculators", "Listings sent to Bayut automatically", "Its own blog"], "A Dubai real estate brokerage, run live from its CRM", "client"],
-    ["hero_nurelite", "Nur Elite", "Real estate", "My first web project: investment advisory led by image and video", "https://nurelite.properties/", ["Image and video on every page", "An off-market collection", "English and Russian"], "My first web project, an investment advisory led by image and video", "client"],
-    ["hero_unheard", "UNHEARD 2.0", "Festival", "A music and wellness gathering in Rishikesh, with pass booking", "https://unheard-f.vercel.app/", ["Illustrated hills hero", "Passes and stay options", "Everything about the gathering on one page"], "A music and wellness gathering in Rishikesh", "idea"],
-    ["hero_jinie", "Jinie Bhatnagar", "Image portfolio", "An image portfolio with 3D effects", "https://omarjnbz.github.io/Jinie-Portfolio/", ["Full-screen studio portrait", "3D WebGL effects", "Editorial type"], "An image portfolio built around one studio portrait, with 3D effects running underneath", "concept"],
-    ["hero_djjinie", "DJ Jinie", "DJ site", "Live set in the hero, a playable music library and booking", "https://jinie.vercel.app/", ["Live set video behind the hero", "A playable music library, The Vault", "Mixes and booking on one page"], "A DJ site built around the live sets", "concept"],
-    ["hero_kash", "KAS5H", "Press kit", "A DJ press kit with records, two characters and bookings", "https://kas5h.vercel.app/", ["Sets as records you can play", "Two characters, KAS5H and MØRF", "Press kit and bookings"], "A press kit for a Delhi selector with two aliases", "concept"],
-    ["hero_bngeva", "EVA", "Voice AI", "A voice agent you talk to in the browser, in 95+ languages", "https://bng-eva.vercel.app", ["Press start and speak", "Answers in 95+ languages", "Live voice, not a recording"], "A voice agent you talk to in the browser", "product"]
+  /* ── the work, in the order it passes. shots: picture, its short name, its
+     title, its sentence, and its shape when it is not 16 by 10 ── */
+  var WORK = [
+    { id: "hero_damsted", sum: "The same firm as an editorial site, with an AI guide", group: "Web", name: "DAMST · Editorial", cat: "New work_AI guide", url: "https://damst-editorial.vercel.app/", loop: true,
+      cap: "Scroll, and the site scrolls with you",
+      scrub: { main: ["img/loop/hero_damsted_s.mp4", 10.3], tour: ["img/walk/hero_damsted_tour.mp4", 29] },
+      loopn: "Film", loopt: "The whole site, in one scroll", loopp: "The live site from its first screen to its last. With a pointer, it moves as you scroll",
+      line: "The same firm as an editorial site. Its AI guide answers from the firm's own material, moves the page to what you asked about, and takes your enquiry",
+      shots: [
+        ["damst/ed-ai-show", "Guide", "Ask, and the page goes there", "“Warehouses in Paraná”: the guide answers from the firm's material and moves the page to Industrial"],
+        ["damst/ed-ai-brief", "Enquiry", "It takes the enquiry for you", "“I want to talk to a broker”: it asks for a name and a way to reach you and fills in the form. Nothing is sent until you press"],
+        ["damst/ed-services", "Services", "Buying, selling or leasing, in any of the five markets", "Six services over one photograph, each a line you can open"],
+        ["damst/ed-markets", "Markets", "From the capital to the coast", "The five markets, one view at a time"]
+      ],
+      does: ["Ask in one line, from any page", "The guide answers from the firm's own material and nothing else", "Ask about a market and the page moves there", "It takes your enquiry and fills in the form; nothing is sent until you press", "Prices go to a broker, your own case to an adviser"],
+      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["AI", "A guide that reads the firm's material and moves the page"], ["Hosting", "Vercel"]] },
+    { id: "hero_damst", sum: "A real estate site told as one day, with an AI that moves the page", group: "Web", name: "DAMST · One Sun", cat: "New work_AI runs the site", url: "https://damst-one-sun.vercel.app/", loop: true,
+      cap: "The AI raises a 14-storey office, floor by floor",
+      line: "A real estate site told as one day under one sun, with an AI guide that answers by moving the page: it flies you there, sets the light, and raises the building you describe",
+      loopn: "Live", loopt: "Ask for a building, and it builds it", loopp: "The question, then a 14-storey office with shops rising on the empty plot. Recorded on the live site",
+      shots: [
+        ["damst/sun-ask", "Ask", "One line, and no chat window", "Press / and ask. The sun is the agent: it answers by moving the scene, with a caption for the words"],
+        ["damst/sun-build", "Build", "It builds what you describe", "“A 14-storey office with shops” is raised floor by floor on the empty plot. Eight kinds of building, and it says that it is an illustration"],
+        ["damst/sun-show", "Show", "It takes you there", "“Warehouses near Curitiba” flies to industrial and logistics and opens what the firm does there"],
+        ["damst/sun-light", "Light", "It studies the light", "Ask about a west-facing balcony at 5 pm in June: it sets the clock and the calendar, turns the camera to that side, and reads out the real sun data"]
+      ],
+      does: ["Ask in one line: the AI answers by moving the scene, not by chatting", "It builds what you describe, floor by floor, on the empty plot", "It flies to a market or a place and circles it in light", "It sets the clock and the calendar to study the light, with computed sun data", "It takes an enquiry as a conversation; nothing is sent until the visitor presses", "It talks: live speech in and out, with the same tools", "It can use eight tools and nothing else, and its facts are the firm's own brief"],
+      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["3D", "Three.js, every scene generated in code"], ["AI", "A language model limited to eight tools"], ["Voice", "Live speech to speech over WebRTC"], ["Fallback", "A rule-based guide in the browser, so it never goes quiet"], ["Hosting", "Vercel"]] },
+    { id: "hero_kash", sum: "A DJ press kit with records you can play", group: "Web", name: "KAS5H", cat: "Concept_Press kit", url: "https://kas5h.vercel.app/", loop: true,
+      line: "A press kit for a Delhi selector with two aliases: the sets as records you can play, two characters on one page, and every link a promoter needs",
+      loopn: "Live", loopt: "The site, playing", loopp: "A silent loop of the live site",
+      does: ["Sets as records you can play", "Two characters on one site, KAS5H and MØRF", "A press and promo kit, with photos ready to download", "Bookings, with every link a promoter needs"],
+      tech: [["Front end", "React, Vite"], ["Motion", "GSAP, ScrollTrigger, Lenis"], ["Sound", "Web Audio"], ["Hosting", "Vercel"]] },
+    { id: "hero_ariana", sum: "A Dubai brokerage run live from its CRM", group: "UAE", name: "Ariana Integrity", cat: "Dubai_Real estate", url: "https://www.arianaintegrity.com/", loop: true,
+      line: "A Dubai real estate brokerage run live from its CRM: built entirely on Zoho CRM, fully connected, with a full video in the hero",
+      loopn: "Live", loopt: "The site, playing", loopp: "A silent loop of the live site",
+      does: ["Live property listings from the CRM", "Sale and rent search with filters", "Property pages with gallery and enquiry", "Mortgage and investment calculators", "Listings sent to Bayut automatically", "Its own blog"],
+      tech: [["Front end", "HTML, Tailwind"], ["Motion", "GSAP, ScrollTrigger, Lenis"], ["Data", "Zoho CRM, Supabase"], ["Hosting", "Hostinger"]] },
+    { id: "hero_nurelite", sum: "Real estate investment advisory, led by image and video", group: "UAE", name: "Nur Elite", cat: "Dubai_Real estate", url: "https://nurelite.properties/", loop: true,
+      line: "A real estate investment advisory working from Dubai, led by image and video on every page",
+      loopn: "Live", loopt: "The site, playing", loopp: "A silent loop of the live site",
+      does: ["Image and video on every page", "An off-market collection", "English and Russian"],
+      tech: [["Front end", "HTML, Tailwind"], ["Motion", "GSAP, ScrollTrigger"], ["Media", "Vimeo, Supabase"], ["Hosting", "Hostinger"]] },
+    { id: "hero_eam", sum: "Residence and citizenship advisory, every map drawn in code", group: "UAE", name: "EAM Global", cat: "Dubai_Immigration advisory", url: "https://www.eam-global.lat/",
+      line: "Residence, citizenship and relocation from a Dubai advisory, with every map and document on the site drawn in code",
+      does: ["A page for each programme and country, from one template", "Maps, stamps, a boarding pass and a roadmap document, all drawn in code", "Free country guides, printed to PDF from the site itself", "All copy and tables in one place, so text is edited without touching a component"],
+      tech: [["Front end", "Next.js, React, TypeScript"], ["Motion", "GSAP, Lenis"], ["Maps", "Built from Natural Earth data"], ["Hosting", "Vercel"]] },
+    { id: "hero_arminak", sum: "A trading house site that works like a catalogue", group: "UAE", name: "Arminak Caravan", cat: "Abu Dhabi_Commodity trading", url: "https://arminakcaravantrading.com/", loop: true,
+      line: "A trading house site that works like a catalogue, and the whole system behind it: identity, a catalogue she edits herself, and the handover",
+      loopn: "Live", loopt: "The site, playing", loopp: "A silent loop of the live site",
+      does: ["Product catalogue with spec sheets", "Her own admin to edit the catalogue", "3D trade-route globe", "Quotation request desk", "English and Russian"],
+      tech: [["Front end", "HTML, CSS and JavaScript"], ["Catalogue", "Her own admin, in English and Russian"], ["Globe", "3D trade routes on canvas"], ["Hosting", "Hostinger"]] },
+    { id: "ivr", sum: "The whole IVR and OBD workflow, with the manual work done by an AI agent", group: "Tools", name: "IVR Studio", cat: "Tool_Voice platform", where: "Internal_Shown on a sample flow", loop: true,
+      cap: "The studio, feature by feature",
+      line: "Imagine the entire IVR and OBD operation, from the first script to the launch. Every step that used to be done by hand is now done by an AI agent, with a person approving",
+      loopn: "Film", loopt: "Every feature, one at a time", loopp: "Recorded in the running app on a sample flow. The picture moves in on each part as it is used: the script and its voices, the flow, the Copilot, a test call, the three reviewers and what ships",
+      shots: [
+        ["tools/ivr2-studio", "Studio", "Write it, tag it, voice it", "A library of prompts, the script with its delivery cues, three voice providers to choose from, and background music under the voice"],
+        ["tools/ivr2-canvas", "Flow Builder", "Every call is a flow you can open", "IVR and OBD calls drawn as nodes. Open one and its words, its audio and its keys are beside it"],
+        ["tools/ivr2-copilot", "Copilot", "Say the change, and it edits the flow", "It says what it can do and what it won't: it builds steps, rewrites lines and sets parameters, and never invents a price or a keypress"],
+        ["tools/ivr2-simulator", "Simulator", "Call it yourself before a caller does", "A handset that plays the call step by step, with test callers who hang up, stay silent or press the wrong key"],
+        ["tools/ivr2-checks", "Three reviewers", "Checked before a client hears it", "Wiring, test calls and the script are each reviewed, and a failure keeps the flow from reaching the client"]
+      ],
+      does: ["Studio: write a prompt, tag its delivery, voice it with any of three providers, add background music", "Flow Builder: IVR and OBD calls as flows you draw, import or describe", "A Copilot on every page: say the change in plain words and it edits the flow", "A simulator that plays the call on a handset, with test callers", "Three reviewers before a client hears it: wiring, test calls and the script", "One bundle to ship: the voiced audio, the flow file, the PDF and the sign-off", "Analysis agents that read the daily numbers and say which prompt to fix first"],
+      tech: [["Front end", "React, Vite, Tailwind"], ["Server", "Node, Express"], ["AI", "Claude and the Claude Agent SDK"], ["Voice", "Three text-to-speech engines"]] },
+    { id: "pulse", sum: "A status dashboard you can read in a minute", group: "Tools", name: "Tracker", cat: "Tool_Status dashboard", where: "Private_Shown on demo data",
+      line: "A status dashboard built around its interface: four numbers, colour only where it means something, one floating bar for the whole app, and every figure opens what it counts",
+      shots: [
+        ["tools/pulse-brief", "Brief", "For anyone with a minute", "Four number tiles, then every account grouped by status with its go-live, phase, open work and blocker"],
+        ["tools/pulse-account", "Account", "Where it's stuck", "One account: a strip of numbers, the blocker, and a chart of plan, time past plan, revised date and go-live beside the chosen task in full"],
+        ["tools/pulse-deployments", "Deployments", "Every account, worst first", "Filters by status, manager and product, and under the list every deployment on the road to its go-live"],
+        ["tools/pulse-ongoing", "Ongoing", "Whose is it, and for how long", "A card per deployment with a line per open task: who has it, how many days, and whether it affects the go-live"]
+      ],
+      does: ["Four number tiles, and every one is a way in", "Red, amber and green used only for status, as a dot or a tag", "One floating glass bar for the whole app, on desktop and on a phone", "A chart that shows where each account is stuck, with the chosen task in full beside it", "Light and dark, and a first-visit guide in four steps", "Plain wording by rule: the pages state facts and never raise their voice"],
+      tech: [["Front end", "Next.js 15, React 19, TypeScript, Tailwind 4"], ["Charts", "Recharts"], ["Motion", "Motion"], ["Data", "Read straight from the team's sheet"], ["Tests", "Vitest, every rule covered"]] },
+    { id: "dailytrack", sum: "One window for people who run several departments, with an AI agent", group: "Tools", name: "Daily Track", cat: "Mac app_AI agent", where: "Private_A Mac app", panel: true,
+      cap: "Maya_The AI agent inside it",
+      line: "A Mac app for someone who runs several departments. It is built to connect the task boards, the calendar, the mail and the CRM: add an API and it is in. Maya, its AI agent, tells you out loud what needs you",
+      does: ["One window for every department: what needs you, team by team and person by person", "Built to connect task boards, calendar, mail and CRM: add an API and it is in", "Maya, the AI agent: ask her anything about the teams, in English, Hindi or Hinglish", "She answers out loud, and you can interrupt her by talking", "“Brief me” says it in order: how many things need you, the first three and who has them, what is past its deadline, which teams need attention", "Every card has its next step: nudge the owner, prepare a check-in, draft a reply", "Pages for accounts, people, breaches and the checklist, and ⌘K reaches all of them", "Mark an item seen, snooze it or leave a note; all of it stays on the Mac", "The rules are yours to read and change: a blocker left open, a date moved three times, fourteen days without movement", "Her voice is a setting: expressive, or fast enough to start in a fifth of a second", "Read only: nothing in the boards is ever changed"],
+      tech: [["App", "Swift and SwiftUI, with macOS Liquid Glass"], ["Agent", "A language model that calls the app's own functions"], ["Voice", "Speech in with barge-in, a natural voice out"], ["Sources", "Task boards today; calendar, mail and CRM by API"], ["Rules", "Plain rules, unit tested. No AI decides a colour"]] },
+    { id: "hero_bngeva", sum: "An interactive voice agent you talk to in the browser", group: "Tools", name: "EVA", cat: "Product_Interactive voice", url: "https://bng-eva.vercel.app", loop: true,
+      line: "An interactive voice agent: press start and talk, and it talks back in real time, in 95+ languages",
+      loopn: "Live", loopt: "Press start and speak", loopp: "Live voice, not a recording",
+      shots: [
+        ["tools/eva-in-call", "In a call", "The agent's portrait and a live transcript", "Mute and End call under it. The agent answers in the caller's language", 1.833]
+      ],
+      does: ["Press start and speak: live voice, not a recording", "Speech in, a language model, speech out, in real time", "Answers in 95+ languages", "A web studio to build, tune and try agents", "One link per client, in its own brand and languages"],
+      tech: [["Front end", "React 19, Vite, TypeScript"], ["Server", "Python, FastAPI, WebSocket"], ["Speech", "Azure Speech in, ElevenLabs out"], ["Brain", "Azure OpenAI"], ["Hosting", "Vercel and Render"]] },
+    { id: "sputnik", sum: "A Mac app that lets your mic do everything", group: "Tools", name: "Sputnik", cat: "Mac app_Voice", where: "Free_For macOS",
+      line: "Hold a key and talk. It types what you say, types it in another language, or does what you tell it with the selected text. Your clipboard history and translation sit at the cursor too, and everything runs on the Mac",
+      shots: [
+        ["tools/sputnik-dictation", "Dictation", "Hold fn, talk, let go", "It's typed where you are. With Shift it comes out in another language; with Control you tell it what to do with the selected text", 1.5],
+        ["tools/sputnik-hero-dark", "Overview", "Three things, right at your cursor", "Clipboard history, a translation card and the dictation bar, the way they sit over whatever you are doing", 1.714],
+        ["tools/sputnik-clipboard", "Clipboard", "Your clipboard history, at the cursor", "Tap Option twice. Search it, paste with Return or ⌘1 to 9, paste several at once, keep snippets and secrets", 1.5],
+        ["tools/sputnik-translate", "Translate", "Translate the selected text, in any app", "Tap Control twice. The translation opens in a card with Copy and Replace", 1.5],
+        ["tools/sputnik-actions", "Actions", "⌘K: actions for any item", "Paste, edit, translate, save as a secret, and message, call or add to Calendar when the text has a number or a date", 1.5]
+      ],
+      does: ["Hold fn, talk, let go: it's typed where you are", "Talk in one language and have it typed in another", "Tell it what to do with the selected text: make it shorter, translate it", "Clipboard history that opens at the cursor", "Translate or proofread the selected text in any app", "Secrets behind Touch ID; copied passwords disappear after 10 minutes", "Any of 20 languages", "No account, no cloud, no tracking"],
+      tech: [["App", "Swift 6, SwiftUI and AppKit"], ["Speech", "Apple's on-device recognition"], ["Translation", "Apple's on-device translation"], ["Licence", "MIT, open source"]] }
   ];
-  var KIND = {
-    client: ["Client site_End to end", "A client site I built end to end: design, development and launch, all done by me"],
-    idea: ["Idea_Not launched", "An idea that never went live. Designed and built, then left on the shelf"],
-    concept: ["Concept", "A concept, made on my own and not commissioned. The names, music and images belong to their owners and appear here only to show the design"],
-    product: ["Product", "A product build, live and working"]
+  /* the parts of the column: a small line inside a part, a number and a large line where a new part begins */
+  var CHAP = { UAE: ["Websites_Dubai and the UAE"], Tools: ["02_Tools and apps", "Software people work in all day"] };
+
+  /* the rest, one line each */
+  var MORE = [
+    ["4PLAY", "DJ site", "https://4play-me.vercel.app/"], ["UNHEARD 2.0", "Festival", "https://unheard-f.vercel.app/"],
+    ["DJ Jinie", "DJ site", "https://jinie.vercel.app/"], ["Jinie Bhatnagar", "Image portfolio", ""]
+  ];
+
+  /* a walk through the live site, recorded as a film; each chapter is the moment its part comes up */
+  var WALK = {
+    hero_kash: [8.73, [[0, "The first screen"], [2.13, "The latest EP and the record crate"], [3.85, "Press and promo kit, photos ready to download"], [5.7, "One selector, two signals: KAS5H and MØRF"], [7.67, "Bookings, with every link a promoter needs"]]],
+    hero_arminak: [7.87, [[0, "The first screen"], [2.28, "Shop by category: grains, oils, dairy and sugar"], [3.99, "Trade corridors and waypoints on the 3D globe"], [5.04, "Who it suits, as a checklist for buyers"], [6.14, "The quotation desk: send your supply requirements"]]],
+    hero_ariana: [13.27, [[0, "The first screen"], [2.66, "Built on trust, with the numbers that back it"], [3.8, "The portfolio, live from the CRM, for sale and to rent"], [7.66, "Sell your property: book a valuation"]]],
+    hero_nurelite: [6.39, [[0, "The first screen"], [2.45, "The founder, in her own words"], [3.77, "The services, then the collection"], [5.26, "Places in the collection and where it reaches"]]]
   };
-  var K = [
-    ["kash_deck", "The record crate", "Sets", "His sets as records, each one plays on the page"],
-    ["kash_press", "Press kit", "Press", "Photos and bio, ready for promoters in one go"],
-    ["kash_signals", "Two characters", "Aliases", "KAS5H the groove side, MØRF the pressure side"],
-    ["kash_footer", "Bookings", "Footer", "Every link a promoter needs, in one block"]
-  ];
-  /* Arminak Caravan: what the client got besides the pages, told as chapters
-     inside its sheet. Two of the three openings are hosted here; the one she
-     chose runs on her own site and is not served from this one. */
+  /* Arminak Caravan: what the client got besides the pages */
   var SYS = { hero_arminak: {
-    eyebrow: "Not just a website_What she got",
     title: "It's not a website. It's a system.",
     lead: "The pages are the part you can see. Behind them she got an identity, a catalogue she edits herself, two more openings, and a handover that explains how all of it runs",
     chapters: [
-      ["ac_logo", "The logo, and the nine behind it", "Logo_Fourteen drawn", "Fourteen marks were drawn and ten kept. The one in use is the first on the sheet: a laden caravan under a crescent. The other nine are hers as well, if she ever wants a change", ["The logo", "Fourteen drawn_Ten kept"]],
-      ["op", "The openings", "Opening_Two to see", "Three finished openings were built for one site. The one she chose runs on her site today. These are the other two, hosted right here: " + (touch ? "they play below, tap one to see it run full screen" : "hover to preview, open one to see it run full screen"), ["The openings", "Hover to preview"]],
-      ["ac_cms_list", "The catalogue she runs", "CMS_Hers", "Sign in, add a commodity, press Publish. Nothing a visitor sees moves until she does, and no developer is in the loop", ["The catalogue", "She runs it"]],
-      ["ac_cms_edit", "One product, both languages", "CMS_EN and RU", "One form holds the English and the Russian: the specs a buyer scans, the packing, the terms", ["One product", "EN_RU"]],
-      ["ac_brand", "The brand book", "Brand_Nine pages", "Palette, type and a nine-page manual, delivered as files, so a printer, a packaging supplier or a stand builder follows the same rules", ["The brand book", "Delivered as files"]],
-      ["ac_handover", "The handover", "Handover_Private", "One private page with everything she owns and how to run it: the site, the marks, the catalogue, the hosting and what happens next", ["The handover", "Private page"]]
+      ["ac_logo", "Logo", "The logo, and the nine behind it", "Fourteen marks were drawn and ten kept. The one in use is the first on the sheet: a laden caravan under a crescent"],
+      ["ac_cms_list", "Catalogue", "The catalogue she runs", "Sign in, add a commodity, press Publish. Nothing a visitor sees moves until she does, and no developer is in the loop"],
+      ["ac_cms_edit", "Product", "One product, both languages", "One form holds the English and the Russian: the specs a buyer scans, the packing, the terms"],
+      ["ac_brand", "Brand book", "The brand book", "Palette, type and a nine-page manual, delivered as files, so a printer or a stand builder follows the same rules"],
+      ["ac_handover", "Handover", "The handover", "One private page with everything she owns and how to run it: the site, the marks, the catalogue, the hosting and what happens next"]
     ],
     openings: [
       ["night", "The night caravan", "Plays by itself, then the frame closes into the logo as you scroll", "arminak/hero/night/"],
       ["lineup", "The line-up", "Driven by your scroll: the caravan walks, night turns to day, the page rises over the film", "arminak/hero/"]
-    ],
-    note: "These are the kinds of openings I go for. The line-up is a 3D opening built on her brand, and I can build one on yours"
+    ]
   } };
-  var STRIPS = touch ? 6 : 10;
-  var sio = ("IntersectionObserver" in window && animate) ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } });
-  }, { threshold: .2 }) : null;
-  function sliced(file) {
-    var s = '<div class="slice" aria-hidden="true">';
-    for (var k = 0; k < STRIPS; k++) s += '<i style="--d:' + k + ';background-image:url(img/' + (touch ? "sm/" : "") + file + '.jpg);background-position:' + (k / (STRIPS - 1) * 100) + '% 0"></i>';
-    return s + "</div>";
-  }
-  function watchSlice(root) { var el = root.querySelector(".slice"); if (sio) sio.observe(el); else el.classList.add("in"); }
 
-  /* ── the column: every site as a framed loop. The loop is attached the first
-     time it comes near the screen and plays only while it is on it. ── */
-  var pieces = document.getElementById("pieces");
+  var MAYA = '<div class="maya"><div class="maya__top"><span>Maya_AI agent</span><span>Daily Track_macOS</span></div>' +
+    '<div class="maya__mid"><span class="maya__orb"><canvas data-orb width="240" height="240" aria-hidden="true"></canvas></span><p class="maya__say">“Brief me”</p>' +
+    '<p class="maya__state"><span data-maya-state>Listening</span><span class="maya__sub">English · हिंदी · Hinglish</span></p></div>' +
+    '<p class="maya__flag"><span class="k">Needs you</span><span>Due 18 Nov · moved 3× · no update for 9 days</span></p></div>';
+  /* the app's own window, redrawn from the app with demo data: the real one holds a company's live work */
+  function pwCard(c, name, tag, cls, n, text, who) {
+    return '<div class="pw__card"><p class="pw__ch"><i style="background:' + c + '"></i><span><b>' + name + '</b><small class="' + cls + '">' + tag + "</small></span>" + (n ? "<em>" + n + "</em>" : "") + '</p><p class="pw__ct">' + text + '</p><p class="pw__acts"><span>What should I do?</span><span>Message ' + who + "</span></p></div>";
+  }
+  var DTW = '<div class="dtw"><div class="pw__l"><p class="pw__hi">Good evening</p><p class="pw__sum">8 things need you, starting with Nova Arcadia.</p>' +
+    '<p class="pw__chips"><span>Monday, 7 December</span><span class="bad">8 need you</span><span class="warn">13 SLA breaches</span></p>' +
+    '<p class="pw__tabs"><span>Focus <b>8</b></span><span class="on">Teams <b>5</b></span><span>Coming up <b>4</b></span><span>People <b>18</b></span></p>' +
+    '<div class="pw__cards">' +
+      pwCard("#4f8df7", "Deployment", "Needs you", "bad", 3, "Doing poorly, with many open items and ageing critical work; watch the repeated breaches.", "Alex") +
+      pwCard("#35c48d", "SysOps", "Needs you", "bad", 5, "Doing poorly, with many open items and ageing critical work; watch the blockers.", "Sam") +
+      pwCard("#a06cf5", "Account Mgmt", "Worth watching", "warn", "", "Mixed, with a small backlog and items to watch.", "Rio") +
+      pwCard("#6c7cf5", "AI", "Worth watching", "warn", "", "Mixed, with a small backlog and items to watch.", "Kai") +
+      pwCard("#ef5fa0", "BizOps", "Not connected yet", "", "", "No connected boards yet; nothing to watch right now.", "Noor") +
+    "</div></div>" +
+    '<div class="pw__r"><div class="pw__rail"><p class="pw__rh"><b>Inbox</b><small>Sample · mail not connected</small></p>' +
+      '<p class="pw__row"><i></i><b>Nova Arcadia</b><span>Billing outage, root cause found; needs your approval</span></p>' +
+      '<p class="pw__row"><i></i><b>Operator NOC</b><span>Call completion dropped on the evening peak</span></p>' +
+      '<p class="pw__row"><i></i><b>Steppe Borealis</b><span>Proposal: can you review it before Friday?</span></p></div>' +
+    '<div class="pw__say">Evening. Eight things need you today, starting with Nova Arcadia. Ask me anything.</div>' +
+    '<div class="pw__foot"><p class="maya__state"><span data-maya-state>Listening</span><span class="maya__sub">English · हिंदी · Hinglish</span></p><span class="maya__orb"><canvas data-orb width="160" height="160" aria-hidden="true"></canvas></span></div></div></div>';
+  function pwFocus(c, name, why, act) { return '<div class="pw__fc" style="--c:' + c + '"><b>' + name + '</b><small class="bad">' + why + "</small><span>" + act + "</span></div>"; }
+  var DTF = '<div class="dtw"><div class="pw__l"><p class="pw__hi">Good evening</p><p class="pw__sum">8 things need you, starting with Nova Arcadia.</p>' +
+    '<p class="pw__chips"><span>Monday, 7 December</span><span class="bad">8 need you</span><span class="warn">13 SLA breaches</span></p>' +
+    '<p class="pw__tabs"><span class="on">Focus <b>8</b></span><span>Teams <b>5</b></span><span>Coming up <b>4</b></span><span>People <b>18</b></span></p>' +
+    '<div class="pw__cards">' +
+      pwFocus("#ff7a74", "Nova Arcadia", "Blocker open", "Nudge Alex") + pwFocus("#ff7a74", "Steppe Borealis", "Blocker open", "Nudge Sam") + pwFocus("#ff7a74", "Petra Caldera", "Blocker open", "Nudge Rio") +
+      pwFocus("#f7c05a", "Delta Deltora", "Repeated breaches", "Nudge Kai") + pwFocus("#f7c05a", "Kai", "Breaching SLA", "Prep a check-in") + pwFocus("#f7c05a", "Noor", "Breaching SLA", "Prep a check-in") +
+    "</div>" +
+    '<p class="pw__lh">Happening</p><p class="pw__li"><i></i>Delta Deltora: date moved 6×</p><p class="pw__li"><i></i>SysOps: critical work ageing</p>' +
+    '<p class="pw__lh">Coming up</p><p class="pw__li"><i></i>You meet Kai in 19 hours</p></div>' +
+    '<div class="pw__r"><div class="pw__rail"><p class="pw__rh"><b>Inbox</b><small>Sample · mail not connected</small></p>' +
+      '<p class="pw__row"><i></i><b>Nova Arcadia</b><span>Billing outage, root cause found; needs your approval</span></p>' +
+      '<p class="pw__row"><i></i><b>Operator NOC</b><span>Call completion dropped on the evening peak</span></p></div>' +
+    '<div class="pw__say">You’ve got no meetings today, and eight items need you.<ul><li>Nova Arcadia telephony is blocked.</li><li>Steppe Borealis port is not open.</li><li>Petra Caldera validation is blocked.</li><li>Delta Deltora has repeated SLA breaches.</li></ul></div>' +
+    '<div class="pw__foot"><p class="maya__state"><span>Maya is speaking</span><span class="maya__sub">Talk to interrupt her</span></p><span class="maya__orb"><canvas data-orb width="160" height="160" aria-hidden="true"></canvas></span></div></div></div>';
+  /* her orb, as the app draws it: a dotted sphere turning in a glass bubble, in her own
+     colours. It turns only while it is on the screen. Beside it, what she is doing */
+  var ORB = [[250, 148, 84], [245, 102, 140], [179, 115, 250], [250, 184, 102]], orbs = [], orbRaf = 0;
+  var PTS = (function (n) { var p = [], g = Math.PI * (3 - Math.sqrt(5)); for (var k = 0; k < n; k++) { var y = 1 - k / (n - 1) * 2, r = Math.sqrt(1 - y * y), t = g * k; p.push([Math.cos(t) * r, y, Math.sin(t) * r]); } return p; })(260);
+  function orbDraw(now) {
+    orbRaf = 0; var live = false;
+    orbs = orbs.filter(function (c) { return c.isConnected; });
+    orbs.forEach(function (c) {
+      if (!c._seen) return; live = true;
+      var x = c.getContext("2d"), W = c.width, R = W * .37, a = now / 2600, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(.35), st = Math.sin(.35);
+      x.clearRect(0, 0, W, W);
+      PTS.forEach(function (p) {
+        var X = p[0] * ca + p[2] * sa, Z0 = -p[0] * sa + p[2] * ca, Y = p[1] * ct - Z0 * st, Z = p[1] * st + Z0 * ct;
+        var d = (Z + 1) / 2, k = ((Math.atan2(p[1], p[0]) / Math.PI + 1) * 2 + now / 4000) % 4, n = Math.floor(k), f = k - n, A = ORB[n % 4], B = ORB[(n + 1) % 4];
+        x.fillStyle = "rgba(" + Math.round(A[0] + (B[0] - A[0]) * f) + "," + Math.round(A[1] + (B[1] - A[1]) * f) + "," + Math.round(A[2] + (B[2] - A[2]) * f) + "," + (.22 + .78 * d).toFixed(2) + ")";
+        x.beginPath(); x.arc(W / 2 + X * R, W / 2 + Y * R, W * (.006 + .012 * d), 0, 6.2832); x.fill();
+      });
+    });
+    if (live && !reduced) orbRaf = requestAnimationFrame(orbDraw);
+  }
+  var orbIO = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._seen = e.isIntersecting; }); if (!orbRaf) orbRaf = requestAnimationFrame(orbDraw); }) : null;
+  function orbWire(root) {
+    [].forEach.call(root.querySelectorAll("canvas[data-orb]"), function (c) { if (c._on) return; c._on = true; c._seen = !orbIO; orbs.push(c); if (orbIO) orbIO.observe(c); });
+    if (!orbRaf) orbRaf = requestAnimationFrame(orbDraw);
+  }
+  var MSTATE = [["Listening", "English · हिंदी · Hinglish"], ["Thinking", ""], ["Looking it up", ""], ["Writing your briefing", ""], ["Speaking", "Talk to interrupt her"]], mAt = 0;
+  if (!reduced) setInterval(function () {
+    mAt = (mAt + 1) % MSTATE.length;
+    [].forEach.call(document.querySelectorAll("[data-maya-state]"), function (el) { el.textContent = MSTATE[mAt][0]; el.nextSibling.textContent = MSTATE[mAt][1]; });
+  }, 2400);
+
+  /* a film that follows the scroll, where there is a pointer and motion is welcome;
+     elsewhere it simply plays. Its time eases toward where the scroll says it should be */
+  function scrubOK() { return animate && !touch && innerWidth > 860; }
+  function scrubber(v, getP, dur, told) {
+    var want = 0, cur = 0, raf = 0, on = true;
+    /* the whole film is fetched into memory first: then any moment of it can be shown at once, whatever serves the page */
+    if (v.dataset.src && window.fetch) fetch(v.dataset.src).then(function (r) { return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); set(); }).catch(function () { v.src = v.dataset.src; });
+    else if (v.dataset.src) v.src = v.dataset.src;
+    function tick() {
+      raf = 0;
+      cur += (want - cur) * .2; if (Math.abs(want - cur) < .012) cur = want;
+      if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - cur) > .02) v.currentTime = cur;
+      if (told) told(cur, dur);
+      if (on && (cur !== want || v.seeking || v.readyState < 1)) raf = requestAnimationFrame(tick);
+    }
+    function set() { want = Math.max(0, Math.min(1, getP())) * (dur - .08); if (on && !raf) raf = requestAnimationFrame(tick); }
+    return { set: set, live: function (x) { on = x; if (x) set(); } };
+  }
+  function vid(it, extra) { return '<video muted loop playsinline preload="none" poster="img/loop/' + it.id + '.jpg" data-src="img/loop/' + it.id + '.mp4" aria-hidden="true"' + (extra || "") + "></video>"; }
+  /* the picture a piece is known by: what flies when its page opens */
+  function picOf(it) { return it.panel ? "" : it.loop ? "img/loop/" + it.id + ".jpg" : it.shots && it.shots.length ? img(it.shots[0][0], touch) : img(it.id, touch); }
+
+  /* ── the column: every piece as a framed loop. A loop is attached the first time
+     it comes near the screen and plays only while it is on it ── */
+  var pieces = document.getElementById("pieces"), shows = [], scrubs = [], lit = null, grp = "";
   var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
@@ -485,32 +745,71 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
       else v.pause();
     });
   }, { rootMargin: "25% 0px", threshold: .01 }) : null;
-  P.forEach(function (p, i) {
-    var S = SYS[p[0]], art = document.createElement("article");
-    art.className = "show is-" + p[7];
-    art.innerHTML = '<h3 class="show__name">' + p[1] + "</h3>" +
-      '<a class="show__frame" href="' + p[4] + '" target="_blank" rel="noopener" aria-label="' + p[1] + ", " + p[2] + '. Show the details">' +
-        '<div class="show__box" data-flip><video muted loop playsinline preload="' + (i ? "none" : "auto") + '" poster="img/loop/' + p[0] + '.jpg" data-src="img/loop/' + p[0] + '.mp4" width="960" height="600" aria-hidden="true"></video>' +
-        '<span class="kind mono">' + KIND[p[7]][0] + "</span></div></a>" +
-      '<a class="show__view" href="' + p[4] + '" target="_blank" rel="noopener" aria-label="' + p[1] + '. Show the details"><i>→</i>View</a>';
+  WORK.forEach(function (it, i) {
+    it.n = i + 1; it.shots = it.shots || [];
+    if (it.group !== grp) {
+      grp = it.group;
+      if (CHAP[grp]) { var c = document.createElement("div"); c.className = "chap" + (CHAP[grp][1] ? " chap--big" : ""); c.innerHTML = '<p class="mono dim">' + CHAP[grp][0] + "</p>" + (CHAP[grp][1] ? "<h2>" + CHAP[grp][1] + "</h2>" : ""); pieces.appendChild(c); }
+    }
+    var art = document.createElement("article"), href = it.url || "#", stack = !it.panel && !it.loop && it.shots.length > 1, sc = !!it.scrub && scrubOK();
+    art.className = "show"; art.dataset.id = it.id; art._it = it; art._k = 0;
+    art.innerHTML = '<div class="show__l"><h3 class="show__name">' + it.name + '</h3><p class="show__cat mono dim">' + it.cat + "</p></div>" +
+      '<a class="show__frame" href="' + href + '" aria-label="' + it.name + ", " + it.cat.replace(/_/g, ", ") + '. Show the details"><div class="show__box" data-flip><div class="scr' + (stack ? " scr--stack" : "") + '">' +
+        (it.panel ? MAYA : sc ? '<video muted playsinline preload="auto" poster="img/loop/' + it.id + '.jpg" data-src="' + it.scrub.main[0] + '" data-scrub aria-hidden="true"></video>' : it.loop ? vid(it) : '<img class="on" src="' + picOf(it) + '" alt="" loading="' + (i ? "lazy" : "eager") + '">') +
+      "</div></div></a>" +
+      '<p class="show__cap mono dim" data-cap aria-hidden="true">' + (it.cap || (stack ? "01/" + two(it.shots.length) + "_" + it.shots[0][1] : "")) + "</p>" +
+      '<a class="show__view" href="' + href + '" aria-label="' + it.name + '. Show the details"><i>→</i><span>View</span></a>';
     var frame = art.querySelector(".show__frame"), v = art.querySelector("video");
     [frame, art.querySelector(".show__view")].forEach(function (a) {
       a.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        e.preventDefault(); openSheet(i, frame);
+        if (it.url && (e.metaKey || e.ctrlKey || e.shiftKey || e.button)) return;
+        e.preventDefault(); openSheet(it, art);
       });
     });
-    if (vio) vio.observe(v); else { v.src = v.dataset.src; v.play(); }
-    if (S) {
-      /* Arminak: under its frame, the way into the system */
-      var more = document.createElement("div"); more.className = "more";
-      more.innerHTML = '<p class="more__t"><small>Not just a good-looking website</small>It\'s an entire system</p>' +
-        '<button type="button" class="more__b">See the system<i>→</i></button>';
-      more.querySelector("button").addEventListener("click", function () { openSheet(i, frame, true); });
-      art.appendChild(more);
-    }
-    pieces.appendChild(art);
+    if (v && sc) {
+      /* from the top of the page until its frame has left the screen */
+      var bx = art.querySelector(".show__box");
+      scrubs.push(scrubber(v, function () { return scrollY / Math.max(1, bx.getBoundingClientRect().bottom + scrollY); }, it.scrub.main[1]));
+    } else if (v) { if (vio) vio.observe(v); else { v.src = v.dataset.src; v.play(); } }
+    pieces.appendChild(art); shows.push(art);
   });
+  orbWire(pieces);
+  /* a piece with several screens turns through them while it is the one in the middle */
+  function turn(art, on) {
+    var it = art._it, scr = art.querySelector(".scr"), cap = art.querySelector("[data-cap]");
+    clearInterval(art._t); art._t = 0;
+    if (!on || reduced || !scr.classList.contains("scr--stack")) return;
+    if (!art._built) { art._built = true; it.shots.slice(1).forEach(function (s) { var im = new Image(); im.alt = ""; im.src = img(s[0], touch); scr.appendChild(im); }); }
+    art._t = setInterval(function () {
+      var ims = scr.querySelectorAll("img"), next = (art._k + 1) % ims.length;
+      if (!ims[next].complete) return;
+      ims[art._k].classList.remove("on"); art._k = next; ims[next].classList.add("on");
+      cap.textContent = two(next + 1) + "/" + two(ims.length) + "_" + it.shots[next][1];
+    }, 2600);
+  }
+  /* the piece nearest the middle of the screen is the one that speaks */
+  var findRaf = 0;
+  function find() {
+    var mid = innerHeight / 2, best = null, bd = 1e9;
+    shows.forEach(function (a) {
+      var r = a.querySelector(".show__box").getBoundingClientRect(), c = r.top + r.height / 2, d = Math.abs(c - mid);
+      if (c > innerHeight * .1 && c < innerHeight * .9 && d < bd) { bd = d; best = a; }
+    });
+    if (best === lit) return;
+    if (lit) { lit.classList.remove("is-on"); turn(lit, false); }
+    lit = best;
+    if (lit) { lit.classList.add("is-on"); turn(lit, true); }
+  }
+  addEventListener("scroll", function () { if (!findRaf) findRaf = requestAnimationFrame(function () { findRaf = 0; find(); scrubs.forEach(function (s) { s.set(); }); }); }, { passive: true });
+  addEventListener("resize", find);
+
+  /* ── the index ── */
+  document.getElementById("index").innerHTML = MORE.map(function (m) {
+    var kind = '<span class="mono dim">' + m[1] + (m[2] ? "<i>↗</i>" : "") + "</span>";
+    return "<li>" + (m[2] ? '<a href="' + m[2] + '" target="_blank" rel="noopener"><b>' + m[0] + "</b>" + kind + "</a>" : "<span><b>" + m[0] + "</b>" + kind + "</span>") + "</li>";
+  }).join("");
+  document.querySelector("[data-idx-n]").textContent = pad(MORE.length);
+
   /* ── the mark: 7 by 7 pixels; each shape is drawn as rows, X for a pixel ── */
   var SHAPES = [
     ["XX...XX", "XX.X.XX", "..XXX..", ".XX.XX.", "..XXX..", "XX.X.XX", "XX...XX"],
@@ -533,10 +832,13 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
 
   /* ── the deck: four playing cards, a front with the service, a back with an ornament ── */
   var SVC = [
-    ["Website Design", "Interfaces people enjoy using, designed screen by screen, never a template", SHAPES[0]],
-    ["Development", "From design to a live site on its own domain, without losing the details", SHAPES[3]],
-    ["Motion", "Animation that makes a site feel a little more alive, never just for show", SHAPES[1]],
-    ["The system", "The admin, the CRM, the catalogue and the handover that keep it running after launch", SHAPES[4]]
+    ["Interface Design", "Screens people enjoy using, designed one by one. Never a template", SHAPES[0]],
+    ["Interactive Design", "Pages that move with you: scroll, hover and touch all answer, and nothing moves just for show", SHAPES[1]],
+    ["3D Design", "Scenes built in code: a city under a moving sun, a globe of trade routes. No stock models", SHAPES[2]],
+    ["Development", "From the design to a running product, front end and back end, without losing the details", SHAPES[3]],
+    ["Automation", "The work nobody should do by hand: a status briefing that writes itself, a catalogue that publishes itself", SHAPES[4]],
+    ["AI Automation", "AI that does the work, inside rules it cannot break. Live now: a voice agent you can talk to", SHAPES[1], ["hero_bngeva", "Talk to it_EVA"]],
+    ["The System", "The admin, the data, the documents and the handover that keep it running after launch", SHAPES[0]]
   ];
   function icon(sh, fill) {
     return '<svg class="ic" viewBox="0 0 7 7" aria-hidden="true">' + cells(sh).map(function (c) { return '<rect x="' + c[0] + '" y="' + c[1] + '" width="1" height="1" fill="' + fill + '"/>'; }).join("") + "</svg>";
@@ -555,27 +857,31 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
   var deck = document.querySelector("[data-deck]"), cards = [], svcOn = 0;
   SVC.forEach(function (v, k) {
     var c = document.createElement("div"); c.className = "card"; c.setAttribute("aria-hidden", k ? "true" : "false");
-    c.innerHTML = '<div class="card__f"><div class="card__top"><p class="card__t"><span class="card__n mono">0' + (k + 1) + "</span>" + v[0] + "</p>" + icon(v[2], "#b8573a") + "</div>" +
-      '<p class="card__d">' + v[1] + "</p>" +
+    c.innerHTML = '<div class="card__f" data-flip><div class="card__top"><p class="card__t"><span class="card__n mono">0' + (k + 1) + "</span>" + v[0] + "</p>" + icon(v[2], "#b8573a") + "</div>" +
+      '<div class="card__m"><p class="card__d">' + v[1] + "</p>" + (v[3] ? '<button type="button" class="card__go mono" data-go="' + v[3][0] + '">' + v[3][1] + "<i>→</i></button>" : "") + "</div>" +
       '<div class="card__bot"><p class="card__t">' + v[0] + "</p>" + icon(v[2], "#b8573a") + "</div></div>" +
       '<div class="card__b">' + ORN + "</div>";
-    c.addEventListener("click", function () { pickSvc(svcOn === k ? (k + 1) % SVC.length : k); });
+    c.addEventListener("click", function (e) {
+      /* a card may carry a way into the piece it speaks of */
+      var go = e.target.closest && e.target.closest("[data-go]");
+      if (go) { var it = WORK.filter(function (w) { return w.id === go.dataset.go; })[0]; if (it && svcOn === k) return openSheet(it, c); }
+      pickSvc(svcOn === k ? (k + 1) % SVC.length : k);
+    });
     deck.appendChild(c); cards.push(c);
   });
   /* where each card rests: the chosen one face up in the middle, the rest face down, fanned behind it */
-  var SLOTS = [{ x: -.62, y: .5, r: -26 }, { x: .62, y: .5, r: 26 }, { x: 0, y: .62, r: 4 }];
+  var SLOTS = [{ x: -.6, y: .5, r: -24 }, { x: .6, y: .5, r: 24 }, { x: -1.14, y: .34, r: -40 }, { x: 1.14, y: .34, r: 40 }, { x: -.2, y: .68, r: -7 }, { x: .2, y: .68, r: 7 }];
   function restOf(k) {
     var cw = cards[0].offsetWidth, j = (k - svcOn + SVC.length) % SVC.length;
     if (!j) return { x: 0, y: 0, rotation: -2, rotationY: 0, zIndex: 10 };
-    /* on a phone the fan closes in so the side cards stay on the screen */
     var sl = SLOTS[j - 1], sp = innerWidth < 760 ? .55 : 1;
-    return { x: sl.x * cw * sp, y: sl.y * cw, rotation: sl.r * (innerWidth < 760 ? .7 : 1), rotationY: 180, zIndex: 4 - j };
+    return { x: sl.x * cw * sp, y: sl.y * cw, rotation: sl.r * (innerWidth < 760 ? .7 : 1), rotationY: 180, zIndex: 9 - j };
   }
   function layDeck(d) {
     cards.forEach(function (c, k) {
       var t = restOf(k); c.setAttribute("aria-hidden", k === svcOn ? "false" : "true");
-      if (window.gsap && d) gsap.to(c, Object.assign({ duration: d, ease: "expo.inOut", overwrite: true }, t));
-      else if (window.gsap) gsap.set(c, t);
+      if (hasGsap && d) gsap.to(c, Object.assign({ duration: d, ease: "expo.inOut", overwrite: true }, t));
+      else if (hasGsap) gsap.set(c, t);
       else { c.style.zIndex = t.zIndex; c.style.transform = "translate(" + t.x + "px," + t.y + "px) rotate(" + t.rotation + "deg) rotateY(" + t.rotationY + "deg)"; }
     });
   }
@@ -589,10 +895,11 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
   layDeck(0);
   addEventListener("resize", function () { layDeck(0); });
 
-  /* ── the bridge: a small picture of the system changes among the giant words; it opens Arminak's system ── */
-  var CHIP = [["ac_logo", "Logo"], ["ac_cms_list", "Catalogue"], ["ac_cms_edit", "Both languages"], ["ac_brand", "Brand book"], ["ac_handover", "Handover"]];
+  /* ── the bridge: a small picture changes among the giant words; it opens the first piece ── */
+  var CHIP = [["damst/sun-build", "AI builds"], ["tools/pulse-brief", "Dashboard"], ["tools/ivr2-canvas", "Flow builder"], ["damst/ed-ai-show", "AI guide"], ["tools/sputnik-clipboard", "Mac app"]];
   var chip = document.querySelector("[data-chip]"), chipLabel = document.querySelector("[data-chip-label]"), chipOn = 0;
-  CHIP.forEach(function (c, k) { var im = document.createElement("img"); im.src = "img/" + (touch ? "sm/" : "") + c[0] + ".jpg"; im.alt = ""; im.loading = "lazy"; if (!k) im.className = "on"; chip.appendChild(im); });
+  CHIP.forEach(function (c, k) { var im = document.createElement("img"); im.src = img(c[0], true); im.alt = ""; im.loading = "lazy"; if (!k) im.className = "on"; chip.appendChild(im); });
+  chipLabel.textContent = CHIP[0][1];
   function nextChip() {
     var ims = chip.querySelectorAll("img"); ims[chipOn].classList.remove("on");
     chipOn = (chipOn + 1) % CHIP.length; ims[chipOn].classList.add("on"); chipLabel.textContent = CHIP[chipOn][1];
@@ -600,198 +907,308 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
   var bridgeA = document.querySelector("[data-bridge]");
   bridgeA.addEventListener("click", function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); openSheet(0, bridgeA, true);
+    e.preventDefault(); openSheet(WORK[0], bridgeA);
   });
 
-  /* ── the detail sheet ──
-     Opening: the card's picture is lifted out as a flying copy, the paper fades
-     in behind it, the copy lands in the sheet, then the name, the summary (word
-     by word, caption style) and each row of the stack set themselves in turn.
-     Closing runs it back into the card. */
-  var sheet = document.querySelector("[data-sheet]"), sImg = sheet.querySelector("[data-s-img]"), sScroll = sheet.querySelector(".sheet__scroll");
-  var sOpen = false, sCard = null, sBusy = false;
+  /* ── the page of one piece ──
+     Opening: the frame is lifted out of its place as a flying copy, the paper fades
+     in behind it and the copy lands as the first frame of the page. Closing runs it back. */
+  var sheet = document.querySelector("[data-sheet]");
   function q(sel) { return sheet.querySelector(sel); }
-  var sysEl = q("[data-s-sys]"), sysBar = q("[data-s-sysbar]"), stack = q("[data-s-stack]"), capL = q("[data-s-url]"), capR = q("[data-s-state]");
-  var sysObs = [], sysCur = -1;
-  function sysTop() { return sysEl.getBoundingClientRect().top - sScroll.getBoundingClientRect().top + sScroll.scrollTop - 96; }
-  function clearSys() {
-    sysObs.forEach(function (o) { o.disconnect(); }); sysObs = []; sysCur = -1;
-    stack.querySelectorAll("video").forEach(function (v) { v.pause(); });
-    stack.innerHTML = ""; sysEl.innerHTML = ""; sysEl.hidden = true; sysBar.hidden = true;
+  var sScroll = q(".sheet__scroll"), framesEl = q("[data-s-frames]");
+  var sOpen = false, sCard = null, sBusy = false, sIt = null, sIO = null, sRv = null;
+  /* one frame of the page: the picture, and beside it its number, its name and its
+     words. The first frame leads; the ones after it take the right and the left in turn */
+  function fr(n, name, inner, title, text, o) {
+    o = o || {};
+    var open = o.href ? '<a class="fr__box" href="' + o.href + '" target="_blank" rel="noopener" aria-label="' + (o.label || title || name) + '">' : '<div class="fr__box' + (o.cls || "") + '"' + (o.attr || "") + ">";
+    var words = '<span class="mono dim">' + two(n) + "_" + name + (o.sub || "") + "</span>" + (title ? '<b class="fr__t">' + title + '</b><span class="fr__x">' + text + "</span>" : "") + (o.side || "");
+    var pic = open + '<div class="scr" style="aspect-ratio:' + (o.r || 1.6) + '">' + inner + "</div>" + (o.href ? "</a>" : "</div>");
+    /* the first frame is a stage of its own: the picture, and its words under it once it has arrived */
+    if (o.lead) return '<figure class="fr fr--lead' + (o.tour ? " fr--tour" : "") + '"><div class="stage__pin">' + pic + '<figcaption class="stage__side">' + words + (o.after || "") + "</figcaption></div></figure>";
+    return '<figure class="fr"><figcaption class="fr__cap">' + words + '</figcaption><div class="fr__main">' + pic + (o.after || "") + "</div></figure>";
   }
-  /* The chapters are written into the sheet, each with a picture in the stack
-     on the left. A line a third of the way down the sheet decides which chapter
-     is current: the last one whose top has passed it. Its picture and caption
-     come up, the others go. */
-  function buildSys(S, p) {
-    var dir = "img/" + (touch ? "sm/" : ""), media = [null, null], caps = [null, null];
-    function slot(key, src, video) {
-      var el = document.createElement(video ? "video" : "img");
-      if (video) { el.muted = true; el.loop = true; el.playsInline = true; el.preload = "none"; el.dataset.src = src; } else { el.src = src; el.alt = ""; }
-      el.dataset.key = key; stack.appendChild(el);
+  function mmss(t) { t = Math.round(t); return String(t / 60 | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }
+  function build(it) {
+    var h = "", n = 0, W = WALK[it.id], S = SYS[it.id];
+    /* under the first frame, one large line of what the piece is */
+    function add(name, inner, title, text, o) { o = o || {}; o.lead = !n; h += fr(++n, name, inner, title, text, o); if (n === 1 && it.line) h += '<p class="pj__lead">' + it.line + "</p>"; }
+    if (it.panel) {
+      add("Window", DTW, "One window for everything that needs you", "The teams, each with what to do next; the inbox beside them; and Maya in the corner, answering out loud. Redrawn here with demo data: the real one holds a company's live work");
+      add("Focus", DTF, "What needs you, and the next step for each", "Every card is one thing that needs you, with its reason and a way to act on it. Beside it Maya is answering: the same list, said out loud");
+      add("Maya", MAYA, "One press, and the day is read aloud", "She says how many things need you, the first three and who has them, what is past its deadline, and which teams need attention");
     }
-    var html = '<div class="sys__head"><p class="mono dim">' + S.eyebrow + '</p><h4 class="sys__h">' + S.title + '</h4><p class="sys__lead">' + S.lead + "</p></div>";
-    S.chapters.forEach(function (c, k) {
-      var isOp = c[0] === "op", fig;
-      if (isOp) {
-        S.openings.forEach(function (o) { slot("op-" + o[0], "arminak/preview/" + o[0] + ".jpg"); slot("opv-" + o[0], "arminak/preview/" + o[0] + ".mp4", true); });
-        media.push("op-" + S.openings[0][0]);
-        fig = '<div class="ch__fig">' + S.openings.map(function (o) {
-          return '<a class="opt" href="' + o[3] + '" target="_blank" rel="noopener"><video muted loop playsinline preload="none" poster="arminak/preview/' + o[0] + '.jpg" data-src="arminak/preview/' + o[0] + '.mp4"></video><span class="mono">' + o[1] + " ↗</span></a>";
-        }).join("") + "</div>";
-      } else {
-        slot(c[0], dir + c[0] + ".jpg"); media.push(c[0]);
-        fig = '<div class="ch__fig"><img src="' + dir + c[0] + '.jpg" alt=""></div>';
-      }
-      caps.push(c[4]);
-      html += '<div class="ch"><p class="ch__top mono dim"><span>0' + (k + 1) + "</span><span>" + c[2] + '</span></p><h5 class="ch__t">' + c[1] + '</h5><p class="ch__p">' + c[3] + "</p>" + fig +
-        (isOp ? '<ul class="ops">' + S.openings.map(function (o, j) {
-          return '<li><a href="' + o[3] + '" target="_blank" rel="noopener" data-op="' + o[0] + '"><span class="mono dim">0' + (j + 1) + "</span><span><b>" + o[1] + '</b><span class="mono dim">' + o[2] + '</span></span><span class="go mono">Full screen<i>↗</i></span></a></li>';
-        }).join("") + '</ul><p class="ch__note mono">' + S.note + "</p>" : "") + "</div>";
+    if (it.loop) {
+      var tour = !!it.scrub && scrubOK();
+      add(it.loopn, tour ? '<video muted playsinline preload="auto" poster="img/loop/' + it.id + '.jpg" data-src="' + it.scrub.tour[0] + '" data-scrub aria-hidden="true"></video>' : vid(it), it.loopt, it.loopp, {
+        href: it.url, label: it.name + ", opens the live site", tour: tour,
+        after: tour ? '<div class="tour"><div class="tour__bar"><i data-tour-fill></i></div><p class="mono dim"><span>Keep scrolling</span><span data-tour-t>00:00/' + mmss(it.scrub.tour[1]) + "</span></p></div>" : "" });
+    }
+    it.shots.forEach(function (s) {
+      add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">', s[2], s[3], { r: s[4], href: img(s[0]), label: s[1] + ", opens full size" });
     });
-    html += '<a class="sheet__open mono" href="' + p[4] + '" target="_blank" rel="noopener">Open the live site<i>↗</i></a>';
-    sysEl.innerHTML = html; sysEl.hidden = false; sysBar.hidden = false;
-    var url = capL.textContent, state = capR.textContent;
-    function show(k) {
-      if (k === sysCur) return; sysCur = k;
-      stack.querySelectorAll(".on").forEach(function (el) { el.classList.remove("on"); if (el.tagName === "VIDEO") el.pause(); });
-      var key = media[k], el = key && stack.querySelector('[data-key="' + key + '"]');
-      if (el) el.classList.add("on");
-      capL.textContent = key ? caps[k][0] : url; capR.textContent = key ? caps[k][1] : state;
-      gsap.fromTo([capL, capR], { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: .45, ease: "expo.out", overwrite: true });
-    }
-    var parts = [q(".sheet__rows")].concat([].slice.call(sysEl.querySelectorAll(".sys__head, .ch")));
-    /* a chapter arriving reveals itself and anything above it that a jump skipped */
-    var reveal = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (!e.isIntersecting) return; var j = parts.indexOf(e.target); parts.slice(1, j + 1).forEach(function (el) { el.classList.add("in"); reveal.unobserve(el); }); });
-    }, { root: sScroll, threshold: .1 });
-    parts.slice(1).forEach(function (el) { reveal.observe(el); });
-    var raf = 0;
-    function pick() {
-      /* layout positions, not rendered ones: a chapter still fading in sits lower than it will */
-      raf = 0; var k = 0, L = sScroll.scrollTop + sScroll.clientHeight * .36;
-      parts.forEach(function (el, j) { if (el.offsetTop <= L) k = j; });
-      show(k);
-    }
-    function onScroll() { if (!raf) raf = requestAnimationFrame(pick); }
-    sScroll.addEventListener("scroll", onScroll, { passive: true });
-    sysObs.push(reveal, { disconnect: function () { sScroll.removeEventListener("scroll", onScroll); } });
-    requestAnimationFrame(pick);
-    /* an opening row: hover plays its preview on the left; on narrow screens the
-       previews sit in the chapter and play as they come into view */
-    sysEl.querySelectorAll(".ops a").forEach(function (a) {
-      var v = stack.querySelector('[data-key="opv-' + a.dataset.op + '"]'), poster = stack.querySelector('[data-key="op-' + a.dataset.op + '"]');
-      a.addEventListener("pointerenter", function () {
-        if (touch) return;
-        stack.querySelectorAll(".on").forEach(function (el) { el.classList.remove("on"); if (el.tagName === "VIDEO") el.pause(); });
-        poster.classList.add("on"); if (!v.src) v.src = v.dataset.src; v.classList.add("on"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    if (!n) add("Home", '<img src="' + img(it.id, touch) + '" alt="' + it.name + '" loading="lazy">', "The first screen", "As it opens on the live site", { href: it.url, label: it.name + ", opens the live site" });
+    if (W) add("Walk-through", '<video muted loop playsinline preload="none" poster="img/walk/' + it.id + '.jpg" data-src="img/walk/' + it.id + '.mp4" data-walk-vid aria-label="A walk through the live site"></video>',
+      "From the first screen to the last", "Recorded on the live site. Press a chapter to go there", {
+        cls: " walk__box", attr: " data-walk-box", sub: "_" + mmss(W[0]),
+        side: '<ol class="walk__ch" data-walk-ch>' + W[1].map(function (c, k) { return '<li><button type="button" data-k="' + k + '"><span class="mono">' + mmss(c[0]) + "</span><span>" + c[1] + "</span></button></li>"; }).join("") + "</ol>",
+        after: '<div class="walk__bar" data-walk-bar><i></i>' + W[1].slice(1).map(function (c) { return '<b style="left:' + (c[0] / W[0] * 100).toFixed(2) + '%"></b>'; }).join("") + "</div>" });
+    if (S) {
+      h += '<div class="pj__sysh"><h4 class="pj__h2">' + S.title + '</h4><p class="pj__lead2">' + S.lead + "</p></div>";
+      S.chapters.forEach(function (c) { add(c[1], '<img src="' + img(c[0], touch) + '" alt="' + c[2] + '" loading="lazy">', c[2], c[3]); });
+      S.openings.forEach(function (o) {
+        add("Opening", '<video muted loop playsinline preload="none" poster="arminak/preview/' + o[0] + '.jpg" data-src="arminak/preview/' + o[0] + '.mp4"></video>', o[1], o[2], { href: o[3], label: o[1] + ", opens full screen" });
       });
-      a.addEventListener("pointerleave", function () { if (touch) return; v.pause(); v.classList.remove("on"); });
-    });
-    var inline = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); });
-    }, { root: sScroll, threshold: .4 });
-    sysEl.querySelectorAll(".ch__fig video").forEach(function (v) { inline.observe(v); });
-    sysObs.push(inline);
+    }
+    return h;
   }
-  sysBar.addEventListener("click", function () { gsap.to(sScroll, { scrollTop: sysTop(), duration: reduced ? 0 : 1.1, ease: "expo.inOut" }); });
-  function li(arr) { return "<ul>" + arr.map(function (t) { return '<li><span class="mk"><span>' + t + "</span></span></li>"; }).join("") + "</ul>"; }
-  function openSheet(i, card, atSys) {
+  /* the walk: the line and the lit chapter follow the film; a press on a chapter or on the line goes there */
+  function wireWalk(it) {
+    var W = WALK[it.id], vd = q("[data-walk-vid]"); if (!W || !vd) return;
+    var bx = q("[data-walk-box]"), bar = q("[data-walk-bar]"), fill = bar.firstChild, list = q("[data-walk-ch]"), on = -1, raf = 0;
+    function go() { if (!vd.src) vd.src = vd.dataset.src; var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function tick() {
+      raf = 0;
+      var t = vd.currentTime || 0, d = vd.duration || W[0], k = 0;
+      fill.style.width = (t / d * 100).toFixed(2) + "%";
+      for (var i = 0; i < W[1].length; i++) if (t >= W[1][i][0] - .05) k = i;
+      if (k !== on) { on = k; [].forEach.call(list.children, function (li, j) { li.classList.toggle("on", j === k); }); }
+      if (!vd.paused) raf = requestAnimationFrame(tick);
+    }
+    function seek(t) { if (!vd.src) vd.src = vd.dataset.src; var f = function () { vd.currentTime = t; tick(); }; if (vd.readyState >= 1) f(); else vd.addEventListener("loadedmetadata", f, { once: true }); vd._held = false; go(); }
+    vd.addEventListener("play", function () { if (!raf) raf = requestAnimationFrame(tick); });
+    vd.addEventListener("seeked", tick);
+    list.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) seek(W[1][+b.dataset.k][0]); });
+    bar.addEventListener("click", function (e) { var r = bar.getBoundingClientRect(); seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (vd.duration || W[0])); });
+    bx.addEventListener("click", function () { if (vd.paused) { vd._held = false; go(); } else { vd._held = true; vd.pause(); } });
+  }
+  function fill(it) {
+    var next = WORK[it.n % WORK.length];
+    sIt = it;
+    q("[data-s-crumb]").textContent = it.name;
+    q("[data-s-name]").textContent = it.name;
+    q("[data-s-n]").textContent = pad(it.n) + "/" + pad(WORK.length);
+    q("[data-s-sum]").textContent = it.sum;
+    var open = q("[data-s-open]"), where = q("[data-s-where]");
+    if (it.url) {
+      open.hidden = false; where.hidden = true; open.href = it.url;
+      q("[data-s-url]").textContent = it.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    } else { open.hidden = true; where.hidden = false; where.textContent = (it.where || "").replace(/_/g, " · "); }
+    framesEl.innerHTML = build(it);
+    q("[data-s-rows]").innerHTML = it.does.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    q("[data-s-spec]").innerHTML = it.tech.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+    q("[data-s-nextn]").textContent = "Next · " + pad(next.n) + "/" + pad(WORK.length);
+    q("[data-s-nextname]").textContent = next.name;
+    wireWalk(it); orbWire(framesEl);
+    /* films play while they are on the screen; the closing parts come up as they arrive */
+    if (sIO) sIO.disconnect(); if (sRv) sRv.disconnect();
+    sIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && sOpen && !v._held) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else if (!e.isIntersecting) v.pause();
+      });
+    }, { root: sScroll, threshold: .35 });
+    [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { sIO.observe(v); });
+    [].forEach.call(sheet.querySelectorAll(".pj__next"), function (el) { el.classList.remove("rv", "in"); });
+    if (!reduced) {
+      sRv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); sRv.unobserve(e.target); } }); }, { root: sScroll, rootMargin: "0px 0px -6% 0px", threshold: .04 });
+      [].forEach.call(sheet.querySelectorAll(".pj__sysh, .pj__lead, .pj__next"), function (el) { el.classList.add("rv"); sRv.observe(el); });
+    }
+  }
+  /* the page's motion, made once it is on the screen so it can be measured.
+     The first frame is held on the screen while you scroll: it waits small in the last
+     column, under the way in, then travels to the left and grows as it goes, leaning a
+     little on the way; when it has arrived its words come in beside it. A film that
+     follows the scroll starts to run then, and the frame stays until it has played.
+     Where it stands on the screen depends only on a smoothed reading of the scroll, so
+     it never jerks. Every frame after it turns upright as it comes up. On a phone the
+     frames simply stand */
+  var sMove = [];
+  function sheetMotion() {
+    sMove.forEach(function (m) { if (m.scrollTrigger) m.scrollTrigger.kill(); m.kill(); }); sMove = [];
+    var boxes = [].slice.call(framesEl.querySelectorAll(".fr__box")), fig = framesEl.querySelector(".fr--lead");
+    if (hasGsap) boxes.forEach(function (b) { gsap.set(b, { clearProps: "transform" }); });
+    if (!animate || !fig) return;
+    if (innerWidth <= 860) {
+      /* on a phone the first frame arrives with the page; each one after it comes up from
+         below, small and leaning, and stands as it reaches the middle of the screen */
+      boxes.slice(1).forEach(function (b, k) {
+        sMove.push(gsap.fromTo(b, { rotation: k % 2 ? 2.2 : -2.2, scale: .9, y: 64, opacity: .35 }, { rotation: 0, scale: 1, y: 0, opacity: 1, ease: "none",
+          scrollTrigger: { scroller: sScroll, trigger: b.closest(".fr"), start: "top 98%", end: "top 60%", scrub: .6 } }));
+      });
+      return;
+    }
+    var pin = fig.querySelector(".stage__pin"), box = fig.querySelector(".fr__box"), side = fig.querySelector(".stage__side");
+    var body = q(".pj__body"), aside = q("[data-s-aside]");
+    fig.classList.add("is-staged");
+    var vh = sScroll.clientHeight, CW = body.clientWidth;
+    /* it starts as wide as the last column, under the way in, and ends as wide as the left
+       column, or as tall as the screen allows with its words under it. Every frame after it
+       keeps that width, and the column on the right stands level with its top */
+    var W0 = body.getBoundingClientRect().left + CW - q(".pj__link").getBoundingClientRect().left, W1 = framesEl.clientWidth;
+    box.style.width = side.style.width = W1 + "px";
+    var H1 = box.offsetHeight, sideH = side.offsetHeight, maxH = vh - 84 - 14 - sideH - 30;
+    if (H1 > maxH) { W1 = Math.max(320, W1 * maxH / H1); box.style.width = side.style.width = W1 + "px"; H1 = box.offsetHeight; sideH = side.offsetHeight; }
+    framesEl.style.setProperty("--fw", Math.round(W1) + "px");
+    var endTop = Math.max(84, Math.round((vh - H1 - 14 - sideH) / 2));
+    box.style.top = endTop + "px";
+    side.style.top = (endTop + H1 + 14) + "px";
+    /* the column on the right stands level with the frame. If it is too long for the screen
+       it is set a size smaller, and what still does not fit comes up slowly as the frames pass */
+    aside.classList.remove("is-tight"); aside.style.removeProperty("--drift");
+    var room = vh - endTop - 28;
+    if (aside.offsetHeight > room) aside.classList.add("is-tight");
+    var over = Math.max(0, aside.offsetHeight - room);
+    aside.style.setProperty("--aside-top", endTop + "px");
+    var top0 = fig.getBoundingClientRect().top - sScroll.getBoundingClientRect().top + sScroll.scrollTop;
+    var film = fig.classList.contains("fr--tour") ? box.querySelector("video[data-scrub]") : null;
+    var travel = Math.round(vh * .95), run = Math.round(vh * (film ? 3 : .45));
+    fig.style.height = (vh + Math.max(0, travel - top0) + run) + "px";
+    var s0 = W0 / W1, x0 = CW - W0, ease = gsap.parseEase("power2.inOut"), proxy = { p: 0 };
+    function place() {
+      var p = proxy.p, e = ease(p), lean = Math.sin(Math.PI * p), a = Math.max(0, Math.min(1, (p - .7) / .3));
+      gsap.set(box, { x: x0 * (1 - e), y: top0 + (endTop - top0) * e - Math.max(0, top0 - sScroll.scrollTop) - endTop, scale: s0 + (1 - s0) * e,
+        rotationY: -7 * lean, rotationZ: -1.1 * lean, transformPerspective: 1800, transformOrigin: "0 0" });
+      gsap.set([side, aside], { autoAlpha: a, y: (1 - a) * 28 });
+    }
+    sMove.push(gsap.to(proxy, { p: 1, ease: "none", onUpdate: place, scrollTrigger: { scroller: sScroll, start: 0, end: travel, scrub: .9 } }));
+    sScroll.addEventListener("scroll", place, { passive: true });
+    place();
+    var drift = null;
+    if (over) {
+      var d0 = fig.offsetHeight - vh, d1 = Math.max(d0 + 1, body.offsetTop + body.offsetHeight - vh - 40);
+      drift = function () { aside.style.setProperty("--drift", Math.round(over * Math.max(0, Math.min(1, (sScroll.scrollTop - d0) / (d1 - d0)))) + "px"); };
+      sScroll.addEventListener("scroll", drift, { passive: true }); drift();
+    }
+    sMove.push({ kill: function () {
+      sScroll.removeEventListener("scroll", place); if (drift) sScroll.removeEventListener("scroll", drift);
+      aside.classList.remove("is-tight"); aside.style.removeProperty("--drift");
+      fig.classList.remove("is-staged"); fig.style.height = ""; box.style.width = box.style.top = ""; side.style.width = side.style.top = "";
+      framesEl.style.removeProperty("--fw"); aside.style.removeProperty("--aside-top");
+      gsap.set([box, side, aside], { clearProps: "all" });
+    } });
+    if (film) {
+      var bar = fig.querySelector("[data-tour-fill]"), clock = fig.querySelector("[data-tour-t]"), dur = sIt.scrub.tour[1];
+      var sb = scrubber(film, function () { return (sScroll.scrollTop - travel * .7) / (run + travel * .3 - vh * .15); }, dur,
+        function (t, d) { bar.style.transform = "scaleX(" + (t / d).toFixed(4) + ")"; clock.textContent = mmss(t) + "/" + mmss(d); });
+      var follow = function () { sb.set(); };
+      sScroll.addEventListener("scroll", follow, { passive: true }); sb.set();
+      sMove.push({ kill: function () { sScroll.removeEventListener("scroll", follow); sb.live(false); } });
+    }
+    boxes.slice(1).forEach(function (b, k) {
+      sMove.push(gsap.fromTo(b, { rotation: k % 2 ? -1.6 : 1.6, scale: .93, y: 60 }, { rotation: 0, scale: 1, y: 0, ease: "none",
+        scrollTrigger: { scroller: sScroll, trigger: b.closest(".fr"), start: "top 98%", end: "top 52%", scrub: .5 } }));
+    });
+  }
+  q("[data-s-next]").addEventListener("click", function () { swapTo(WORK[sIt.n % WORK.length]); });
+  function kick() { [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { var r = v.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > 0 && !v._held) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }); }
+  function flyBox(it, r) {
+    var f = document.createElement("div"), p = picOf(it); f.className = "fly";
+    if (p) f.innerHTML = '<img src="' + p + '" alt="">';
+    f.style.left = r.left + "px"; f.style.top = r.top + "px"; f.style.width = r.width + "px"; f.style.height = r.height + "px";
+    document.body.appendChild(f); return f;
+  }
+  function openSheet(it, card) {
     if (sBusy || sOpen) return;
-    var p = P[i], src = "img/" + (touch ? "sm/" : "") + p[0] + ".jpg";
     sCard = card; sBusy = true;
-    q("[data-s-n]").textContent = String(i + 1).padStart(3, "0") + "/" + String(P.length).padStart(3, "0");
-    q("[data-s-sector]").textContent = p[2];
-    q("[data-s-name]").textContent = p[1];
-    q("[data-s-state]").textContent = { client: "Live", product: "Live", idea: "Idea", concept: "Concept" }[p[7]];
-    q("[data-s-open]").firstChild.nodeValue = p[7] === "client" || p[7] === "product" ? "Open the live site" : "Open the " + (p[7] === "idea" ? "idea" : "concept");
-    var sk = q("[data-s-kind]"); sk.innerHTML = '<b>' + KIND[p[7]][0] + "</b>" + KIND[p[7]][1]; sk.className = "sheet__kind mono is-" + p[7];
-    q("[data-s-sum]").innerHTML = p[6].split(" ").map(function (w) { return '<span class="sw">' + w + "</span>"; }).join(" ");
-    q("[data-s-url]").textContent = p[4].replace(/^https?:\/\//, "").replace(/\/$/, "");
-    q("[data-s-rows]").innerHTML = '<div class="row"><p class="mono dim mk"><span>What it does</span></p>' +
-      "<ul>" + p[5].map(function (t, k) { return '<li><span class="mk"><span><b class="mono dim">0' + (k + 1) + "</b>" + t + "</span></span></li>"; }).join("") + "</ul></div>";
-    var go = q("[data-s-open]"); go.href = p[4];
-    sImg.src = src; sImg.alt = p[1];
-    clearSys(); stack.style.opacity = "";
+    fill(it);
     sheet.hidden = false; sScroll.scrollTop = 0;
-    if (SYS[p[0]]) { buildSys(SYS[p[0]], p); if (atSys) sScroll.scrollTop = sysTop(); }
-    document.documentElement.style.overflow = "hidden";
-    var from = card.querySelector("[data-flip]").getBoundingClientRect(), to = sImg.getBoundingClientRect();
-    var texts = sheet.querySelectorAll(".mk>span"), words = sheet.querySelectorAll(".sw"), rows = sheet.querySelectorAll(".row");
-    var fly = document.createElement("div"); fly.className = "fly"; fly.style.backgroundImage = "url(" + src + ")";
-    fly.style.left = to.left + "px"; fly.style.top = to.top + "px"; fly.style.width = to.width + "px"; fly.style.height = to.height + "px";
-    document.body.appendChild(fly);
-    var d = reduced ? 0 : 1;
-    gsap.timeline({ onComplete: function () { sImg.style.visibility = "visible"; fly.remove(); sBusy = false; sOpen = true; q("[data-s-close]").focus(); } })
-      .fromTo(".sheet__bg", { opacity: 0 }, { opacity: 1, duration: .5 * d, ease: "power2.out" }, 0)
+    document.documentElement.style.overflow = "hidden"; document.body.classList.add("sheet-open");
+    sheetMotion();
+    var first = framesEl.querySelector(".fr__box"), done = function () { first.style.visibility = ""; sBusy = false; sOpen = true; q("[data-s-close]").focus({ preventScroll: true }); kick(); };
+    if (!hasGsap) return done();
+    var d0 = reduced ? 0 : 1;
+    if (innerWidth <= 860) {
+      /* on a phone the page comes up from the foot of the screen like a sheet of paper; its
+         name and its line rise after it, and the first frame arrives leaning and stands */
+      gsap.timeline({ onComplete: done })
+        .fromTo(".sheet__bg", { yPercent: 100, opacity: 1 }, { yPercent: 0, duration: .7 * d0, ease: "expo.out" }, 0)
+        .fromTo([".sheet__close", ".sheet__crumb"], { opacity: 0 }, { opacity: 1, duration: .3 * d0 }, .4 * d0)
+        .fromTo(sheet.querySelectorAll(".pj__name, .pj__meta > *"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .75 * d0, ease: "expo.out", stagger: .07 * d0 }, .28 * d0)
+        .fromTo(first, { y: 130, scale: .86, rotation: -4 }, { y: 0, scale: 1, rotation: 0, duration: 1.15 * d0, ease: "power3.out" }, .34 * d0)
+        .fromTo(first, { opacity: 0 }, { opacity: 1, duration: .3 * d0, ease: "power1.out" }, .34 * d0)
+        .fromTo(sheet.querySelectorAll(".stage__side"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 * d0, ease: "expo.out" }, .8 * d0)
+        .fromTo(sheet.querySelectorAll(".frs > *:not(:first-child), .pj__aside, .pj__next"), { opacity: 0 }, { opacity: 1, duration: .5 * d0, ease: "power1.out", clearProps: "opacity" }, .95 * d0);
+      return;
+    }
+    var from = card.querySelector("[data-flip]").getBoundingClientRect(), to = first.getBoundingClientRect(), fly = flyBox(it, to);
+    first.style.visibility = "hidden";
+    var d = reduced ? 0 : 1, text = sheet.querySelectorAll(".pj__name, .pj__meta > *, .sheet__crumb");
+    gsap.timeline({ onComplete: function () { fly.remove(); done(); } })
+      .fromTo(".sheet__bg", { opacity: 0 }, { opacity: 1, duration: .3 * d, ease: "power2.out" }, 0)
       .fromTo(fly, { x: from.left - to.left, y: from.top - to.top, scaleX: from.width / to.width, scaleY: from.height / to.height, transformOrigin: "0 0" },
-        { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .95 * d, ease: "expo.inOut" }, 0)
-      .fromTo([".sheet__close", ".sheet__media .mono"], { opacity: 0 }, { opacity: 1, duration: .4 * d }, .6 * d)
-      .fromTo(texts, { yPercent: 110 }, { yPercent: 0, duration: .8 * d, ease: "expo.out", stagger: .03 * d }, .55 * d)
-      .fromTo(words, { opacity: 0, y: 10, color: "#a7a39c" }, { opacity: 1, y: 0, duration: .5 * d, ease: "expo.out", stagger: .012 * d }, .6 * d)
-      .to(words, { color: "#050505", duration: .14 * d, stagger: .03 * d }, .8 * d)
-      .fromTo(rows, { "--ln": 0 }, { "--ln": 1, duration: .9 * d, ease: "expo.out", stagger: .1 * d }, .7 * d)
-      .fromTo(sk, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6 * d, ease: "expo.out" }, .95 * d)
-      .fromTo(go, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6 * d, ease: "expo.out" }, 1.1 * d)
-      .fromTo(sysBar, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6 * d, ease: "expo.out" }, 1.0 * d);
+        { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .7 * d, ease: "expo.out" }, 0)
+      .fromTo(".sheet__close", { opacity: 0 }, { opacity: 1, duration: .25 * d }, .2 * d)
+      .fromTo(text, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 * d, ease: "expo.out", stagger: .06 * d }, .15 * d);
+  }
+  /* the next piece takes the page over in place and starts from the top */
+  function swapTo(it) {
+    if (!sOpen || sBusy) return;
+    sBusy = true;
+    var d = reduced || !hasGsap ? 0 : 1, land = function () { sBusy = false; kick(); };
+    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetMotion(); sCard = pieces.querySelector('[data-id="' + it.id + '"]') || sCard; };
+    if (!hasGsap) { turnOver(); return land(); }
+    gsap.to(".pj", { opacity: 0, y: -20, duration: .25 * d, ease: "power2.in", onComplete: function () {
+      turnOver();
+      gsap.fromTo(".pj", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .5 * d, ease: "expo.out", onComplete: land });
+    } });
   }
   function closeSheet() {
     if (!sOpen || sBusy) return;
-    sBusy = true; stack.style.opacity = "0";
-    stack.querySelectorAll("video").forEach(function (v) { v.pause(); });
-    var from = sImg.getBoundingClientRect(), to = sCard.querySelector("[data-flip]").getBoundingClientRect();
-    var fly = document.createElement("div"); fly.className = "fly"; fly.style.backgroundImage = "url(" + sImg.src + ")";
-    fly.style.left = from.left + "px"; fly.style.top = from.top + "px"; fly.style.width = from.width + "px"; fly.style.height = from.height + "px";
-    document.body.appendChild(fly); sImg.style.visibility = "hidden";
+    sBusy = true;
+    [].forEach.call(sheet.querySelectorAll("video"), function (v) { v.pause(); });
+    var end = function () {
+      sheet.hidden = true; document.documentElement.style.overflow = ""; document.body.classList.remove("sheet-open");
+      sMove.forEach(function (m) { if (m.scrollTrigger) m.scrollTrigger.kill(); m.kill(); }); sMove = [];
+      sBusy = false; sOpen = false; framesEl.innerHTML = "";
+      var f = sCard.querySelector(".show__frame") || sCard; if (f.focus) f.focus({ preventScroll: true });
+    };
+    if (!hasGsap) return end();
+    if (innerWidth <= 860) {
+      /* and it goes back down the way it came */
+      var dd = reduced ? 0 : 1;
+      gsap.timeline({ onComplete: function () { end(); gsap.set(".sheet__bg", { yPercent: 0 }); gsap.set([".pj", ".sheet__close", ".sheet__crumb"], { opacity: 1, y: 0 }); } })
+        .to([".pj", ".sheet__close", ".sheet__crumb"], { opacity: 0, y: 30, duration: .25 * dd, ease: "power2.in" }, 0)
+        .to(".sheet__bg", { yPercent: 100, duration: .45 * dd, ease: "power3.in" }, .1 * dd);
+      return;
+    }
+    var first = framesEl.querySelector(".fr__box"), from = first.getBoundingClientRect(), to = sCard.querySelector("[data-flip]").getBoundingClientRect(), fly = flyBox(sIt, from);
+    first.style.visibility = "hidden";
     var d = reduced ? 0 : 1;
-    gsap.timeline({ onComplete: function () {
-        fly.remove(); sheet.hidden = true; document.documentElement.style.overflow = "";
-        sBusy = false; sOpen = false; sCard.focus({ preventScroll: true }); clearSys();
-      } })
-      .to(sheet.querySelectorAll(".sheet__body, .sheet__close, .sheet__media .mono"), { opacity: 0, duration: .25 * d }, 0)
-      .to(fly, { x: to.left - from.left, y: to.top - from.top, scaleX: to.width / from.width, scaleY: to.height / from.height, transformOrigin: "0 0", duration: .8 * d, ease: "expo.inOut" }, .1 * d)
-      .to(".sheet__bg", { opacity: 0, duration: .45 * d, ease: "power2.in" }, .35 * d)
-      .set(sheet.querySelectorAll(".sheet__body, .sheet__close, .sheet__media .mono"), { opacity: 1 });
+    gsap.timeline({ onComplete: function () { fly.remove(); end(); } })
+      .to([".pj", ".sheet__close", ".sheet__crumb"], { opacity: 0, duration: .15 * d }, 0)
+      .to(fly, { x: to.left - from.left, y: to.top - from.top, scaleX: to.width / from.width, scaleY: to.height / from.height, transformOrigin: "0 0", duration: .5 * d, ease: "expo.out" }, .05 * d)
+      .to(".sheet__bg", { opacity: 0, duration: .25 * d, ease: "power2.in" }, .15 * d)
+      .set([".pj", ".sheet__close", ".sheet__crumb"], { opacity: 1 });
   }
   q("[data-s-close]").addEventListener("click", function () { closeSheet(); });
+  q("[data-s-back]").addEventListener("click", function () { closeSheet(); });
   addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
-
-  function frameSet(container, items, who, siteHref) {
-    items.forEach(function (k, i) {
-      var href = k.length > 4 ? k[4] : siteHref, inPage = !!href && href.charAt(0) === "#";
-      var a = document.createElement(href ? "a" : "div");
-      a.className = "frame"; a.style.setProperty("--i", i);
-      if (href) {
-        a.href = href;
-        if (!inPage) { a.target = "_blank"; a.rel = "noopener"; }
-        a.setAttribute("aria-label", who + ", " + k[1] + (inPage ? ". Shows the three openings" : ". Opens the live site in a new tab"));
-      }
-      a.innerHTML = sliced(k[0]) + '<div class="cap mono"><span>' + String(i + 1).padStart(2, "0") + '_<b>' + k[1] + '</b></span><span class="dim">' + k[2] + '</span></div><p class="line mono dim" data-bold>' + k[3] + "</p>";
-      container.appendChild(a); watchSlice(a);
-    });
-  }
-  frameSet(document.getElementById("frames"), K, "KAS5H", "https://kas5h.vercel.app/");
 
   /* ── clock ── */
   var clockEl = document.querySelector("[data-clock]");
   function clock() { clockEl.textContent = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "Asia/Dubai" }).format(new Date()); }
   clock(); setInterval(clock, 20000);
 
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  [].forEach.call(document.querySelectorAll('.hdr a[href^="#"]'), function (a) {
     a.addEventListener("click", function (e) {
       var id = a.getAttribute("href"), el = id === "#top" ? document.body : document.querySelector(id);
       if (!el) return; e.preventDefault();
-      scrollTo({ top: id === "#top" ? 0 : el.getBoundingClientRect().top + scrollY, behavior: reduced ? "auto" : "smooth" });
+      scrollTo({ top: id === "#top" ? 0 : el.getBoundingClientRect().top + scrollY - (id === "#work" ? innerHeight * .2 : 0), behavior: reduced ? "auto" : "smooth" });
     });
   });
 
+  /* the bar turns to paper type when the night reaches the top of the screen */
+  var night = document.querySelector("[data-night]");
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    document.body.classList.toggle("dark", es[0].isIntersecting);
+  }, { rootMargin: "0px 0px -95% 0px" }).observe(night);
+
   /* ── smooth scroll ──
      Wheel and trackpad input moves a target, and the page eases toward it on a
-     time-based curve (frame-rate independent), so motion is soft at both ends.
-     Each wheel step and the distance the target may run ahead are capped, so a
-     hard flick still glides instead of racing. The page scrolls natively
-     underneath (scrollTo), so ScrollTrigger, anchors, keys and the scrollbar
-     keep working. Touch screens and reduced motion keep normal scrolling. */
+     time-based curve, so motion is soft at both ends. The page scrolls natively
+     underneath. Touch screens and reduced motion keep normal scrolling. */
   if (!touch && !reduced) (function () {
     var target = scrollY, cur = scrollY, raf = 0, last = 0;
     var TAU = 140, STEP = 150, LEAD = 900;
@@ -816,143 +1233,18 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
     addEventListener("scroll", function () { if (!raf) cur = target = scrollY; }, { passive: true });
   })();
 
-  /* ── clean address bar: Instagram and others add utm_ and fbclid tags to every
-     link; drop them from the URL once the page has opened. It waits until
-     after load so Analytics has recorded where the visit came from first ── */
-  if (location.search && history.replaceState) addEventListener("load", function () { setTimeout(function () {
-    var qs = new URLSearchParams(location.search), keep = new URLSearchParams();
-    qs.forEach(function (v, k) { if (!/^(utm_|fbclid$|gclid$|igshid$|igsh$|mc_|ref$|si$|v$|reel$|cb$)/.test(k)) keep.append(k, v); });
-    var rest = keep.toString();
-    history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
-  }, 1200); });
+  if (!animate) { document.body.classList.remove("loading"); find(); return; }
 
-  if (!animate) {
-    document.body.classList.remove("loading"); document.body.classList.add("dark");
-    document.querySelectorAll(".show").forEach(function (a) { a.classList.add("is-on"); });
-    document.documentElement.style.setProperty("--p", "-30%");
-    return;
-  }
-
-  /* ── water ──
-     Each block of text is drawn through an SVG noise field (feTurbulence) that
-     displaces it like a surface of water. On arrival the field starts strong and
-     calms to nothing while the text fades up; on hover a ripple runs through it
-     and settles. One filter per element, removed once the text is still. */
-  var NS = "http://www.w3.org/2000/svg", defs = document.createElementNS(NS, "svg"), fid = 0;
-  defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.setAttribute("aria-hidden", "true");
-  defs.style.position = "absolute"; document.body.appendChild(defs);
-  function field(el) {
-    var fs = parseFloat(getComputedStyle(el).fontSize) || 16;
-    if (el.tagName === "FIGURE") fs = el.offsetWidth / 4;
-    var id = "w" + (fid++), f = document.createElementNS(NS, "filter");
-    f.setAttribute("id", id); f.setAttribute("x", "-10%"); f.setAttribute("y", "-30%"); f.setAttribute("width", "120%"); f.setAttribute("height", "160%");
-    var t = document.createElementNS(NS, "feTurbulence");
-    t.setAttribute("type", "fractalNoise"); t.setAttribute("numOctaves", "2"); t.setAttribute("seed", String(Math.random() * 90 | 0));
-    var d = document.createElementNS(NS, "feDisplacementMap");
-    d.setAttribute("in", "SourceGraphic"); d.setAttribute("xChannelSelector", "R"); d.setAttribute("yChannelSelector", "G"); d.setAttribute("scale", "0");
-    f.appendChild(t); f.appendChild(d); defs.appendChild(f);
-    el.style.filter = "url(#" + id + ")";
-    var fx = Math.min(.06, 1.1 / fs), fy = Math.min(.24, 4.4 / fs);
-    return {
-      fs: fs,
-      set: function (s, k) { d.setAttribute("scale", s.toFixed(2)); t.setAttribute("baseFrequency", (fx * (1 + k * .5)).toFixed(4) + " " + (fy * (1 - k * .35)).toFixed(4)); },
-      end: function () { el.style.filter = ""; f.remove(); }
-    };
-  }
-  function waterIn(el, delay) {
-    if (el._w) return; el._w = 1;
-    var w = field(el), st = { s: Math.min(140, w.fs * .9), k: 0 }, slow = el.hasAttribute("data-slow") ? 1.7 : 1;
-    w.set(st.s, 0);
-    gsap.timeline({ delay: delay || 0, onComplete: function () { w.end(); el._w = 0; } })
-      .fromTo(el, { opacity: 0, y: Math.min(28, w.fs * .25) }, { opacity: 1, y: 0, duration: 1.1 * slow, ease: "power2.out" }, 0)
-      .to(st, { s: 0, k: 1, duration: 1.6 * slow, ease: "power2.out", onUpdate: function () { w.set(st.s, st.k); } }, 0);
-    el.classList.remove("wv");
-  }
-  /* hover: the water follows the pointer. Entering kicks it at once, every
-     movement adds energy in proportion to speed, and it calms within a moment
-     of the pointer stopping or leaving. */
-  function liquid(el) {
-    var st = { e: 0, w: null, raf: 0, over: false, t: 0, lx: 0, ly: 0 }, slow = el.hasAttribute("data-slow");
-    function loop() {
-      st.t += slow ? .009 : .016; st.e *= slow ? (st.over ? .95 : .92) : (st.over ? .9 : .84);
-      var peak = Math.min(70, st.w.fs * .45);
-      st.w.set(st.e * peak, .5 + .5 * Math.sin(st.t * 9));
-      if (st.e < .01 && !st.over) { st.w.end(); st.w = null; st.raf = 0; el._w = 0; return; }
-      st.raf = requestAnimationFrame(loop);
-    }
-    function kick(a) {
-      if (el.classList.contains("wv")) return;
-      if (!st.w) { if (el._w) return; el._w = 1; st.w = field(el); }
-      st.e = Math.min(1, st.e + a);
-      if (!st.raf) st.raf = requestAnimationFrame(loop);
-    }
-    el.addEventListener("pointerenter", function (e) { st.over = true; st.lx = e.clientX; st.ly = e.clientY; kick(.65); });
-    el.addEventListener("pointermove", function (e) {
-      var d = Math.hypot(e.clientX - st.lx, e.clientY - st.ly); st.lx = e.clientX; st.ly = e.clientY;
-      kick(Math.min(.35, d / 140));
-    });
-    el.addEventListener("pointerleave", function () { st.over = false; });
-  }
-
-  var waters = [].slice.call(document.querySelectorAll("[data-w]"));
-  waters.forEach(function (el) { el.classList.add("wv"); });
-  var restW = waters;
-  var wio = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { wio.unobserve(e.target); waterIn(e.target); } });
-  }, { threshold: 0 });
-  if (!touch) waters.forEach(function (el) { if (!el.hasAttribute("data-roll")) liquid(el); });
-
-  /* ── caption highlight (from the captions skill: word-by-word, TikTok-style) ──
-     The big statements are split into words; each word turns from grey to full
-     colour in order as the statement moves up the screen. */
-  document.querySelectorAll("[data-caption]").forEach(function (el) {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) { return '<span class="cw">' + w + "</span>"; }).join(" ");
-    var words = el.querySelectorAll(".cw");
-    gsap.fromTo(words, { color: "#5c5a56" }, { color: "inherit", ease: "none", stagger: .3,
-      scrollTrigger: { trigger: el, start: "top 78%", end: "bottom 45%", scrub: .4 } });
-  });
-
-  /* ── small texts thicken as you scroll past them: each word runs from
-     hairline to bold in reading order, tied to the scroll position ── */
-  document.querySelectorAll("[data-bold]").forEach(function (el) {
-    var words = [];
-    (function split(node) {
-      [].slice.call(node.childNodes).forEach(function (c) {
-        if (c.nodeType === 1) return split(c);
-        if (c.nodeType !== 3 || !c.textContent.trim()) return;
-        var frag = document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
-          var w = document.createElement("span"); w.className = "bw"; w.textContent = part;
-          frag.appendChild(w); words.push(w);
-        });
-        c.parentNode.replaceChild(frag, c);
-      });
-    })(el);
-    var mono = /Martian/.test(getComputedStyle(el).fontFamily);
-    gsap.fromTo(words, { fontWeight: mono ? 300 : 400, opacity: .6 }, { fontWeight: mono ? 500 : 700, opacity: 1, ease: "none", stagger: .2,
-      scrollTrigger: { trigger: el, scrub: .4,
-        start: function () { return Math.max(0, el.getBoundingClientRect().top + scrollY - innerHeight * .92); },
-        end: function () {
-          var t = el.getBoundingClientRect().top + scrollY, st = Math.max(0, t - innerHeight * .92);
-          /* text near the page foot finishes by the time you reach the bottom */
-          return Math.max(st + 40, Math.min(ScrollTrigger.maxScroll(window), Math.max(st + innerHeight * .4, t - innerHeight * .42)));
-        } } });
-  });
-
-  /* ── the start, as on the reference: the headline arrives word by word, each
-     word growing from its own corner, lands big, then settles to size while
-     the first site rises under it. The menu pops in from the corners and the
-     bottom row slides in from the sides. ── */
+  /* ── the start: the headline arrives word by word, each word growing from its
+     own corner, lands big, then settles to size while the first piece rises under
+     it. The menu pops in from the corners and the bottom row slides in from the sides ── */
   var title = document.querySelector("[data-title]"), foot = document.querySelector("[data-hfoot]");
   function setupShows() {
-    gsap.utils.toArray(".show").forEach(function (art, i) {
-      var box = art.querySelector(".show__box");
-      ScrollTrigger.create({ trigger: box, start: "center 84%", end: "center 16%", toggleClass: { targets: art, className: "is-on" } });
-      if (i) gsap.fromTo(box, { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: art, start: "top 92%", once: true } });
+    shows.forEach(function (art, i) {
+      if (i) gsap.fromTo(art.querySelector(".show__box"), { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: art, start: "top 92%", once: true } });
     });
-    /* the bottom row leaves with the last site and comes back with it */
+    gsap.utils.toArray(".chap").forEach(function (c) { gsap.fromTo(c, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 94%", once: true } }); });
+    /* the bottom row leaves with the last piece and comes back with it */
     ScrollTrigger.create({ trigger: ".stage", start: "top top", end: "bottom 80%",
       onLeave: function () { gsap.to(foot, { opacity: 0, y: 12, duration: .4, overwrite: true }); },
       onEnterBack: function () { gsap.to(foot, { opacity: 1, y: 0, duration: .5, overwrite: true }); } });
@@ -970,76 +1262,81 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
     });
     var words = title.querySelectorAll(".hw"), credit = document.querySelector("[data-credit]"), first = document.querySelector(".show__box");
     var navs = [].slice.call(document.querySelectorAll(".hdr a")), footL = document.querySelector('[data-foot="left"]'), footR = document.querySelector('[data-foot="right"]');
-    words.forEach(function (w, k) { gsap.set(w, { scale: 0, opacity: 0, y: 50, transformOrigin: (k % 2 ? "right" : "left") + " bottom" }); });
-    gsap.set(title, { scale: 1.5, y: "16vh", transformOrigin: "50% 0" });
-    gsap.set(first, { y: "46vh", scale: 1.25, transformOrigin: "50% 0" });
+    /* on a phone nothing is blown up: at one and a half times its size the line is wider than
+       the screen and is cut at both edges. There the words rise into place where they stand,
+       and the first piece comes up under them */
+    var small = innerWidth <= 760;
+    words.forEach(function (w, k) { gsap.set(w, small ? { opacity: 0, y: 26 } : { scale: 0, opacity: 0, y: 50, transformOrigin: (k % 2 ? "right" : "left") + " bottom" }); });
+    if (!small) gsap.set(title, { scale: 1.5, y: "16vh", transformOrigin: "50% 0" });
+    /* there the column comes up as one, names and frames together, so no label stands
+       waiting over an empty place */
+    var rise = small ? document.querySelector("#pieces") : first;
+    gsap.set(rise, small ? { y: 56, opacity: 0 } : { y: "46vh", scale: 1.25, transformOrigin: "50% 0" });
     gsap.set(credit, { y: 70, opacity: 0 });
-    navs.forEach(function (a) { var r = !!a.closest("nav"); gsap.set(a, { scale: 0, opacity: 0, x: r ? 48 : -48, transformOrigin: (r ? "right" : "left") + " top" }); });
+    navs.forEach(function (a) { var r = !!a.closest("nav"); gsap.set(a, small ? { opacity: 0, y: -10 } : { scale: 0, opacity: 0, x: r ? 48 : -48, transformOrigin: (r ? "right" : "left") + " top" }); });
     gsap.set(footL, { x: -48, scale: 0, opacity: 0, transformOrigin: "left bottom" });
     gsap.set(footR, { x: 48, scale: 0, opacity: 0, transformOrigin: "right bottom" });
     document.body.classList.remove("loading");
-    if (!touch) liquid(title);
-    gsap.timeline({ delay: .25 })
-      .to(words, { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: .09 }, 0)
+    var intro = gsap.timeline({ paused: true, delay: .15 });
+    /* it starts once the type and the first picture are in, so the line never stops half way
+       while the page is still arriving; and it never waits longer than a second and a half */
+    (function () {
+      var went = false, go = function () { if (went) return; went = true; requestAnimationFrame(function () { requestAnimationFrame(function () { intro.play(); }); }); };
+      var pic = first && first.querySelector("img"), waits = [];
+      if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
+      if (pic && pic.decode) waits.push(pic.decode().catch(function () {}));
+      else if (first && first.querySelector("video[poster]")) waits.push(new Promise(function (ok) { var im = new Image(); im.onload = im.onerror = ok; im.src = first.querySelector("video[poster]").getAttribute("poster"); }));
+      Promise.all(waits).then(go, go); setTimeout(go, 1500);
+    })();
+    intro
+      .to(words, small ? { opacity: 1, y: 0, duration: .9, ease: "expo.out", stagger: .07 } : { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: .09 }, 0)
       .to(title, { scale: 1, y: 0, duration: 1.3, ease: "expo.inOut" }, .85)
-      .to(first, { y: 0, scale: 1, duration: 1.5, ease: "expo.out" }, 1.0)
-      .to(credit, { y: 0, opacity: 1, duration: 1, ease: "expo.out" }, 1.15)
-      .to(navs, { scale: 1, opacity: 1, x: 0, duration: .9, ease: "expo.out", stagger: .06 }, 1.2)
+      .to(rise, small ? { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", clearProps: "transform,opacity" } : { y: 0, scale: 1, duration: 1.5, ease: "expo.out" }, small ? .8 : 1.0)
+      .to(credit, { y: 0, opacity: 1, duration: 1, ease: "expo.out" }, small ? .55 : 1.15)
+      .to(navs, small ? { opacity: 1, y: 0, duration: .7, ease: "expo.out", stagger: .05 } : { scale: 1, opacity: 1, x: 0, duration: .9, ease: "expo.out", stagger: .06 }, small ? .5 : 1.2)
       .to([footL, footR], { scale: 1, opacity: 1, x: 0, duration: 1, ease: "expo.out" }, 1.3)
-      .add(function () { restW.forEach(function (el) { wio.observe(el); }); }, .8)
       .add(setupShows, 1.5)
-      /* measured again once the first site has landed, so its name shows */
-      .add(function () { ScrollTrigger.refresh(); }, 2.6)
-      .add(function () {
-        if (location.hash !== "#arminak") return;
-        var f = document.querySelector(".show__frame"); if (!f) return;
-        scrollTo(0, f.getBoundingClientRect().top + scrollY - 80); openSheet(0, f, true);
-      });
+      /* measured again once the first piece has landed, so its name shows */
+      .add(function () { ScrollTrigger.refresh(); find(); }, 2.6);
   })();
 
-  /* ── the cursor: over a site it becomes a View tag that follows the pointer ── */
+  /* ── the cursor: over a piece it becomes a tag that follows the pointer ── */
   if (!touch) (function () {
     var cur = document.createElement("div"); cur.className = "cur"; cur.setAttribute("aria-hidden", "true");
     cur.innerHTML = '<span class="cur__in">View</span>'; document.body.appendChild(cur);
     var mx = gsap.quickTo(cur, "x", { duration: .32, ease: "power3.out" }), my = gsap.quickTo(cur, "y", { duration: .32, ease: "power3.out" }), over = false;
     addEventListener("pointermove", function (e) {
       mx(e.clientX); my(e.clientY);
-      var o = !sOpen && !!(e.target.closest && e.target.closest(".show__frame, [data-bridge]"));
+      var t = e.target.closest && e.target.closest(".show__frame, [data-bridge], .fr__box[href], .walk__box"), o = !!t;
+      if (o) cur.firstChild.textContent = t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.classList.contains("fr__box") ? "Open ↗" : "View";
       if (o !== over) { over = o; cur.classList.toggle("on", o); }
     }, { passive: true });
   })();
 
-  /* ── hero line: each word rolls out of its slot and back, lighting up in turn ── */
-  document.querySelectorAll("[data-roll]").forEach(function (el) {
-    (function wrapWords(node) {
-      [].slice.call(node.childNodes).forEach(function (c) {
-        if (c.nodeType === 1) return wrapWords(c);
-        if (c.nodeType !== 3 || !c.textContent.trim()) return;
-        var frag = document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
-          var o = document.createElement("span"), w = document.createElement("span");
-          o.className = "rw"; w.textContent = part; o.appendChild(w); frag.appendChild(o);
-        });
-        c.parentNode.replaceChild(frag, c);
-      });
-    })(el);
+  /* ── the line at the foot: each word rolls out of its slot and back, lighting up in turn ── */
+  [].forEach.call(document.querySelectorAll("[data-roll]"), function (el) {
+    var frag = document.createDocumentFragment();
+    el.textContent.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
+      var o = document.createElement("span"), w = document.createElement("span");
+      o.className = "rw"; w.textContent = part; o.appendChild(w); frag.appendChild(o);
+    });
+    el.textContent = ""; el.appendChild(frag);
     var ws = el.querySelectorAll(".rw>span"), busy = false;
     function roll() {
-      if (busy || el.classList.contains("wv")) return; busy = true;
+      if (busy) return; busy = true;
       gsap.timeline({ onComplete: function () { busy = false; } })
         .to(ws, { yPercent: -110, duration: .32, ease: "power3.in", stagger: .035 })
-        .set(ws, { yPercent: 110, color: "#9a968f" }, ">-.0")
+        .set(ws, { yPercent: 110, color: "#9a968f" })
         .to(ws, { yPercent: 0, duration: .6, ease: "expo.out", stagger: .035 })
         .to(ws, { color: "inherit", duration: .2, stagger: .05 }, "-=.45");
     }
     if (!touch) el.addEventListener("pointerenter", roll);
   });
 
-  /* ── the mark keeps finding a new shape: pixels fly from where they are to
-     the cells of the next shape, the spare ones shrink away. It rests while
-     it is off screen. ── */
+  /* ── the mark keeps finding a new shape: pixels fly from where they are to the
+     cells of the next shape, the spare ones shrink away. It rests while it is off screen ── */
   (function () {
     var at = 0, live = true, call = null;
     function morph() {
@@ -1078,17 +1375,8 @@ body.dark .cur__in{background:var(--paper);color:var(--ink)}
     ScrollTrigger.create({ trigger: chip, start: "top bottom", end: "bottom top", onToggle: function (self) { live = self.isActive; if (live && !call) call = gsap.delayedCall(1.2, tick); } });
   })();
 
-  /* ── paper → dark as Services arrives ── */
-  var root = document.documentElement;
-  ScrollTrigger.create({
-    trigger: "#services", start: "top bottom", end: "top 25%", scrub: .35,
-    onUpdate: function (self) {
-      root.style.setProperty("--p", (125 - self.progress * 155) + "%");
-      document.body.classList.toggle("dark", self.progress > .5);
-    }
-  });
-
 })();
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
