@@ -126,8 +126,8 @@ html{-webkit-tap-highlight-color:transparent}
 .chap--big h2{margin:1rem auto 0;max-width:14ch;font-size:clamp(2.2rem,5vw,5.2rem);font-weight:500;line-height:.95;letter-spacing:-.05em}
 .show__frame:focus-visible,.show__view:focus-visible,.idx a:focus-visible,.pj a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media (hover:hover){.show__frame,.fr__box[href],.walk__box{cursor:none}}
-/* Daily Track has no screens to show yet, so its frame holds its voice: the orb, the two
-   words you say to it, and one flag the way it is read out */
+/* the voice agent's own panel: the orb, the two words you say to it, and one flag
+   the way it is read out */
 .maya{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:3.2cqw 3.6cqw;color:var(--paper);background:radial-gradient(120% 95% at -5% 64%,rgba(250,128,100,.5),rgba(148,48,18,.34) 34%,rgba(26,13,9,0) 68%),linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,0) 42%),#1c0f0b}
 .maya__top{display:flex;justify-content:space-between;gap:1rem;font-family:var(--f-mono);font-size:max(.46rem,1.7cqw);letter-spacing:.02em;text-transform:uppercase;color:rgba(248,246,242,.6)}
 .maya__mid{display:flex;flex-direction:column;align-items:center;gap:1.9cqw;text-align:center}
@@ -345,19 +345,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 }
 /* ─── this copy says whose work it is ─── */
 .hdr__me{font-weight:500;margin-right:1.1em}
-@media (max-width:560px){.hdr nav a[href="#about"]{display:none}}
-.about{width:min(100%,1180px);margin:0 auto;padding:clamp(1rem,6vh,4rem) var(--gutter) clamp(5rem,14vh,9rem)}
-.about__in{align-items:start}
-.about__pic{grid-column:1/5;margin:0;background:var(--frame);padding:5.5%}
-.about__pic img{display:block;width:100%;height:auto}
-.about__txt{grid-column:6/-1}
-.about__h{margin:0;font-size:clamp(1.8rem,3.5vw,3.5rem);font-weight:500;line-height:1.03;letter-spacing:-.045em;color:var(--grey)}
-.about__h b{font-weight:500;color:var(--fg)}
-.about__p{margin:1.1rem 0 0;max-width:48ch;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.42;color:var(--grey)}
-.about__cred{margin-top:clamp(1.8rem,5vh,3rem);max-width:30rem}
-.night .tagc{border-color:rgba(248,246,242,.24)}
-.about .cred__list{padding-left:.95rem}
-@media (max-width:760px){.about__pic{grid-column:1/-1;max-width:13rem;margin-bottom:1.8rem}.about__txt{grid-column:1/-1}}
 </style>
 </head>
 <body class="loading">
@@ -367,7 +354,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   <nav>
     <a href="#work">Work</a>
     <a href="#services">Services</a>
-    <a href="#about">About</a>
     <a class="talk" href="#contact">Get in touch</a>
   </nav>
 </header>
@@ -410,19 +396,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     <section class="idx" aria-label="More work">
       <p class="idx__h mono dim"><span>More work</span><span data-idx-n></span></p>
       <ul id="index"></ul>
-    </section>
-
-    <section class="about" id="about" aria-label="About">
-      <div class="about__in g12">
-        <figure class="about__pic"><img src="img/omar.jpg" alt="Omar" width="900" height="900" loading="lazy"></figure>
-        <div class="about__txt">
-          <p class="label mono dim">About_Omar</p>
-          <h2 class="about__h">I’m Omar. I design it, I build it, and <b>I make things happen.</b></h2>
-          <p class="about__p">I work across code, image, video and voice to push what’s possible and turn random ideas into things that actually exist.</p>
-          <p class="about__p">No fixed playbook. No creative limits. Just ideas and the obsession to build something different.</p>
-          <div class="about__cred"><p class="tagc">Credits</p><dl class="cred__list"><dt>Design</dt><dd>Omar</dd><dt>Development</dt><dd>Omar</dd><dt>Web animation</dt><dd>Omar</dd></dl></div>
-        </div>
-      </div>
     </section>
 
     <section class="screen touch" id="contact" aria-label="Contact">
