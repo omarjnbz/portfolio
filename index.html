@@ -461,9 +461,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
         <figure class="about__pic"><img src="img/omar.jpg" alt="Omar" width="900" height="900" loading="lazy"></figure>
         <div class="about__txt">
           <p class="label mono dim">About_Omar</p>
-          <h2 class="about__h">I’m Omar. I have ideas, AI has the tools, and <b>I make things happen.</b></h2>
-          <p class="about__p">I experiment with the latest models in code, image, video, and voice to push what’s possible and turn random ideas into things that actually exist.</p>
-          <p class="about__p">No fixed playbook. No creative limits. Just ideas, cutting-edge AI, and the obsession to build something different.</p>
+          <h2 class="about__h">I’m Omar. I design it, I build it, and <b>I make things happen.</b></h2>
+          <p class="about__p">I work across code, image, video and voice to push what’s possible and turn random ideas into things that actually exist.</p>
+          <p class="about__p">No fixed playbook. No creative limits. Just ideas and the obsession to build something different.</p>
           <div class="about__cred"><p class="tagc">Credits</p><dl class="cred__list"><dt>Design</dt><dd>Omar</dd><dt>Development</dt><dd>Omar</dd><dt>Web animation</dt><dd>Omar</dd></dl></div>
         </div>
       </div>
@@ -607,14 +607,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       line: "A Mac app for someone who runs several departments. It is built to connect the task boards, the calendar, the mail and the CRM: add an API and it is in. Maya, its AI agent, tells you out loud what needs you",
       does: ["One window for every department: what needs you, team by team and person by person", "Built to connect task boards, calendar, mail and CRM: add an API and it is in", "Maya, the AI agent: ask her anything about the teams, in English, Hindi or Hinglish", "She answers out loud, and you can interrupt her by talking", "“Brief me” says it in order: how many things need you, the first three and who has them, what is past its deadline, which teams need attention", "Every card has its next step: nudge the owner, prepare a check-in, draft a reply", "Pages for accounts, people, breaches and the checklist, and ⌘K reaches all of them", "Mark an item seen, snooze it or leave a note; all of it stays on the Mac", "The rules are yours to read and change: a blocker left open, a date moved three times, fourteen days without movement", "Her voice is a setting: expressive, or fast enough to start in a fifth of a second", "Read only: nothing in the boards is ever changed"],
       tech: [["App", "Swift and SwiftUI, with macOS Liquid Glass"], ["Agent", "A language model that calls the app's own functions"], ["Voice", "Speech in with barge-in, a natural voice out"], ["Sources", "Task boards today; calendar, mail and CRM by API"], ["Rules", "Plain rules, unit tested. No AI decides a colour"]] },
-    { id: "hero_bngeva", sum: "An interactive voice agent you talk to in the browser", group: "Tools", name: "EVA", cat: "Product_Interactive voice", url: "https://bng-eva.vercel.app", loop: true,
-      line: "An interactive voice agent: press start and talk, and it talks back in real time, in 95+ languages",
-      loopn: "Live", loopt: "Press start and speak", loopp: "Live voice, not a recording",
-      shots: [
-        ["tools/eva-in-call", "In a call", "The agent's portrait and a live transcript", "Mute and End call under it. The agent answers in the caller's language", 1.833]
-      ],
-      does: ["Press start and speak: live voice, not a recording", "Speech in, a language model, speech out, in real time", "Answers in 95+ languages", "A web studio to build, tune and try agents", "One link per client, in its own brand and languages"],
-      tech: [["Front end", "React 19, Vite, TypeScript"], ["Server", "Python, FastAPI, WebSocket"], ["Speech", "Azure Speech in, ElevenLabs out"], ["Brain", "Azure OpenAI"], ["Hosting", "Vercel and Render"]] },
     { id: "sputnik", sum: "A Mac app that lets your mic do everything", group: "Tools", name: "Sputnik", cat: "Mac app_Voice", where: "Free_For macOS",
       line: "Hold a key and talk. It types what you say, types it in another language, or does what you tell it with the selected text. Your clipboard history and translation sit at the cursor too, and everything runs on the Mac",
       shots: [
@@ -632,8 +624,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 
   /* the rest, one line each */
   var MORE = [
-    ["4PLAY", "DJ site", "https://4play-me.vercel.app/"], ["UNHEARD 2.0", "Festival", "https://unheard-f.vercel.app/"],
-    ["DJ Jinie", "DJ site", "https://jinie.vercel.app/"], ["Jinie Bhatnagar", "Image portfolio", ""]
+    ["UNHEARD 2.0", "Festival", "https://unheard-f.vercel.app/"]
   ];
 
   /* a walk through the live site, recorded as a film; each chapter is the moment its part comes up */
@@ -827,6 +818,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     return "<li>" + (m[2] ? '<a href="' + m[2] + '" target="_blank" rel="noopener"><b>' + m[0] + "</b>" + kind + "</a>" : "<span><b>" + m[0] + "</b>" + kind + "</span>") + "</li>";
   }).join("");
   document.querySelector("[data-idx-n]").textContent = pad(MORE.length);
+  if (MORE.length < 2) document.getElementById("index").style.columns = "1";
 
   /* ── the mark: 7 by 7 pixels; each shape is drawn as rows, X for a pixel ── */
   var SHAPES = [
@@ -855,7 +847,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     ["3D Design", "Scenes built in code: a city under a moving sun, a globe of trade routes. No stock models", SHAPES[2]],
     ["Development", "From the design to a running product, front end and back end, without losing the details", SHAPES[3]],
     ["Automation", "The work nobody should do by hand: a status briefing that writes itself, a catalogue that publishes itself", SHAPES[4]],
-    ["AI Automation", "AI that does the work, inside rules it cannot break. Live now: a voice agent you can talk to", SHAPES[1], ["hero_bngeva", "Talk to it_EVA"]],
+    ["AI Automation", "AI that does the work, inside rules it cannot break, with a person approving every step", SHAPES[1]],
     ["The System", "The admin, the data, the documents and the handover that keep it running after launch", SHAPES[0]]
   ];
   function icon(sh, fill) {
