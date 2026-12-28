@@ -54,6 +54,8 @@
   --s-1:.5rem;--s-2:1rem;--s-3:1.5rem;--s-4:2.5rem;--s-5:4rem;
   --s-6:clamp(4.5rem,3rem + 5vw,8rem);
   --s-7:clamp(6rem,3.5rem + 9vw,12rem);
+  /* quick out of the gate and long to settle: the curve for everything you touch */
+  --snap:cubic-bezier(.5,.6,0,1);
   --ease:cubic-bezier(.16,1,.3,1);
   --soft:cubic-bezier(.32,.72,0,1);
 }
@@ -72,10 +74,20 @@ button{font:inherit;color:inherit}
 body.loading .hdr{opacity:0}
 .hdr{position:fixed;left:0;right:0;top:0;z-index:50;overflow-x:clip;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--gutter);font-size:.64rem;color:var(--ink);transition:opacity .6s var(--soft),color .5s var(--soft)}
 body.dark .hdr{color:var(--paper)}
-.hdr nav{display:flex;gap:clamp(1rem,2.2vw,2.2rem);align-items:center}
-.hdr nav a{position:relative;padding:.15rem 0}
-.hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-.hdr nav a:hover::after{transform:scaleX(1);transform-origin:left}
+html.lenis,html.lenis body{height:auto}
+.lenis-smooth{scroll-behavior:auto!important}
+.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.hdr nav{display:flex;gap:clamp(.3rem,1vw,1rem);align-items:center}
+/* each word rolls over like the face of a die: the word turns away upward as its copy turns in from below.
+   The part of the page on screen keeps its word on a soft pill */
+.hdr nav a{position:relative;padding:.25rem .45rem;transition:background-color .25s var(--snap)}
+.hdr nav a.is-on{background:rgba(5,5,5,.075)}
+body.dark .hdr nav a.is-on{background:rgba(248,246,242,.14)}
+.nr{position:relative;display:inline-block;vertical-align:top;perspective:14em}
+.nr__a,.nr__b{display:block;backface-visibility:hidden;transform-origin:50% 50% -.5em;transition:transform .45s var(--snap),opacity .45s var(--snap)}
+.nr__b{position:absolute;left:0;top:0;width:100%;transform:rotateX(-100deg);opacity:0}
+.hdr a:hover .nr__a,.hdr a:focus-visible .nr__a{transform:rotateX(100deg);opacity:0}
+.hdr a:hover .nr__b,.hdr a:focus-visible .nr__b{transform:none;opacity:1}
 .hdr .talk{background:var(--ink);color:var(--paper);padding:.25rem .45rem;transition:background .5s var(--soft),color .5s var(--soft)}
 body.dark .hdr .talk{background:var(--paper);color:var(--ink)}
 .hdr .talk::after{display:none}
@@ -582,7 +594,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   </div>
   <p class="sheet__crumb"><button type="button" data-s-back>Work</button><b data-s-crumb></b></p>
   <button class="sheet__close" type="button" data-s-close>Close_Esc</button>
-  <div class="zoom" data-zoom-view hidden role="dialog" aria-modal="true" aria-label="The picture, large">
+  <div class="zoom" data-zoom-view data-lenis-prevent hidden role="dialog" aria-modal="true" aria-label="The picture, large">
     <div class="zoom__pan" data-zoom-pan><img data-zoom-img alt=""></div>
     <p class="zoom__cap mono" data-zoom-cap></p>
     <button class="zoom__close" type="button" data-zoom-close>Close_Esc</button>
@@ -591,6 +603,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 (function () {
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1217,7 +1230,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       gsap.set([side, aside], { autoAlpha: a, y: (1 - a) * 28 });
       gsap.set(words, { autoAlpha: 1 - Math.min(1, proxy.p / .26) });
     }
-    sMove.push(gsap.to(proxy, { p: 1, ease: "none", onUpdate: place, scrollTrigger: { scroller: sScroll, start: 0, end: travel, scrub: .9 } }));
+    sMove.push(gsap.to(proxy, { p: 1, ease: "none", onUpdate: place, scrollTrigger: { scroller: sScroll, start: 0, end: travel, scrub: .6 } }));
     place();
     sMove.push({ kill: function () {
       fig.classList.remove("is-staged"); pj.classList.remove("is-held"); fig.style.height = pin.style.top = pin.style.height = "";
@@ -1277,7 +1290,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     if (sBusy || sOpen) return;
     sCard = card; sBusy = true;
     fill(it);
-    sheet.hidden = false; sScroll.scrollTop = 0;
+    sheet.hidden = false; sScroll.scrollTop = 0; if (lenis) lenis.stop(); if (sLenis) { sLenis.resize(); sLenis.scrollTo(0, { immediate: true, force: true }); }
     document.documentElement.style.overflow = "hidden"; document.body.classList.add("sheet-open");
     if (instant) {
       /* reached by its own address: the page is simply there, measured once the type is in,
@@ -1333,7 +1346,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     if (!sOpen || sBusy) return;
     sBusy = true;
     var d = reduced || !hasGsap ? 0 : 1, land = function () { sBusy = false; kick(); warm(); };
-    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetMotion(); sCard = cardOf(it) || sCard; };
+    var turnOver = function () { fill(it); sScroll.scrollTop = 0; if (sLenis) { sLenis.resize(); sLenis.scrollTo(0, { immediate: true, force: true }); } sheetMotion(); sCard = cardOf(it) || sCard; };
     if (!hasGsap) { turnOver(); return land(); }
     gsap.to(".pj", { opacity: 0, y: -20, duration: .25 * d, ease: "power2.in", onComplete: function () {
       turnOver();
@@ -1345,7 +1358,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     sBusy = true;
     var first = framesEl.querySelector(".fr__box"), lv = first && first.querySelector("video"), hv = sCard.querySelector("video");
     var end = function () {
-      sheet.hidden = true; document.documentElement.style.overflow = ""; document.body.classList.remove("sheet-open");
+      sheet.hidden = true; document.documentElement.style.overflow = ""; document.body.classList.remove("sheet-open"); if (lenis) lenis.start();
       sMove.forEach(function (m) { if (m.scrollTrigger) m.scrollTrigger.kill(); m.kill(); }); sMove = [];
       sBusy = false; sOpen = false; framesEl.innerHTML = ""; rest(false);
       var f = sCard.querySelector(".show__frame") || sCard; if (f.focus) f.focus({ preventScroll: true });
@@ -1469,7 +1482,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
     var id = a.getAttribute("href"), el = id.length > 1 ? document.querySelector(id) : null; e.preventDefault();
-    if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    if (id === "#top") glide(0); else if (el) glide(el.getBoundingClientRect().top + scrollY);
   });
 
   /* ── clock ── */
@@ -1480,8 +1493,8 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   [].forEach.call(document.querySelectorAll('.hdr a[href^="#"]'), function (a) {
     a.addEventListener("click", function (e) {
       var id = a.getAttribute("href"), el = id === "#top" ? document.body : document.querySelector(id);
-      if (!el) return; e.preventDefault();
-      scrollTo({ top: id === "#top" ? 0 : el.getBoundingClientRect().top + scrollY - (id === "#work" ? innerHeight * .2 : 0), behavior: reduced ? "auto" : "smooth" });
+      if (!el) return; e.preventDefault(); e.stopPropagation();
+      glide(id === "#top" ? 0 : el.getBoundingClientRect().top + scrollY - (id === "#work" ? innerHeight * .2 : 0));
     });
   });
 
@@ -1491,33 +1504,42 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     document.body.classList.toggle("dark", es[0].isIntersecting);
   }, { rootMargin: "0px 0px -95% 0px" }).observe(night);
 
-  /* ── smooth scroll ──
-     Wheel and trackpad input moves a target, and the page eases toward it on a
-     time-based curve, so motion is soft at both ends. The page scrolls natively
-     underneath. Touch screens and reduced motion keep normal scrolling. */
-  if (!touch && !reduced) (function () {
-    var target = scrollY, cur = scrollY, raf = 0, last = 0;
-    var TAU = 140, STEP = 150, LEAD = 900;
-    function limit() { return document.documentElement.scrollHeight - innerHeight; }
-    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-    function tick(t) {
-      var dt = last ? Math.min(48, t - last) : 16.7; last = t;
-      cur += (target - cur) * (1 - Math.exp(-dt / TAU));
-      if (Math.abs(target - cur) < .25) { cur = target; scrollTo(0, cur); raf = 0; last = 0; return; }
-      scrollTo(0, cur);
-      raf = requestAnimationFrame(tick);
-    }
-    addEventListener("wheel", function (e) {
-      if (e.ctrlKey || document.documentElement.style.overflow === "hidden" || (e.target.closest && e.target.closest("[data-sheet]"))) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      if (!raf) cur = target = scrollY;
-      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-      target = clamp(clamp(target + clamp(d, -STEP, STEP), cur - LEAD, cur + LEAD), 0, limit());
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: false });
-    addEventListener("scroll", function () { if (!raf) cur = target = scrollY; }, { passive: true });
-  })();
+  /* ── smooth scroll: Lenis, smooth and quick to answer, on the page and on a project's page.
+     Both run on GSAP's clock, so the scroll and what follows it move in the same frame.
+     Touch screens and reduced motion keep the native scroll ── */
+  var lenis = null, sLenis = null;
+  if (!touch && !reduced && window.Lenis) {
+    lenis = new Lenis({ lerp: .1, smoothWheel: true, prevent: function (n) { return !!(n.closest && n.closest("[data-sheet]")); } });
+    sLenis = new Lenis({ wrapper: sScroll, content: sScroll.firstElementChild, eventsTarget: sScroll, lerp: .1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); sLenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    if (sOpen || document.body.classList.contains("sheet-open")) lenis.stop();
+  }
+  function glide(y) {
+    if (lenis) lenis.scrollTo(y, { duration: 1.1, easing: function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); } });
+    else scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+  }
+
+  /* ── the bar: each word rolls over when the pointer comes, and the part of the page on screen keeps its word on a pill ── */
+  [].forEach.call(document.querySelectorAll(".hdr nav a"), function (a) {
+    var t = a.textContent; a.innerHTML = '<span class="nr"><span class="nr__a">' + t + '</span><span class="nr__b" aria-hidden="true">' + t + "</span></span>";
+  });
+  [["#work", "#work"], ["#index", "#index"], ["#services", "#services"], ["#about", "#about"]].forEach(function (m) {
+    var sec = document.querySelector(m[0]), link = document.querySelector('.hdr nav a[href="' + m[1] + '"]');
+    if (!sec || !link) return;
+    /* About is a short band, so it keeps its pill until it has left the top */
+    ScrollTrigger.create({ trigger: sec, start: "top 55%", end: m[0] === "#about" ? "bottom 8%" : "bottom 55%", onToggle: function (st) { link.classList.toggle("is-on", st.isActive); } });
+  });
+
+  /* ── a piece's first pictures start to load as the pointer reaches it, so its page opens on them ── */
+  var warmed = {};
+  document.addEventListener("pointerover", function (e) {
+    var el = e.target.closest && e.target.closest("#pieces .show, .all__list .row"); if (!el || warmed[el.dataset.id]) return;
+    warmed[el.dataset.id] = 1;
+    var it = WORK.filter(function (w) { return w.id === el.dataset.id; })[0]; if (!it) return;
+    (it.shots || []).slice(0, 3).forEach(function (sh) { var im = new Image(); im.decoding = "async"; im.src = img(sh[0], touch); });
+  }, { passive: true });
 
   if (!animate) { document.body.classList.remove("loading"); find(); return; }
 
@@ -1527,11 +1549,11 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   var title = document.querySelector("[data-title]"), foot = document.querySelector("[data-hfoot]");
   function setupShows() {
     shows.forEach(function (art, i) {
-      if (i) gsap.fromTo(art.querySelector(".show__box"), { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: art, start: "top 92%", once: true } });
+      if (i) gsap.fromTo(art.querySelector(".show__box"), { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: .85, ease: "expo.out", scrollTrigger: { trigger: art, start: "top 92%", once: true } });
     });
     gsap.fromTo(".all__head > *", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: ".all", start: "top 85%", once: true } });
     gsap.set(".row", { y: 16, opacity: 0 });
-    ScrollTrigger.batch(".row", { start: "top 96%", once: true, onEnter: function (els) { gsap.to(els, { y: 0, opacity: 1, duration: .8, ease: "expo.out", stagger: .045, overwrite: true }); } });
+    ScrollTrigger.batch(".row", { start: "top 96%", once: true, onEnter: function (els) { gsap.to(els, { y: 0, opacity: 1, duration: .6, ease: "expo.out", stagger: .035, overwrite: true }); } });
     /* the bottom row leaves with the last piece and comes back with it */
     ScrollTrigger.create({ trigger: ".stage", start: "top top", end: "bottom 80%",
       onLeave: function () { gsap.to(foot, { opacity: 0, y: 12, duration: .4, overwrite: true }); },
@@ -1589,6 +1611,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       .add(setupShows, 1.5)
       /* measured again once the first piece has landed, so its name shows */
       .add(function () { ScrollTrigger.refresh(); find(); }, 2.6);
+    intro.timeScale(1.6);
   })();
 
   /* ── the cursor: over a piece it becomes a tag that follows the pointer ── */
