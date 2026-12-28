@@ -237,14 +237,16 @@ html{-webkit-tap-highlight-color:transparent}
 .wl__go{display:flex;align-items:center;gap:.7rem;margin-left:auto;padding-bottom:.25em;font-size:var(--t-l);font-weight:500;letter-spacing:-.03em}
 .wl__arrow{display:block;width:.85em;height:.85em;color:var(--clay);transition:transform .55s var(--snap)}
 .wl__item.is-on .wl__arrow{transform:translateX(.25em)}
-.wl__strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:var(--s-3)}
+.wl__strip{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:var(--s-3)}
 .wl__f{margin:0}
 .wl__fn{display:block;margin-bottom:.45rem;text-align:right;color:var(--grey);font-variant-numeric:tabular-nums}
-.wl__box{position:relative;background:var(--frame);padding:5.5% 6%;transition:transform .5s var(--snap)}
+.wl__fn i{font-style:normal;opacity:.5}
+.wl__box{position:relative;background:var(--frame);padding:clamp(.45rem,.25rem + .45vw,.75rem);transition:transform .5s var(--snap)}
 .wl__box>div{position:relative;aspect-ratio:var(--ar,1.6);overflow:hidden;background:#1d1b18}
 .wl__box img,.wl__box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .wl__box video{opacity:0;transition:opacity .35s var(--snap)}
 .wl__f.is-play video{opacity:1}
+.wl__strip--one img,.wl__strip--one video{object-position:50% 50%}
 .wl__f.is-play .wl__box{transform:translateY(-6px)}
 .wl__f.is-play .wl__fn{color:var(--clay)}
 .night .tagc{border-color:rgba(248,246,242,.24)}
@@ -564,6 +566,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   .wl__strip{display:flex;overflow-x:auto;gap:.6rem;margin:var(--s-2) calc(var(--gutter) * -1) 0;padding:0 var(--gutter);scroll-snap-type:x mandatory;scrollbar-width:none}
   .wl__strip::-webkit-scrollbar{display:none}
   .wl__f{flex:0 0 44vw;scroll-snap-align:start}
+  .wl__strip--one .wl__f{flex-basis:100%}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1073,17 +1076,20 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   /* a piece's frames: its film, its walk-through, its stills, then what else there is of it */
   var EXTRA = { hero_kash: ["kash_hero", "kash_deck", "kash_book", "kash_press"], hero_arminak: ["ac_brand", "ac_cms_list", "ac_cms_edit", "ac_handover"] };
   var HOMEPIC = { hero_kash: 1, hero_ariana: 1, hero_nurelite: 1, hero_eam: 1, hero_arminak: 1, hero_unheard: 1 };
-  var AR = [1.6, 1.2, 1.6, 1.4, 1.15, 1.6];
+  /* a walk-through opens on the same screen as the film beside it, so its frame shows a still
+     from further in, and its film starts from there; some pieces get a second and third still */
+  var STILL = { hero_ariana: 4.01, hero_nurelite: 1.95, hero_damsted: 8.72, hero_kash: 7.99, hero_arminak: 2.41 };
+  var STILLS = { hero_ariana: ["b", "c"], hero_nurelite: ["b", "c"] };
   function mediaOf(it) {
     var m = [];
     if (it.loop) m.push({ v: "img/loop/" + it.id + ".mp4", p: "img/loop/" + it.id + ".jpg" });
-    if (WALK[it.id]) m.push({ v: "img/walk/" + it.id + ".mp4", p: "img/walk/" + it.id + ".jpg" });
+    if (WALK[it.id]) m.push(STILL[it.id] != null ? { v: "img/walk/" + it.id + ".mp4", p: "img/walk/" + it.id + "-a.jpg", t: STILL[it.id] } : { v: "img/walk/" + it.id + ".mp4", p: "img/walk/" + it.id + ".jpg" });
+    (STILLS[it.id] || []).forEach(function (k) { m.push({ p: "img/walk/" + it.id + "-" + k + ".jpg" }); });
     (it.shots || []).forEach(function (sh) { m.push({ p: img(sh[0], true) }); });
     (EXTRA[it.id] || []).forEach(function (n) { m.push({ p: "img/sm/" + n + ".jpg" }); });
-    if (HOMEPIC[it.id]) m.push({ p: "img/" + it.id + ".jpg" });
+    if (HOMEPIC[it.id] && !it.loop) m.push({ p: "img/" + it.id + ".jpg" });
     return m.slice(0, 6);
   }
-  var fcount = 0;
   allEl.innerHTML = ROWS.map(function (it, k) {
     var md = mediaOf(it), href = it.ext ? it.url : "/work/" + it.slug;
     return '<li class="wl__item" data-id="' + it.id + '" data-kind="' + it.kind + '">' +
@@ -1093,10 +1099,9 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
         '<p class="wl__tags"><span>' + it.type + "</span><span>" + it.for + "</span></p>" +
         '<span class="wl__go" aria-hidden="true"><span class="wl__view">' + (it.ext ? "Visit" : "View") + '</span><span class="wl__arrow">' + pxSvg(ARROW) + "</span></span>" +
       "</div>" +
-      '<div class="wl__strip">' + md.map(function (m, j) {
-        fcount++;
-        return '<figure class="wl__f"' + (m.v ? ' data-v="' + m.v + '"' : "") + '><span class="wl__fn mono" data-to="' + fcount + '">' + two(fcount) + "</span>" +
-          '<div class="wl__box"' + (j ? "" : " data-flip") + '><div style="--ar:' + AR[j % AR.length] + '"><img src="' + m.p + '" alt="" loading="lazy">' +
+      '<div class="wl__strip' + (md.length === 1 ? " wl__strip--one" : "") + '" style="--n:' + md.length + '">' + md.map(function (m, j) {
+        return '<figure class="wl__f"' + (m.v ? ' data-v="' + m.v + '"' : "") + (m.t ? ' data-t="' + m.t + '"' : "") + '><span class="wl__fn mono" data-to="' + (j + 1) + '" data-of="' + two(md.length) + '">' + two(j + 1) + "<i>/" + two(md.length) + "</i></span>" +
+          '<div class="wl__box"' + (j ? "" : " data-flip") + '><div style="--ar:' + (md.length === 1 ? 3.6 : 1.6) + '"><img src="' + m.p + '" alt="" loading="lazy">' +
           (m.v ? '<video muted loop playsinline preload="none" poster="' + m.p + '" aria-hidden="true"></video>' : "") + "</div></div></figure>";
       }).join("") + "</div></li>";
   }).join("");
@@ -1112,7 +1117,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
     if (animate) { gsap.fromTo(allEl.querySelectorAll(".wl__item:not([hidden])"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, ease: "expo.out", stagger: .04, overwrite: true }); ScrollTrigger.refresh(); }
   });
   /* a frame's film plays while the pointer is on it; on the name, the first film plays */
-  function playF(f) { var v = f && f.querySelector("video"); if (!v) return; if (!v.src) v.src = f.dataset.v; f.classList.add("is-play"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  function playF(f) { var v = f && f.querySelector("video"); if (!v) return; if (!v.src) v.src = f.dataset.v + (f.dataset.t ? "#t=" + f.dataset.t : ""); f.classList.add("is-play"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
   function stopF(f) { var v = f && f.querySelector("video"); if (!f) return; f.classList.remove("is-play"); if (v) v.pause(); }
   [].forEach.call(allEl.children, function (li, k) {
     var it = ROWS[k], first = li.querySelector(".wl__f[data-v]"), on = null, lead = li.querySelectorAll(".wl__lead rect");
@@ -1147,12 +1152,12 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
       ScrollTrigger.create({ trigger: li, start: "top 86%", once: true, onEnter: function () {
         var tl = gsap.timeline();
         tl.to(w, { yPercent: 0, duration: .75, ease: "expo.out" }, 0)
-          .to(rest, { opacity: 1, y: 0, duration: .55, ease: "expo.out", stagger: .05 }, .06)
+          .to(rest, { opacity: 1, y: 0, duration: .55, ease: "expo.out", stagger: .05, clearProps: "opacity,transform" }, .06)
           .to(boxes, { clipPath: "inset(0% 0% 0% 0%)", duration: .7, ease: "power4.inOut", stagger: .07, clearProps: "clipPath" }, .1)
           .to(pics, { scale: 1, duration: 1.1, ease: "expo.out", stagger: .07, clearProps: "transform" }, .15);
         [].forEach.call(nums, function (n, j) {
-          var to = +n.dataset.to, o = { v: Math.max(0, to - 9) };
-          tl.to(o, { v: to, duration: .6, ease: "power2.out", onUpdate: function () { n.textContent = two(Math.round(o.v)); } }, .1 + j * .07);
+          var to = +n.dataset.to, of = n.dataset.of, o = { v: 0 };
+          tl.to(o, { v: to, duration: .6, ease: "power2.out", onUpdate: function () { n.innerHTML = two(Math.round(o.v)) + "<i>/" + of + "</i>"; } }, .1 + j * .07);
         });
       } });
     });
