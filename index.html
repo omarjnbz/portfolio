@@ -314,10 +314,7 @@ html{-webkit-tap-highlight-color:transparent}
 .ft__cap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:.75rem 0 0;overflow:hidden}
 .ft__name{display:inline-block;color:var(--paper);font-size:var(--t-m);font-weight:500;letter-spacing:-.02em;text-decoration:none;transition:color .3s var(--snap)}
 .ft__name:hover{color:var(--clay)}
-.ft__bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
-.ft__bar>:last-child{justify-self:end}
-.ft__time{display:flex;align-items:center;gap:.55rem;font-variant-numeric:tabular-nums}
-.ft__dot{width:.45rem;height:.45rem;background:var(--clay);animation:blink 2.4s steps(2,jump-none) infinite}
+.ft__bar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 @keyframes blink{50%{opacity:.25}}
 .ft__by{display:flex;align-items:center;gap:.5rem}
 .ft__mk{display:block;width:.8rem;height:.8rem;color:var(--clay)}
@@ -364,11 +361,6 @@ html{-webkit-tap-highlight-color:transparent}
 .ab__links a:hover,.ab__links a:focus-visible{background-size:100% 1px;outline:none}
 .ab__copy{margin-top:.55rem;color:var(--ink)}
 .ab__copy.is-done{color:var(--clay)}
-.ab__clock{display:flex;flex-direction:column;align-items:center;gap:.6rem;justify-self:start;margin:0}
-.ab__clock svg{display:block;width:clamp(5rem,6.5vw,6.5rem);height:auto}
-.ab__clock .hd{transform-box:view-box;transform-origin:50px 50px}
-.ab__clock.on .hd{transition:transform .45s cubic-bezier(.5,1.9,.4,1)}
-.ab__clock figcaption{margin:0;text-align:center}
 .ab__faq{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .ab__q{border-bottom:1px solid var(--line)}
 .ab__qb{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:var(--s-2);align-items:baseline;width:100%;padding:1.05rem 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -393,8 +385,7 @@ html{-webkit-tap-highlight-color:transparent}
   .ft{gap:var(--s-5);padding-top:var(--s-5)}
   .ft__main{grid-template-columns:1fr 1fr;row-gap:var(--s-5)}
   .ft__reel{grid-column:1/-1;grid-row:1;justify-self:center;width:min(100%,22rem)}
-  .ft__bar{grid-template-columns:1fr auto;row-gap:.7rem}
-  .ft__bar>:last-child{grid-column:1/-1;justify-self:start}
+  .ft__bar{flex-direction:column;align-items:flex-start;gap:.6rem}
   .ab__panel{top:.4rem;left:.4rem;right:.4rem;bottom:0;width:auto}
   .ab__sec{grid-template-columns:1fr;gap:var(--s-2);padding-bottom:var(--s-5)}
   .ab__row{grid-template-columns:1fr;gap:.7rem}
@@ -504,12 +495,33 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 .walk__ch button{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.4rem;align-items:baseline;width:100%;padding:.5rem 0;border:0;border-top:1px solid var(--line);background:none;color:rgba(5,5,5,.42);font-size:.92rem;font-weight:500;letter-spacing:-.01em;line-height:1.3;text-align:left;cursor:pointer;transition:color .4s var(--soft)}
 .walk__ch button:hover,.walk__ch li.on button{color:var(--ink)}
 /* the way to the next piece, as large as its own name will be */
-.pj__next{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(.8rem,2vw,2rem);margin-top:clamp(4rem,12vh,8rem);padding:1.4rem 0 clamp(5rem,14vh,9rem);border:0;border-top:1px solid var(--ink);background:none;width:100%;text-align:left;cursor:pointer}
+.pj__next{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(.8rem,2vw,2rem);margin-top:clamp(4rem,12vh,8rem);padding:1.4rem 0 var(--s-6);border:0;border-top:1px solid var(--ink);background:none;width:100%;text-align:left;cursor:pointer}
 .pj__next .pj__k{flex:0 0 100%}
 .pj__nextname,.pj__next i{font-size:var(--t-3xl);font-weight:500;line-height:.92;letter-spacing:-.055em}
 .pj__next i{display:inline-block;align-self:center;width:.62em;height:.62em;font-style:normal;color:var(--clay);transition:transform .6s var(--soft)}
 .pj__next i svg{display:block;width:100%;height:100%}
 .pj__next i rect{fill:currentColor}
+/* more work: the index, short. A frame, the number, the name, what it is and for whom, View */
+.mw{padding-bottom:clamp(5rem,14vh,9rem)}
+.mw__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s-3)}
+.mw__top .b{margin-right:-.6rem}
+.mw__list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.mw__row{display:grid;grid-template-columns:2.4rem clamp(7rem,10vw,10.5rem) minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:var(--gap);padding:.9rem 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.mw__n{align-self:start;padding-top:.2rem;color:var(--grey)}
+.mw__box{position:relative;display:block;background:var(--frame);padding:clamp(.3rem,.15rem + .3vw,.5rem);transition:transform .5s var(--snap)}
+.mw__box>span{position:relative;display:block;aspect-ratio:1.6;overflow:hidden;background:#1d1b18}
+.mw__box img,.mw__box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.mw__box video{opacity:0;transition:opacity .35s var(--snap)}
+.mw__row.is-on .mw__box{transform:translateY(-4px)}
+.mw__row.is-on .mw__box video{opacity:1}
+.mw__name{font-size:var(--t-xl);font-weight:500;line-height:.95;letter-spacing:-.05em;transition:transform .55s var(--snap)}
+.mw__row.is-on .mw__name{transform:translateX(.25em)}
+.mw__tags{display:flex;flex-direction:column;gap:.18rem;font-size:var(--t-s);font-weight:500;letter-spacing:-.01em;line-height:1.2;color:var(--grey)}
+.mw__tags span:first-child{color:var(--ink)}
+.mw__go{display:flex;align-items:center;gap:.6rem;font-size:var(--t-m);font-weight:500;letter-spacing:-.025em}
+.mw__go .wl__arrow{width:.8em;height:.8em}
+.mw__row.is-on .wl__arrow{transform:translateX(.25em)}
+.mw__row:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .pj__next:hover i{transform:translateX(.12em)}
 /* where you are, kept at the top: Work, which takes you back, and the piece you are in */
 .sheet__crumb{position:absolute;left:calc(var(--gutter) - .6rem);top:.75rem;z-index:3;display:flex;align-items:center;gap:.25rem;margin:0}
@@ -577,6 +589,12 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   .wl__strip::-webkit-scrollbar{display:none}
   .wl__f{flex:0 0 44vw;scroll-snap-align:start}
   .wl__strip--one .wl__f{flex-basis:100%}
+  .mw__row{grid-template-columns:6.5rem minmax(0,1fr) auto;row-gap:.35rem}
+  .mw__n,.mw__go .mw__view{display:none}
+  .mw__f{grid-row:1/3}
+  .mw__name{font-size:var(--t-l)}
+  .mw__tags{grid-column:2;grid-row:2}
+  .mw__go{grid-column:3;grid-row:1/3}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -589,7 +607,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 <body class="loading">
 
 <header class="hdr mono">
-  <a href="#top"><b class="hdr__me">Omar</b><span data-clock>--:--</span></a>
+  <a href="#top"><b class="hdr__me">Omar</b></a>
   <nav>
     <a class="b" href="#work">Work</a>
     <a class="b" href="#index">Index</a>
@@ -666,7 +684,6 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
       </div>
       <div class="ft__bar mono dim">
         <span>©2026</span>
-        <span class="ft__time"><i class="ft__dot" aria-hidden="true"></i>Dubai_<span data-clock>--:--</span></span>
         <span class="ft__by"><span class="ft__mk" data-mk aria-hidden="true"></span>Designed and built by Omar</span>
       </div>
     </footer>
@@ -704,8 +721,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
           <div class="ab__body">
             <p class="ab__p">The quickest way to reach me is email. I’m also on Instagram and LinkedIn.</p>
             <div class="ab__row"><p class="ab__rt">Email</p><div class="ab__links"><a href="mailto:Omarjnbz@gmail.com">Omarjnbz@gmail.com</a><button class="ab__copy b b--tint" type="button" data-copy="Omarjnbz@gmail.com"><span data-lab>Copy email</span></button></div></div>
-            <div class="ab__row"><p class="ab__rt">Elsewhere</p><div class="ab__links"><a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/omarjnbz" target="_blank" rel="noopener">LinkedIn</a></div>
-              <figure class="ab__clock" data-ab-clock><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#050505"/><g data-ab-ticks fill="#f8f6f2"></g><rect class="hd" data-h x="47.5" y="27" width="5" height="25" fill="#f8f6f2"/><rect class="hd" data-m x="48.5" y="13" width="3" height="39" fill="#f8f6f2"/><g class="hd" data-s fill="#b8573a"><rect x="49.25" y="9" width="1.5" height="51"/></g><rect x="46.5" y="46.5" width="7" height="7" fill="#b8573a"/></svg><figcaption class="mono dim">Dubai_<span data-clock>--:--</span></figcaption></figure></div>
+            <div class="ab__row"><p class="ab__rt">Elsewhere</p><div class="ab__links"><a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/omarjnbz" target="_blank" rel="noopener">LinkedIn</a></div></div>
           </div>
         </section>
 
@@ -744,6 +760,10 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
         </aside>
       </div>
       <button type="button" class="pj__next" data-s-next><span class="pj__k" data-s-nextn></span><span class="pj__nextname" data-s-nextname></span><i data-px-right></i></button>
+      <section class="mw" aria-labelledby="mwTitle">
+        <div class="mw__top"><p class="lab" id="mwTitle">More work</p><a class="b" href="/#index" data-s-all>All work</a></div>
+        <ul class="mw__list" data-s-more></ul>
+      </section>
     </article>
   </div>
   <p class="sheet__crumb"><button type="button" class="b" data-s-back>Work</button><b class="b b--tint b--tag" data-s-crumb></b></p>
@@ -1359,6 +1379,17 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
     q("[data-s-spec]").innerHTML = it.tech.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
     q("[data-s-nextn]").textContent = "Next · " + pad(next.n) + "/" + pad(WORK.length);
     q("[data-s-nextname]").textContent = next.name;
+    var after = WORK.slice(it.n).concat(WORK.slice(0, it.n)).filter(function (w) { return w !== it && w !== next; });
+    var pick = after.filter(function (w) { return w.kind === it.kind; }).concat(after.filter(function (w) { return w.kind !== it.kind; })).slice(0, 4);
+    q("[data-s-more]").innerHTML = pick.map(function (w) {
+      var f = mediaOf(w)[0] || {};
+      return '<li><a class="mw__row" href="/work/' + w.slug + '" data-more="' + w.slug + '">' +
+        '<span class="mw__n mono">' + pad(w.n) + "</span>" +
+        '<span class="mw__f"><span class="mw__box"><span><img src="' + f.p + '" alt="" loading="lazy">' + (f.v ? '<video muted loop playsinline preload="none" data-v="' + f.v + '"></video>' : "") + "</span></span></span>" +
+        '<span class="mw__name">' + w.name + "</span>" +
+        '<span class="mw__tags"><span>' + w.type + "</span><span>" + w.for + "</span></span>" +
+        '<span class="mw__go"><span class="mw__view">View</span><span class="wl__arrow">' + pxSvg(ARROW) + "</span></span></a></li>";
+    }).join("");
     wireWalk(it); orbWire(framesEl);
     /* films play while they are on the screen; every frame after the first, and the closing
        parts, fade and rise once as they arrive, and then stand still */
@@ -1455,6 +1486,28 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
     sMove.push({ kill: function () { sScroll.removeEventListener("scroll", drift); aside.classList.remove("is-tight"); aside.style.removeProperty("--drift"); } });
   }
   q("[data-s-next]").addEventListener("click", function () { if (!sOpen || sBusy) return; var nx = WORK[sIt.n % WORK.length]; put(nx, false); swapTo(nx); });
+  /* a line of more work turns the page over to its piece, as Next does; All work goes back to the index */
+  var moreEl = q("[data-s-more]");
+  moreEl.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-more]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); if (!sOpen || sBusy) return;
+    var w = WORK.filter(function (x) { return x.slug === a.dataset.more; })[0]; if (!w) return;
+    put(w, false); swapTo(w);
+  });
+  function moreOn(a, on) {
+    var v = a.querySelector("video"); a.classList.toggle("is-on", on);
+    if (v) { if (on) { if (!v.src) v.src = v.dataset.v; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }
+    if (on && hasGsap && !reduced) gsap.fromTo(a.querySelectorAll(".wl__arrow rect"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .35, ease: "power3.out", stagger: { each: .022, from: "random" }, overwrite: true });
+  }
+  if (!touch) {
+    moreEl.addEventListener("pointerover", function (e) { var a = e.target.closest && e.target.closest("[data-more]"); if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) moreOn(a, true); });
+    moreEl.addEventListener("pointerout", function (e) { var a = e.target.closest && e.target.closest("[data-more]"); if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) moreOn(a, false); });
+  }
+  q("[data-s-all]").addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); leave();
+    setTimeout(function () { var ix = document.querySelector("#index"); if (ix) glide(ix.getBoundingClientRect().top + scrollY); }, 1100);
+  });
   function kick() { [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { var r = v.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0 && !v._held) start(v); }); }
   /* a film started from a given moment, so the page's copy of a film runs on from where the column's stood */
   function runAt(v, t) {
@@ -1685,9 +1738,6 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   });
 
   /* ── clock ── */
-  var clockEls = document.querySelectorAll("[data-clock]");
-  function clock() { var t = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "Asia/Dubai" }).format(new Date()); [].forEach.call(clockEls, function (c) { c.textContent = t; }); }
-  clock(); setInterval(clock, 20000);
 
   [].forEach.call(document.querySelectorAll('.hdr a[href^="#"]'), function (a) {
     a.addEventListener("click", function (e) {
@@ -1953,7 +2003,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
      part comes up as it is reached. It goes away to the right: the button, Esc, a press on the shade
      or the browser's Back. It has its own address, /about, and a piece shown in it opens its page ── */
   var abEl = document.querySelector("[data-about]"), abPanel = abEl.querySelector("[data-ab-panel]"), abVeil = abEl.querySelector("[data-ab-veil]"), abScroll = abEl.querySelector("[data-ab-scroll]");
-  var abOpen = false, abBusy = false, abPushed = false, abLenis = null, abBack = null, abIO = null, abTick = null, abTl = null, abAt = 0;
+  var abOpen = false, abBusy = false, abPushed = false, abLenis = null, abBack = null, abIO = null, abTl = null, abAt = 0;
   function isAbout() { return /^\/about\/?$/.test(location.pathname); }
   (function () {
     /* the title's words, each in its own slot */
@@ -1974,10 +2024,6 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
         box.addEventListener("pointerleave", function () { box.classList.remove("is-on"); });
       }
     });
-    /* the clock: square marks for the hours, its hands tick in Dubai time while the sheet is open */
-    var ticks = "";
-    for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6, big = i % 3 === 0, sz = big ? 5 : 3, x = 50 + Math.sin(a) * 40 - sz / 2, y = 50 - Math.cos(a) * 40 - sz / 2; ticks += '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + sz + '" height="' + sz + '"/>'; }
-    abEl.querySelector("[data-ab-ticks]").innerHTML = ticks;
     /* the answers open one at a time, as tall as they need */
     [].forEach.call(abEl.querySelectorAll(".ab__qb"), function (b) {
       var ans = document.getElementById(b.getAttribute("aria-controls")), lab = b.querySelector(".ab__qo");
@@ -2024,15 +2070,6 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
       e.preventDefault(); e.stopPropagation(); openAbout(a.getAttribute("data-about-open") || null);
     }, true);
   })();
-  function abClock() {
-    var o = {}, c = abEl.querySelector("[data-ab-clock]");
-    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dubai", hour: "numeric", minute: "numeric", second: "numeric", hour12: false }).formatToParts(new Date()).forEach(function (x) { o[x.type] = +x.value; });
-    var t = (o.hour % 24) * 3600 + o.minute * 60 + o.second;
-    c.querySelector("[data-h]").style.transform = "rotate(" + t / 120 + "deg)";
-    c.querySelector("[data-m]").style.transform = "rotate(" + t / 10 + "deg)";
-    c.querySelector("[data-s]").style.transform = "rotate(" + t * 6 + "deg)";
-    requestAnimationFrame(function () { c.classList.add("on"); });
-  }
   function abReveal() {
     if (!animate || !("IntersectionObserver" in window)) return;
     var secs = [].slice.call(abEl.querySelectorAll(".ab__sec"));
@@ -2059,7 +2096,6 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
     if (lenis && !abLenis) { abLenis = new Lenis({ wrapper: abScroll, content: abScroll.firstElementChild, eventsTarget: abScroll, lerp: .1, smoothWheel: true }); gsap.ticker.add(function (tt) { abLenis.raf(tt * 1000); }); }
     var target = at ? abEl.querySelector('[data-ab-sec="' + at + '"]') : null, y = target ? Math.max(0, target.offsetTop - 64) : 0;
     abScroll.scrollTop = y; if (abLenis) { abLenis.resize(); abLenis.scrollTo(y, { immediate: true, force: true }); }
-    abClock(); clearInterval(abTick); abTick = setInterval(abClock, 1000);
     abReveal();
     abEl.querySelector("[data-ab-close]").focus({ preventScroll: true });
     if (!animate || o.deep) { if (hasGsap) gsap.set([abVeil, abPanel], { clearProps: "all" }); return; }
@@ -2076,10 +2112,9 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
     if (!o.pop && !o.keep && abPushed && history.state && history.state.about) { history.back(); return; }
     if (!o.pop) { try { history.replaceState(null, "", "/"); } catch (e) {} }
     if (abTl) { abTl.kill(); abTl = null; gsap.set(abEl.querySelectorAll(".ab__m>span"), { clearProps: "transform" }); }
-    abBusy = true; abOpen = false; clearInterval(abTick);
+    abBusy = true; abOpen = false;
     var end = function () {
       abEl.hidden = true; document.body.classList.remove("ab-open"); abBusy = false; abPushed = false;
-      abEl.querySelector("[data-ab-clock]").classList.remove("on");
       if (hasGsap) gsap.set([abPanel, abVeil], { clearProps: "all" });
       if (!o.keep) {
         if (lenis) lenis.start(); else document.documentElement.style.overflow = "";
