@@ -444,6 +444,20 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   /* ── the work, in the order it passes. shots: picture, its short name, its
      title, its sentence, and its shape when it is not 16 by 10 ── */
   var WORK = [
+    { id: "hero_3dtours", sum: "Homes that are not built yet, open to walk through. Built to order, from your brochure", group: "Web", name: "3D Property Tours", cat: "Feature_Built to order", where: "Built to order_From your brochure", loop: true,
+      cap: "Send a brochure, get a home buyers can walk through",
+      line: "Send the brochure of a project that is not built yet, and its buyers can walk through it in the browser: the whole site from outside, a floor or a room to pick, and the home itself. Three examples: a tower district, a city tower and a beach villa",
+      loopn: "Film", loopt: "Three projects, three ways in", loopp: "A label on the 22nd floor, a window on the 28th, a living room by the beach: one click, and the camera flies inside. Recorded from the tours themselves",
+      shots: [
+        ["tours3d/plans", "Plan", "It starts from a floor plan", "The plan in the brochure is all it needs. Heights, furniture and finishes are estimated, and the tour says so on screen"],
+        ["tours3d/district", "District", "A whole district, from outside", "Twelve towers you can turn and bring closer. Point at one for its floors, click a label to enter a home"],
+        ["tours3d/tower", "Tower", "Pick a window, and fly in", "Every open floor lights up under the pointer and names the room behind the glass"],
+        ["tours3d/villa", "Villa", "A villa, its garden and the sea", "Two floors, a pool and the beach. Click the living room and the camera goes in through its door"],
+        ["tours3d/balcony", "Inside", "Walk it, and use it", "Lights, curtains, sofas, beds, a seat on the balcony, a pool to get into. A map in the corner shows where you stand"],
+        ["tours3d/phone", "Phone", "It is a link, not an app", "The same tours on a phone: a circle to walk, a finger to look"]
+      ],
+      does: ["Turns the floor plan in a brochure into a home you can walk through", "Shows the project from outside: a district, a single tower or a row of villas", "Opens homes by floor, by window or by room, each with its own view", "Lights, curtains, seats, beds and pools you can use", "Runs in the browser on a phone or a computer, with no app", "Opens inside an existing website or as its own link, in more than one language"],
+      tech: [["3D", "Three.js, every scene generated in code"], ["Light", "Bounced light worked out ahead and stored in the model"], ["Size", "One file per tour, 1.4 to 2.8 MB"]] },
     { id: "hero_damsted", sum: "A São Paulo brokerage as an editorial site, with a guide you ask in one line", group: "Web", name: "DAMST · Editorial", cat: "New work_Editorial site", url: "https://damst-editorial.vercel.app/", loop: true,
       cap: "Ask, and the page goes there",
       scrub: { main: ["img/loop/hero_damsted_s.mp4", 10.3], cap: "Scroll, and the site scrolls with you" },
@@ -556,6 +570,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 
   /* a walk through the live site, recorded as a film; each chapter is the moment its part comes up */
   var WALK = {
+    hero_3dtours: [40.97, [[0, "It starts from the floor plan in a brochure"], [2.97, "A tower district: turn it, pick a floor, fly in"], [10.6, "Inside: lights, the terrace, the pool"], [15.83, "A city tower: pick a window, fly in"], [21.3, "Inside: curtains, and a seat on the balcony"], [26.4, "A beach villa: pick a room, fly in"], [31.83, "Inside: out through the door, down to the pool"], [37.13, "All three on a phone, with no app"]]],
     hero_damsted: [29.08, [[0, "The first screen"], [4.4, "Four commitments to every client"], [7.2, "The guide, set into the page"], [8.2, "São Paulo, Brazil and Paraguay"], [13, "Five markets, one at a time"], [14.3, "From the list: twenty-four developments"], [15.5, "Services, over one photograph"], [23.6, "Residency by investment"], [27.2, "Start a conversation"]]],
     hero_kash: [8.73, [[0, "The first screen"], [2.13, "The latest EP and the record crate"], [3.85, "Press and promo kit, photos ready to download"], [5.7, "One selector, two signals: KAS5H and MØRF"], [7.67, "Bookings, with every link a promoter needs"]]],
     hero_arminak: [7.87, [[0, "The first screen"], [2.28, "Shop by category: grains, oils, dairy and sugar"], [3.99, "Trade corridors and waypoints on the 3D globe"], [5.04, "Who it suits, as a checklist for buyers"], [6.14, "The quotation desk: send your supply requirements"]]],
