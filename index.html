@@ -253,14 +253,19 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 .sheet::after{content:"";position:absolute;left:0;right:0;top:0;height:4.75rem;z-index:2;pointer-events:none;background:linear-gradient(var(--paper) 58%,rgba(248,246,242,0))}
 .pj{width:min(100%,1760px);margin:0 auto;padding:clamp(6rem,17vh,11rem) var(--gutter) 0}
 .pj__name{margin:0;font-size:clamp(3rem,7.4vw,8rem);font-weight:500;line-height:.92;letter-spacing:-.055em}
-.pj__meta{align-items:start;margin-top:clamp(1.6rem,4.5vh,3rem)}
-.pj__n,.pj__sum,.pj__link{margin:0;font-size:clamp(.95rem,1.05vw,1.08rem);font-weight:500;line-height:1.2;letter-spacing:-.015em}
-.pj__n{grid-column:1/3;font-variant-numeric:tabular-nums}
-.pj__sum{grid-column:3/7;max-width:26ch}
-.pj__link{grid-column:8/-1}
-/* the facts of the piece, as a case study opens */
-.pj__facts{display:flex;flex-wrap:wrap;gap:.8rem clamp(1.8rem,4.5vw,4.5rem);margin:clamp(1.2rem,3vh,2rem) 0 0;padding-top:.85rem;border-top:1px solid var(--line)}
-.pj__facts div{min-width:7rem}
+/* under the name, one line on a hairline: the number on the left, the way in on the right,
+   level with the first frame under it. Below, on the left, what it is in a few large words
+   and who it was for, his part and the year; the first frame stands beside them */
+.pj__meta{align-items:start;margin-top:clamp(1.6rem,4.5vh,3rem);padding-top:.85rem;border-top:1px solid var(--line);row-gap:clamp(1.4rem,3.6vh,2.4rem)}
+.pj__n,.pj__link{margin:0;font-size:clamp(.95rem,1.05vw,1.08rem);font-weight:500;line-height:1.2;letter-spacing:-.015em}
+.pj__n{grid-column:1/7;grid-row:1;font-variant-numeric:tabular-nums}
+.pj__link{grid-column:8/-1;grid-row:1}
+.pj__intro{grid-column:1/7;grid-row:2;min-width:0}
+.pj__sum{margin:0;max-width:24ch;font-size:clamp(1.35rem,2vw,2.2rem);font-weight:500;line-height:1.08;letter-spacing:-.035em}
+.pj__facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.5fr);gap:.8rem clamp(1rem,2vw,2rem);max-width:36rem;margin:clamp(1.6rem,4vh,2.6rem) 0 0;padding-top:.85rem;border-top:1px solid var(--line)}
+/* while the first frame is held beside them the words take no room of their own, so the frame stands level with them */
+.pj.is-held .pj__intro{height:0}
+.pj.is-held .pj__body{margin-top:0}
 .pj__facts dt{margin-bottom:.32rem;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
 .pj__facts dd{margin:0;font-size:clamp(.95rem,1.05vw,1.08rem);font-weight:500;letter-spacing:-.015em;line-height:1.2}
 .pj__facts[hidden]{display:none}
@@ -364,8 +369,11 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:860px){
-  .pj__n,.pj__sum,.pj__link,.frs,.pj__aside{grid-column:1/-1;grid-row:auto}
-  .pj__sum{max-width:34ch}
+  .pj__n,.pj__intro,.pj__link,.frs,.pj__aside{grid-column:1/-1;grid-row:auto}
+  .pj__meta{row-gap:1.1rem}
+  .pj__intro{order:1}
+  .pj__link{order:2}
+  .pj__sum{max-width:24ch}
   .frs{gap:clamp(3rem,9vh,5rem)}
   .frs>.pj__sec{margin-bottom:calc(1.1rem - clamp(3rem,9vh,5rem))}
   .fr__cap{display:flex;flex-direction:column;gap:.55rem}
@@ -490,10 +498,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       <h3 class="pj__name" id="sheetName" data-s-name></h3>
       <div class="pj__meta g12">
         <p class="pj__n dim" data-s-n></p>
-        <p class="pj__sum" data-s-sum></p>
-        <p class="pj__link"><a data-s-open target="_blank" rel="noopener"><b data-s-openl>View site</b><span class="dim" data-s-url></span></a><span class="pj__live" data-s-live hidden></span><span class="dim" data-s-where hidden></span></p>
+        <p class="pj__link"><a data-s-open target="_blank" rel="noopener"><b data-s-openl>View the live project ↗</b><span class="dim" data-s-url></span></a><span class="pj__live" data-s-live hidden></span><span class="dim" data-s-where hidden></span></p>
+        <div class="pj__intro"><p class="pj__sum" data-s-sum></p><dl class="pj__facts" data-s-facts hidden></dl></div>
       </div>
-      <dl class="pj__facts" data-s-facts hidden></dl>
       <div class="pj__body g12">
         <div class="frs" data-s-frames></div>
         <aside class="pj__aside" data-s-aside aria-label="Details">
@@ -759,10 +766,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   function picOf(it) { return it.loop ? "img/loop/" + it.id + ".jpg" : it.panel ? "" : it.shots && it.shots.length ? img(it.shots[0][0], touch) : img(it.id, touch); }
 
   /* who it was for, his part and the year, as a short list */
-  function facts(it, cls, all) {
+  function facts(it, cls, cells) {
     var rows = [["For", it.for], ["Role", it.role], ["Year", it.year]];
-    if (all) rows.push(["What it is", it.type]);
-    return '<dl class="' + cls + '">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return (all ? "<div>" : "") + "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>" + (all ? "</div>" : ""); }).join("") + "</dl>";
+    return '<dl class="' + cls + '">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return (cells ? "<div>" : "") + "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>" + (cells ? "</div>" : ""); }).join("") + "</dl>";
   }
   /* ── the column: every piece as a framed loop. A loop is attached the first time
      it comes near the screen and plays only while it is on it ── */
@@ -1061,8 +1067,11 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     var fx = q("[data-s-facts]"); fx.hidden = !it.for; fx.innerHTML = it.for ? facts(it, "x", true).replace(/^<dl class="x">|<\/dl>$/g, "") : "";
     var open = q("[data-s-open]"), where = q("[data-s-where]");
     if (it.url) {
+      var host = it.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
       open.hidden = false; where.hidden = true; open.href = it.url;
-      q("[data-s-url]").textContent = it.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+      open.setAttribute("aria-label", "View the live project, " + it.name + ", in a new tab");
+      q("[data-s-openl]").textContent = "View the live project ↗";
+      q("[data-s-url]").textContent = /\.vercel\.app$/.test(host) ? "" : host;
     } else { open.hidden = true; where.hidden = false; where.textContent = (it.where || "").replace(/_/g, " · "); }
     var live = q("[data-s-live]"); live.hidden = !it.live;
     live.innerHTML = (it.live || []).map(function (l) { return '<a href="' + l[1] + '"><b>Walk through</b><span class="dim">' + l[0] + "</span></a>"; }).join("");
@@ -1113,7 +1122,8 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   var sMove = [];
   function stage(fig, vh, body, aside) {
     var pin = fig.querySelector(".stage__pin"), box = fig.querySelector(".fr__box"), side = fig.querySelector(".fr__cap");
-    fig.classList.add("is-staged");
+    var pj = q(".pj"), words = sheet.querySelectorAll(".pj__intro > *");
+    fig.classList.add("is-staged"); pj.classList.add("is-held");
     /* it starts as wide as the column under the way in, and ends as wide as the left column,
        or as tall as the screen allows with its words under it. Every frame after it keeps
        that width, and the column on the right stands level with its top */
@@ -1136,11 +1146,13 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       var e = ease(proxy.p), a = Math.max(0, Math.min(1, (proxy.p - .7) / .3));
       gsap.set(box, { x: x0 * (1 - e), y: dy * e, scale: s0 + (1 - s0) * e, force3D: true });
       gsap.set([side, aside], { autoAlpha: a, y: (1 - a) * 28 });
+      gsap.set(words, { autoAlpha: 1 - Math.min(1, proxy.p / .26) });
     }
     sMove.push(gsap.to(proxy, { p: 1, ease: "none", onUpdate: place, scrollTrigger: { scroller: sScroll, start: 0, end: travel, scrub: .9 } }));
     place();
     sMove.push({ kill: function () {
-      fig.classList.remove("is-staged"); fig.style.height = pin.style.top = pin.style.height = "";
+      fig.classList.remove("is-staged"); pj.classList.remove("is-held"); fig.style.height = pin.style.top = pin.style.height = "";
+      gsap.set(words, { clearProps: "opacity,visibility" });
       box.style.width = side.style.width = side.style.top = "";
       framesEl.style.removeProperty("--fw"); aside.style.removeProperty("--aside-top");
       gsap.set([box, side, aside], { clearProps: "transform,opacity,visibility" });
@@ -1223,14 +1235,14 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       gsap.timeline({ onComplete: done })
         .fromTo(".sheet__bg", { yPercent: 100, opacity: 1 }, { yPercent: 0, duration: .7 * d0, ease: "expo.out" }, 0)
         .fromTo([".sheet__close", ".sheet__crumb"], { opacity: 0 }, { opacity: 1, duration: .3 * d0 }, .4 * d0)
-        .fromTo(sheet.querySelectorAll(".pj__name, .pj__meta > *, .pj__facts"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .75 * d0, ease: "expo.out", stagger: .07 * d0 }, .28 * d0)
+        .fromTo(sheet.querySelectorAll(".pj__name, .pj__meta > *"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .75 * d0, ease: "expo.out", stagger: .07 * d0 }, .28 * d0)
         .fromTo(lead, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9 * d0, ease: "expo.out", clearProps: "transform,opacity" }, .36 * d0)
         .fromTo(sheet.querySelectorAll(".pj__aside, .pj__next"), { opacity: 0 }, { opacity: 1, duration: .5 * d0, ease: "power1.out", clearProps: "opacity" }, .8 * d0);
       return;
     }
     var from = (src.querySelector("[data-flip]") || src).getBoundingClientRect(), to = first.getBoundingClientRect(), fly = flyBox(it, to, hv);
     first.style.visibility = "hidden";
-    var d = reduced ? 0 : 1, text = sheet.querySelectorAll(".pj__name, .pj__meta > *, .pj__facts, .sheet__crumb");
+    var d = reduced ? 0 : 1, text = sheet.querySelectorAll(".pj__name, .pj__meta > *, .sheet__crumb");
     /* once it has landed the copy gives way to the page's own film, as soon as that is running */
     var landed = function () {
       done();
