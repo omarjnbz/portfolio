@@ -70,7 +70,8 @@ body.dark .hdr .talk{background:var(--paper);color:var(--ink)}
 .hdr .talk::after{display:none}
 /* on a phone the work passes right under the bar, so there the bar fades the page out beneath it */
 @media (max-width:760px){.hdr nav a,.hdr .talk{padding-block:.75rem}.hdr .talk{padding-inline:.6rem}.hdr{padding-bottom:1.4rem;background:linear-gradient(var(--paper) 60%,rgba(248,246,242,0))}body.dark .hdr{background:linear-gradient(var(--ink) 60%,rgba(5,5,5,0))}}
-@media (max-width:560px){.hdr nav{gap:.9rem}.hdr nav a[href="#services"]{display:none}}
+@media (max-width:980px){.hdr nav a[href="#services"],.hdr nav a[href="#about"]{display:none}}
+@media (max-width:560px){.hdr nav{gap:.9rem}.hdr nav a[href="#index"]{display:none}}
 
 main{position:relative;z-index:1}
 html{-webkit-tap-highlight-color:transparent}
@@ -82,6 +83,8 @@ html{-webkit-tap-highlight-color:transparent}
 .hero__title{margin:0;font-size:clamp(2.6rem,6vw,6.2rem);font-weight:500;line-height:.95;letter-spacing:-.05em;cursor:default;will-change:transform}
 .hero__title .hw{display:inline-block;will-change:transform}
 .hero__credit{margin:auto 0 clamp(.9rem,2vh,1.3rem)}
+/* under the name, what he does in one line, in plain words */
+.hero__sub{margin:clamp(1rem,2.6vh,1.7rem) 0 0;max-width:32ch;font-size:clamp(1.15rem,1.85vw,1.85rem);font-weight:500;line-height:1.16;letter-spacing:-.03em;color:#4a4843}
 @media (max-width:560px){.hero__title .hb{display:none}}
 /* the mark: a few clay pixels under the headline that keep finding a new shape */
 .mark{--px:7px;position:relative;width:calc(var(--px) * 7);height:calc(var(--px) * 7);margin:clamp(1.6rem,5vh,3rem) auto 0;flex:none}
@@ -106,7 +109,10 @@ html{-webkit-tap-highlight-color:transparent}
 .show.is-on .show__l,.show.is-on .show__view,.show.is-on .show__cap{opacity:1;transform:none}
 .show__l{grid-column:1;grid-row:1;justify-self:start;padding-right:1rem}
 .show__name{margin:0;font-size:clamp(1.4rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.035em;line-height:1.02}
-.show__cat{margin:.45rem 0 0}
+.show__type{margin:.5rem 0 0;max-width:17ch;font-size:clamp(.95rem,1.05vw,1.06rem);font-weight:500;letter-spacing:-.015em;line-height:1.22;color:var(--grey)}
+.show__facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.28rem .8rem;margin:1rem 0 0;max-width:19rem}
+.show__facts dt{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.02em;text-transform:uppercase;color:var(--grey);padding-top:.18rem}
+.show__facts dd{margin:0;font-size:.86rem;font-weight:500;letter-spacing:-.01em;line-height:1.25}
 .show__frame{grid-column:2;grid-row:1;display:block;position:relative}
 .show__view{grid-column:3;grid-row:1;display:flex;justify-content:space-between;align-items:center;padding-left:clamp(1.2rem,4.5vw,4.5rem);font-size:clamp(1.4rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.035em}
 .show__view i{font-style:normal;color:var(--clay);transition:transform .5s var(--soft)}
@@ -124,7 +130,7 @@ html{-webkit-tap-highlight-color:transparent}
 .chap p{margin:0}
 .chap--big{margin:clamp(6rem,20vh,13rem) 0 clamp(3.5rem,10vh,7rem)}
 .chap--big h2{margin:1rem auto 0;max-width:14ch;font-size:clamp(2.2rem,5vw,5.2rem);font-weight:500;line-height:.95;letter-spacing:-.05em}
-.show__frame:focus-visible,.show__view:focus-visible,.idx a:focus-visible,.pj a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.show__frame:focus-visible,.show__view:focus-visible,.pj a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media (hover:hover){.show__frame,.fr__box[href],.walk__box{cursor:none}}
 /* the voice agent's own panel: the orb, the two words you say to it, and one flag
    the way it is read out */
@@ -171,33 +177,53 @@ html{-webkit-tap-highlight-color:transparent}
 .card__go i{font-style:normal;color:#e7906f}
 .card svg.ic{width:22px;height:22px;flex:none}
 
-/* the bridge: giant words come in from both sides, a small live picture sits among them */
-.bridge{overflow-x:clip;padding:clamp(5rem,12vh,8rem) var(--gutter) clamp(6rem,14vh,9rem)}
-.bridge__a{display:block;width:min(100%,1180px);margin:0 auto}
-.bl{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,2.4vw,2.4rem);font-size:clamp(3.2rem,9.6vw,9.6rem);font-weight:500;line-height:.92;letter-spacing:-.055em}
-.bl.l1{justify-content:flex-start;padding-left:12%}
-.bl.l3{justify-content:flex-end;padding-right:22%}
-.bl.l4{justify-content:flex-end;padding-right:6%}
-.bw{display:inline-block;will-change:transform}
-.bridge__k{align-self:flex-end;margin-bottom:.9em;font-size:.66rem;letter-spacing:.02em;font-weight:400;color:var(--grey)}
-.chip{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:none}
-.chip__pic{position:relative;width:clamp(4.4rem,7vw,7rem);aspect-ratio:16/10;overflow:hidden;background:#1b1916}
-.chip__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s var(--soft)}
-.chip__pic img.on{opacity:1}
-.chip .mono{font-size:.6rem;letter-spacing:.02em;color:var(--grey);font-weight:400}
-.bridge__arrow{font-style:normal;color:var(--clay);transition:transform .6s var(--soft)}
-.bridge__a:hover .bridge__arrow{transform:translateX(.12em)}
-.bridge__a:focus-visible{outline:2px solid var(--paper);outline-offset:8px}
+/* the index: every piece on one line each, with who it was for, his part and the year.
+   A filter on top; over a line, its film plays in a small frame beside the pointer */
+.all{width:min(100%,1560px);margin:0 auto;padding:clamp(5rem,14vh,9rem) var(--gutter) clamp(6rem,16vh,10rem)}
+.all__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 2rem;margin-bottom:clamp(1.8rem,5vh,3rem)}
+.all__head .label{width:100%;margin:0}
+.all__title{margin:0;font-size:clamp(2.8rem,6.4vw,6.6rem);font-weight:500;line-height:.9;letter-spacing:-.055em}
+.all__tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.all__tabs button{border:1px solid rgba(5,5,5,.18);border-radius:99px;background:none;padding:.45rem .85rem .48rem;font-size:.88rem;font-weight:500;letter-spacing:-.01em;line-height:1;cursor:pointer;transition:background .35s var(--soft),color .35s var(--soft),border-color .35s var(--soft)}
+.all__tabs button:hover{border-color:var(--ink)}
+.all__tabs button sup{font-family:var(--f-mono);font-size:.56rem;margin-left:.35em;color:var(--grey);vertical-align:.4em}
+.all__tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.all__tabs button[aria-pressed="true"] sup{color:rgba(248,246,242,.6)}
+.all__tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.all__cols,.row a{display:grid;grid-template-columns:2.6rem minmax(0,3.3fr) minmax(0,2.9fr) minmax(0,2.4fr) minmax(0,2.2fr) 3.2rem 1.4rem;gap:var(--gap);align-items:center}
+.all__cols{margin:0;padding:0 0 .65rem;border-bottom:1px solid var(--ink)}
+.all__list{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--line)}
+.row[hidden]{display:none}
+.row a{padding:.85rem 0}
+.row a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row__n,.row__y{color:var(--grey)}
+.row__p{display:flex;align-items:center;gap:1rem;min-width:0}
+.row__pic{flex:none;width:4.4rem;aspect-ratio:1.6;background:var(--ink);padding:3px 4px}
+.row__pic img{width:100%;height:100%;object-fit:cover;object-position:top;background:var(--frame)}
+.row__name{font-size:clamp(1.15rem,1.55vw,1.6rem);font-weight:500;letter-spacing:-.035em;line-height:1.05;transition:transform .5s var(--soft)}
+.row__name sup{font-family:var(--f-mono);font-size:.5rem;font-weight:400;letter-spacing:.02em;text-transform:uppercase;color:var(--clay);margin-left:.6em;vertical-align:.9em}
+.row__t,.row__f,.row__r{font-size:.92rem;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--grey);transition:color .35s var(--soft)}
+.row i{font-style:normal;justify-self:end;color:var(--clay);transition:transform .5s var(--soft)}
+.row a:hover .row__name{transform:translateX(6px)}
+.row a:hover i{transform:translateX(4px)}
+.row a:hover .row__t,.row a:hover .row__f,.row a:hover .row__r{color:var(--ink)}
+.peek{position:fixed;left:0;top:0;z-index:40;width:clamp(240px,21vw,340px);pointer-events:none;opacity:0;visibility:hidden}
+.peek__box{background:var(--ink);padding:4.4% 5.2%;box-shadow:0 40px 80px -40px rgba(40,30,20,.5)}
+@media (hover:none){.peek{display:none}}
 
-/* the rest of the work: an index, one line each */
-.idx{width:min(100%,1180px);margin:0 auto;padding:0 var(--gutter) clamp(5rem,12vh,8rem)}
-.idx__h{margin:0 0 1rem;display:flex;justify-content:space-between}
-.idx ul{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--gap)}
-.idx li{break-inside:avoid;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
-.idx a,.idx li>span{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0}
-.idx b{font-size:clamp(1.05rem,1.35vw,1.3rem);font-weight:500;letter-spacing:-.025em;transition:transform .5s var(--soft)}
-.idx a:hover b{transform:translateX(6px)}
-.idx .mono i{font-style:normal;color:var(--clay);margin-left:.6em}
+/* about: the portrait, who he is in his own words, and the credits */
+.about{width:min(100%,1180px);margin:0 auto;padding:clamp(3rem,10vh,7rem) var(--gutter) clamp(4rem,12vh,8rem)}
+.about__in{align-items:start}
+.about__pic{grid-column:1/5;margin:0;background:var(--frame);padding:5.5%}
+.about__pic img{display:block;width:100%;height:auto}
+.about__txt{grid-column:6/-1}
+.about__h{margin:0;font-size:clamp(1.8rem,3.5vw,3.5rem);font-weight:500;line-height:1.03;letter-spacing:-.045em;color:var(--grey)}
+.about__h b{font-weight:500;color:var(--fg)}
+.about__p{margin:1.1rem 0 0;max-width:48ch;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.42;color:var(--grey)}
+.about__cred{margin-top:clamp(1.8rem,5vh,3rem);max-width:34rem}
+.night .tagc{border-color:rgba(248,246,242,.24)}
+.about .cred__list{padding-left:.95rem}
 
 /* get in touch */
 .screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5.5rem var(--gutter) 3rem;position:relative}
@@ -205,6 +231,9 @@ html{-webkit-tap-highlight-color:transparent}
 .touch__sub{margin:clamp(1rem,2.5vh,1.6rem) 0 0;font-size:clamp(1.05rem,1.6vw,1.45rem);font-weight:500;letter-spacing:-.015em}
 .foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:1.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
 .foot b{font-weight:400;color:var(--fg)}
+.touch__mail{display:inline-block;margin-top:.5rem;border-bottom:1px solid currentColor;transition:opacity .35s var(--soft)}
+.touch__mail:hover{opacity:.7}
+.touch__sub .dim a{border-bottom:1px solid currentColor}
 
 /* the cursor: over a piece it becomes a tag that follows the pointer */
 .cur{position:fixed;left:0;top:0;z-index:120;pointer-events:none;will-change:transform}
@@ -229,6 +258,20 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 .pj__n{grid-column:1/3;font-variant-numeric:tabular-nums}
 .pj__sum{grid-column:3/7;max-width:26ch}
 .pj__link{grid-column:8/-1}
+/* the facts of the piece, as a case study opens */
+.pj__facts{display:flex;flex-wrap:wrap;gap:.8rem clamp(1.8rem,4.5vw,4.5rem);margin:clamp(1.2rem,3vh,2rem) 0 0;padding-top:.85rem;border-top:1px solid var(--line)}
+.pj__facts div{min-width:7rem}
+.pj__facts dt{margin-bottom:.32rem;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
+.pj__facts dd{margin:0;font-size:clamp(.95rem,1.05vw,1.08rem);font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.pj__facts[hidden]{display:none}
+/* the parts of a case: the brief, what he built, and what came of it */
+.pj__sec{margin:0;padding-top:.85rem;border-top:1px solid var(--ink);width:var(--fw,100%)}
+.frs>.pj__sec{margin-bottom:calc(1.1rem - clamp(2.6rem,7vh,4.5rem))}
+.pj__lead .pj__k{display:block;margin-bottom:.8rem;font-size:.82rem;letter-spacing:-.005em}
+.pj__result{width:var(--fw,100%)}
+.pj__result p{margin:0;max-width:30ch;font-size:clamp(1.6rem,2.6vw,2.6rem);font-weight:500;line-height:1.06;letter-spacing:-.04em}
+.pj__result blockquote{margin:1.4rem 0 0;max-width:46ch;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.42;color:var(--grey)}
+.pj__result cite{display:block;margin-top:.5rem;font-style:normal;font-weight:500;color:var(--ink)}
 .pj__link b{font-weight:500;margin-right:.6em}
 .pj__link .dim{transition:color .35s var(--soft)}
 .pj__link a:hover .dim{color:var(--ink)}
@@ -324,6 +367,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   .pj__n,.pj__sum,.pj__link,.frs,.pj__aside{grid-column:1/-1;grid-row:auto}
   .pj__sum{max-width:34ch}
   .frs{gap:clamp(3rem,9vh,5rem)}
+  .frs>.pj__sec{margin-bottom:calc(1.1rem - clamp(3rem,9vh,5rem))}
   .fr__cap{display:flex;flex-direction:column;gap:.55rem}
   .fr .fr__cap{order:0}
   /* the first frame leads with its picture, so a page opens on something that moves and not on a screen of words */
@@ -343,10 +387,15 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   .show__cat{margin:0;text-align:right}
   .show__view{padding:0;justify-content:flex-start;gap:.5em;font-size:1.15rem}
   .show__cap{order:3;text-align:left;margin:0;min-height:0}
-  .bl,.bl.l1,.bl.l3,.bl.l4{justify-content:center;padding:0}
-  .bridge__k{display:none}
   .deck{--cw:min(62vw,240px);width:100%;height:calc(var(--cw) * 2)}
-  .idx ul{columns:1}
+  .show__l{flex-wrap:wrap}
+  .show__type{margin:0;text-align:right}
+  .show__facts{display:none}
+  .all__cols{display:none}
+  .row a{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"p p i" "t t y" "f f f";gap:.35rem .8rem;padding:1rem 0}
+  .row__n{display:none}
+  .row__p{grid-area:p}.row__t{grid-area:t;color:var(--ink)}.row__f{grid-area:f}.row__r{display:none}.row__y{grid-area:y;justify-self:end}.row i{grid-area:i}
+  .about__pic{grid-column:1/-1;max-width:13rem;margin-bottom:1.8rem}.about__txt{grid-column:1/-1}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -362,7 +411,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   <a href="#top"><b class="hdr__me">Omar</b><span data-clock>--:--</span></a>
   <nav>
     <a href="#work">Work</a>
+    <a href="#index">Index</a>
     <a href="#services">Services</a>
+    <a href="#about">About</a>
     <a class="talk" href="#contact">Get in touch</a>
   </nav>
 </header>
@@ -370,47 +421,59 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 <main id="top">
 
   <div class="stage">
+    <!-- who it is, first: the name, what he does in one line, and the way to the work -->
     <section class="hero" aria-label="Start">
-      <h1 class="hero__title" data-title>Design, code and AI. <br class="hb">You get everything</h1>
+      <h1 class="hero__title" data-title>Hey, I’m Omar.</h1>
+      <p class="hero__sub" data-sub>I design and build websites, tools and the AI that runs inside them, from the first screen to the running product</p>
       <div class="mark" data-mark aria-hidden="true"></div>
-      <p class="hero__credit mono dim" data-credit>01_Websites</p>
+      <p class="hero__credit mono dim" data-credit>01_Selected work</p>
     </section>
-    <section class="column" id="work" aria-label="Work">
+    <section class="column" id="work" aria-label="Selected work">
       <div id="pieces"></div>
     </section>
     <div class="hero__foot mono" data-hfoot>
-      <p class="hero__line" data-roll data-foot="left">Software, websites and the AI that runs inside them</p>
+      <p class="hero__line" data-roll data-foot="left">Selected work. Everything else is in the index below</p>
       <span class="dim" data-foot="right">Omar_Designer &amp; Developer</span>
     </div>
   </div>
 
+  <!-- every piece in one list: the five above and the rest, each with who it was for, what he did and when -->
+  <section class="all" id="index" aria-label="All work">
+    <div class="all__head">
+      <p class="label mono dim">02_Index</p>
+      <h2 class="all__title">All work</h2>
+      <div class="all__tabs" role="group" aria-label="Show" data-tabs></div>
+    </div>
+    <p class="all__cols mono dim" aria-hidden="true"><span>No.</span><span>Project</span><span>What it is</span><span>For</span><span>Role</span><span>Year</span></p>
+    <ul class="all__list" data-all></ul>
+    <div class="peek" data-peek aria-hidden="true"><div class="peek__box"><div class="scr"><video muted loop playsinline preload="none"></video></div></div></div>
+  </section>
 
   <div class="night" data-night>
 
     <section class="svc" id="services" aria-label="Services">
-      <p class="label mono dim">Services_In every project</p>
+      <p class="label mono dim">03_Services</p>
       <h2 class="svc__title">Every project includes <button type="button" class="svc__w is-on" data-svc="0" aria-pressed="true">design,</button> <button type="button" class="svc__w" data-svc="1" aria-pressed="false">interaction,</button> <button type="button" class="svc__w" data-svc="2" aria-pressed="false">3D,</button> <button type="button" class="svc__w" data-svc="3" aria-pressed="false">development,</button> <button type="button" class="svc__w" data-svc="4" aria-pressed="false">automation,</button> <button type="button" class="svc__w" data-svc="5" aria-pressed="false">AI</button> and <button type="button" class="svc__w" data-svc="6" aria-pressed="false">the system behind it</button></h2>
       <div class="deck" data-deck></div>
     </section>
 
-    <section class="bridge" aria-label="Next chapter">
-      <a class="bridge__a" href="#work" data-bridge aria-label="Explore the details of the work">
-        <span class="bl l1" aria-hidden="true"><span class="bridge__k mono">Next_Chapter</span><span class="bw" data-side="left">Explore</span></span>
-        <span class="bl l2" aria-hidden="true"><span class="bw" data-side="right">the</span><span class="chip"><span class="chip__pic" data-flip data-chip></span><span class="mono" data-chip-label></span></span><span class="bw" data-side="left">details</span></span>
-        <span class="bl l3" aria-hidden="true"><span class="bw" data-side="right">of the</span></span>
-        <span class="bl l4" aria-hidden="true"><span class="bw" data-side="left">work</span><i class="bridge__arrow bw" data-side="right">→</i></span>
-      </a>
-    </section>
-
-    <section class="idx" aria-label="More work">
-      <p class="idx__h mono dim"><span>More work</span><span data-idx-n></span></p>
-      <ul id="index"></ul>
+    <section class="about" id="about" aria-label="About">
+      <div class="about__in g12">
+        <figure class="about__pic"><img src="img/omar.jpg" alt="Omar" width="900" height="900" loading="lazy"></figure>
+        <div class="about__txt">
+          <p class="label mono dim">04_About</p>
+          <h2 class="about__h">I’m Omar. I design it, I build it, and <b>I make things happen.</b></h2>
+          <p class="about__p">I work across code, image, video and voice to push what’s possible and turn random ideas into things that actually exist.</p>
+          <p class="about__p">No fixed playbook. No creative limits. Just ideas and the obsession to build something different.</p>
+          <div class="about__cred"><p class="tagc">Credits</p><dl class="cred__list"><dt>Design</dt><dd>Omar</dd><dt>Development</dt><dd>Omar</dd><dt>Web animation</dt><dd>Omar</dd><dt>AI</dt><dd>Omar</dd><dt>Client sites</dt><dd>Arminak Caravan, Ariana Integrity, Nur Elite</dd></dl></div>
+        </div>
+      </div>
     </section>
 
     <section class="screen touch" id="contact" aria-label="Contact">
-      <p class="label mono dim">Contact</p>
-      <a class="touch__big" href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Get in touch</a>
-      <p class="touch__sub">I’m ready to build anything<br><span class="dim">Message me on Instagram</span></p>
+      <p class="label mono dim">05_Contact</p>
+      <a class="touch__big" href="mailto:Omarjnbz@gmail.com">Get in touch</a>
+      <p class="touch__sub">I’m ready to build anything. Tell me what you have in mind<br><a class="touch__mail" href="mailto:Omarjnbz@gmail.com">Omarjnbz@gmail.com</a><span class="dim"> · or message me on <a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Instagram</a></span></p>
       <div class="foot mono">
         <span class="links"><a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Instagram<i>↗</i></a><a href="https://www.linkedin.com/in/omarjnbz" target="_blank" rel="noopener">LinkedIn<i>↗</i></a><a href="mailto:Omarjnbz@gmail.com">Email<i>↗</i></a></span>
         <span class="dim">©2026_Designed and built by <b>Omar</b></span>
@@ -430,6 +493,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
         <p class="pj__sum" data-s-sum></p>
         <p class="pj__link"><a data-s-open target="_blank" rel="noopener"><b data-s-openl>View site</b><span class="dim" data-s-url></span></a><span class="pj__live" data-s-live hidden></span><span class="dim" data-s-where hidden></span></p>
       </div>
+      <dl class="pj__facts" data-s-facts hidden></dl>
       <div class="pj__body g12">
         <div class="frs" data-s-frames></div>
         <aside class="pj__aside" data-s-aside aria-label="Details">
@@ -570,12 +634,30 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       does: ["Hold fn, talk, let go: it's typed where you are", "Talk in one language and have it typed in another", "Tell it what to do with the selected text: make it shorter, translate it", "Clipboard history that opens at the cursor", "Translate or proofread the selected text in any app", "Secrets behind Touch ID; copied passwords disappear after 10 minutes", "Any of 20 languages", "No account, no cloud, no tracking"],
       tech: [["App", "Swift 6, SwiftUI and AppKit"], ["Speech", "Apple's on-device recognition"], ["Translation", "Apple's on-device translation"], ["Licence", "MIT, open source"]] }
   ];
-  /* the parts of the column: a small line inside a part, a number and a large line where a new part begins */
-  var CHAP = { UAE: ["Websites_Dubai and the UAE"], Tools: ["02_Tools and apps", "Software people work in all day"] };
+  /* ── what every piece is, in plain words: what it is, who it was for, his part and the year.
+     kind sorts the index: web, tools, or concept for what nobody commissioned. A piece may
+     also carry what came of it (result) and a client's words (quote: [words, who]); its page
+     shows them as the end of the case ── */
+  var INFO = {
+    hero_3dtours:  { type: "3D walk-throughs of homes not built yet", for: "Built to order", role: "Design, 3D and code", year: 2026, kind: "web" },
+    hero_damsted:  { type: "Editorial site with an AI guide", for: "DAMST Realty, São Paulo", role: "Design, code and AI", year: 2026, kind: "web" },
+    hero_damst:    { type: "Interactive 3D site with an AI agent", for: "DAMST Realty, São Paulo", role: "Design, 3D, code and AI", year: 2026, kind: "web" },
+    hero_kash:     { type: "Press kit for a DJ, with records you can play", for: "A concept, not commissioned", role: "Design and code", year: 2026, kind: "concept" },
+    hero_ariana:   { type: "Real estate site run live from its CRM", for: "Ariana Integrity, Dubai", role: "Design and code, end to end", year: 2026, kind: "web" },
+    hero_nurelite: { type: "Real estate advisory site, led by film", for: "Nur Elite, Dubai", role: "Design and code, end to end", year: 2026, kind: "web" },
+    hero_eam:      { type: "Residence and citizenship advisory site", for: "EAM Global, Dubai", role: "Design, code and maps", year: 2026, kind: "web" },
+    hero_arminak:  { type: "Trading house site, catalogue and identity", for: "Arminak Caravan, Abu Dhabi", role: "Identity, design, code and CMS", year: 2026, kind: "web" },
+    ivr:           { type: "Voice platform with an AI agent", for: "An in-house team", role: "Design, code and AI", year: 2026, kind: "tools" },
+    pulse:         { type: "Status dashboard", for: "Private, shown on demo data", role: "Design and code", year: 2026, kind: "tools" },
+    dailytrack:    { type: "Mac app with an AI agent", for: "Private, shown on demo data", role: "Design, code and AI", year: 2026, kind: "tools" },
+    sputnik:       { type: "Mac app that types what you say", for: "Free and open source", role: "Design and code", year: 2026, kind: "tools" }
+  };
+  /* the five the column shows large; every other piece is a line in the index */
+  var FEATURED = ["hero_3dtours", "hero_damsted", "hero_damst", "ivr", "dailytrack"];
 
-  /* the rest, one line each */
+  /* pieces with no page of their own: a line in the index that opens the live site */
   var MORE = [
-    ["UNHEARD 2.0", "Festival", "https://unheard-f.vercel.app/"]
+    { id: "hero_unheard", name: "UNHEARD 2.0", url: "https://unheard-f.vercel.app/", type: "Festival site with pass booking", for: "An idea, not launched", role: "Design and code", year: 2026, kind: "concept" }
   ];
 
   /* a walk through the live site, recorded as a film; each chapter is the moment its part comes up */
@@ -676,6 +758,12 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   /* the picture a piece is known by: what flies when its page opens */
   function picOf(it) { return it.loop ? "img/loop/" + it.id + ".jpg" : it.panel ? "" : it.shots && it.shots.length ? img(it.shots[0][0], touch) : img(it.id, touch); }
 
+  /* who it was for, his part and the year, as a short list */
+  function facts(it, cls, all) {
+    var rows = [["For", it.for], ["Role", it.role], ["Year", it.year]];
+    if (all) rows.push(["What it is", it.type]);
+    return '<dl class="' + cls + '">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return (all ? "<div>" : "") + "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>" + (all ? "</div>" : ""); }).join("") + "</dl>";
+  }
   /* ── the column: every piece as a framed loop. A loop is attached the first time
      it comes near the screen and plays only while it is on it ── */
   var pieces = document.getElementById("pieces"), shows = [], scrubs = [], lit = null, grp = "";
@@ -689,15 +777,15 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   WORK.forEach(function (it, i) {
     it.n = i + 1; it.shots = it.shots || [];
     it.slug = it.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (it.group !== grp) {
-      grp = it.group;
-      if (CHAP[grp]) { var c = document.createElement("div"); c.className = "chap" + (CHAP[grp][1] ? " chap--big" : ""); c.innerHTML = '<p class="mono dim">' + CHAP[grp][0] + "</p>" + (CHAP[grp][1] ? "<h2>" + CHAP[grp][1] + "</h2>" : ""); pieces.appendChild(c); }
-    }
+    Object.assign(it, INFO[it.id] || {});
+    /* only the selected pieces stand in the column; the rest are lines in the index */
+    if (FEATURED.indexOf(it.id) < 0) return;
+    var first = !shows.length;
     var art = document.createElement("article"), href = "/work/" + it.slug, stack = !it.panel && !it.loop && it.shots.length > 1, sc = !!it.scrub && scrubOK();
     art.className = "show"; art.dataset.id = it.id; art._it = it; art._k = 0;
-    art.innerHTML = '<div class="show__l"><h3 class="show__name">' + it.name + '</h3><p class="show__cat mono dim">' + it.cat + "</p></div>" +
-      '<a class="show__frame" href="' + href + '" aria-label="' + it.name + ", " + it.cat.replace(/_/g, ", ") + '. Show the details"><div class="show__box" data-flip><div class="scr' + (stack ? " scr--stack" : "") + '">' +
-        (it.panel && !it.loop ? MAYA : sc ? '<video muted playsinline preload="auto" poster="img/loop/' + it.id + '.jpg" data-src="' + it.scrub.main[0] + '" data-scrub aria-hidden="true"></video>' : it.loop ? vid(it) : '<img class="on" src="' + picOf(it) + '" alt="" loading="' + (i ? "lazy" : "eager") + '">') +
+    art.innerHTML = '<div class="show__l"><h3 class="show__name">' + it.name + '</h3><p class="show__type">' + it.type + "</p>" + facts(it, "show__facts") + "</div>" +
+      '<a class="show__frame" href="' + href + '" aria-label="' + it.name + ", " + it.type + '. Show the details"><div class="show__box" data-flip><div class="scr' + (stack ? " scr--stack" : "") + '">' +
+        (it.panel && !it.loop ? MAYA : sc ? '<video muted playsinline preload="auto" poster="img/loop/' + it.id + '.jpg" data-src="' + it.scrub.main[0] + '" data-scrub aria-hidden="true"></video>' : it.loop ? vid(it) : '<img class="on" src="' + picOf(it) + '" alt="" loading="' + (first ? "eager" : "lazy") + '">') +
       "</div></div></a>" +
       '<p class="show__cap mono dim" data-cap aria-hidden="true">' + ((sc && it.scrub.cap) || it.cap || (stack ? "01/" + two(it.shots.length) + "_" + it.shots[0][1] : "")) + "</p>" +
       '<a class="show__view" href="' + href + '" aria-label="' + it.name + '. Show the details"><i>→</i><span>View</span></a>';
@@ -745,13 +833,66 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   addEventListener("scroll", function () { if (!findRaf) findRaf = requestAnimationFrame(function () { findRaf = 0; find(); scrubs.forEach(function (s) { s.set(); }); }); }, { passive: true });
   addEventListener("resize", find);
 
-  /* ── the index ── */
-  document.getElementById("index").innerHTML = MORE.map(function (m) {
-    var kind = '<span class="mono dim">' + m[1] + (m[2] ? "<i>↗</i>" : "") + "</span>";
-    return "<li>" + (m[2] ? '<a href="' + m[2] + '" target="_blank" rel="noopener"><b>' + m[0] + "</b>" + kind + "</a>" : "<span><b>" + m[0] + "</b>" + kind + "</span>") + "</li>";
+  /* ── the index: every piece on one line, with what it is, who it was for, his part and
+     the year. A filter on top. Over a line its film plays in a small frame beside the
+     pointer; a line opens the piece's page, or the live site for a piece with no page ── */
+  var allEl = document.querySelector("[data-all]"), tabsEl = document.querySelector("[data-tabs]");
+  var ROWS = WORK.concat(MORE.map(function (m) { return Object.assign({ ext: true, loop: true, shots: [] }, m); }));
+  allEl.innerHTML = ROWS.map(function (it, k) {
+    var pic = picOf(it), sel = FEATURED.indexOf(it.id) >= 0;
+    return '<li class="row" data-id="' + it.id + '" data-kind="' + it.kind + '"><a href="' + (it.ext ? it.url : "/work/" + it.slug) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : "") +
+      ' aria-label="' + it.name + ", " + it.type + (it.ext ? ". Opens the live site" : ". Show the details") + '">' +
+      '<span class="row__n mono">' + two(k + 1) + "</span>" +
+      '<span class="row__p"><span class="row__pic" data-flip>' + (pic ? '<img src="' + pic + '" alt="" loading="lazy">' : "") + '</span><b class="row__name">' + it.name + (sel ? "<sup>Selected</sup>" : "") + "</b></span>" +
+      '<span class="row__t">' + it.type + '</span><span class="row__f">' + it.for + '</span><span class="row__r">' + it.role + '</span><span class="row__y mono">' + it.year + "</span><i>" + (it.ext ? "↗" : "→") + "</i></a></li>";
   }).join("");
-  document.querySelector("[data-idx-n]").textContent = pad(MORE.length);
-  if (MORE.length < 2) document.getElementById("index").style.columns = "1";
+  var KINDS = [["all", "All"], ["web", "Websites"], ["tools", "Tools and apps"], ["concept", "Concepts"]];
+  tabsEl.innerHTML = KINDS.map(function (k, j) {
+    var n = ROWS.filter(function (r) { return k[0] === "all" || r.kind === k[0]; }).length;
+    return '<button type="button" data-k="' + k[0] + '" aria-pressed="' + (j ? "false" : "true") + '">' + k[1] + "<sup>" + two(n) + "</sup></button>";
+  }).join("");
+  tabsEl.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    [].forEach.call(tabsEl.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    [].forEach.call(allEl.children, function (li) { li.hidden = b.dataset.k !== "all" && li.dataset.kind !== b.dataset.k; });
+    if (animate) { gsap.fromTo(allEl.querySelectorAll(".row:not([hidden])"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .55, ease: "expo.out", stagger: .035, overwrite: true }); ScrollTrigger.refresh(); }
+  });
+  /* the small frame that follows the pointer over the list, with the film of the line under it */
+  var peek = document.querySelector("[data-peek]"), peekV = peek.querySelector("video"), peekOn = null;
+  var peekX = animate && !touch ? gsap.quickTo(peek, "x", { duration: .5, ease: "power3.out" }) : null, peekY = peekX ? gsap.quickTo(peek, "y", { duration: .5, ease: "power3.out" }) : null;
+  function peekAt(e) {
+    if (!peekX) return;
+    var w = peek.offsetWidth, h = peek.offsetHeight, x = e.clientX + 32;
+    if (x + w > innerWidth - 16) x = e.clientX - 32 - w;
+    peekX(x); peekY(Math.max(16, Math.min(innerHeight - h - 16, e.clientY - h / 2)));
+  }
+  function peekShow(it) {
+    if (!peekX) return;
+    if (peekOn !== it) {
+      peekOn = it; peekV.poster = picOf(it);
+      if (it.loop) { peekV.src = "img/loop/" + it.id + ".mp4"; var pr = peekV.play(); if (pr && pr.catch) pr.catch(function () {}); } else { peekV.pause(); peekV.removeAttribute("src"); peekV.load(); }
+    }
+    gsap.to(peek, { autoAlpha: 1, scale: 1, duration: .4, ease: "power3.out", overwrite: "auto" });
+  }
+  function peekHide() { if (!peekX) return; gsap.to(peek, { autoAlpha: 0, scale: .7, duration: .3, ease: "power2.in", overwrite: "auto", onComplete: function () { peekV.pause(); } }); }
+  if (peekX) {
+    gsap.set(peek, { scale: .7, transformOrigin: "0 50%" });
+    allEl.addEventListener("pointermove", peekAt, { passive: true });
+    allEl.addEventListener("pointerleave", peekHide);
+  }
+  [].forEach.call(allEl.children, function (li, k) {
+    var it = ROWS[k], a = li.firstChild;
+    a.addEventListener("pointerenter", function (e) { peekAt(e); peekShow(it); });
+    if (it.ext) return;
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      /* the page flies out of the small frame when it is showing this piece, so its film runs on */
+      li._from = peekOn === it && +gsap.getProperty(peek, "autoAlpha") > .5 ? peek : null;
+      visit(it, li);
+      li._from = null; peekHide();
+    });
+  });
 
   /* ── the mark: 7 by 7 pixels; each shape is drawn as rows, X for a pixel ── */
   var SHAPES = [
@@ -838,21 +979,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   layDeck(0);
   addEventListener("resize", function () { layDeck(0); });
 
-  /* ── the bridge: a small picture changes among the giant words; it opens the first piece ── */
-  var CHIP = [["damst/sun-build", "Built as you ask"], ["tools/pulse-brief", "Dashboard"], ["tools/ivr2-canvas", "Flow builder"], ["damst/ed-guide", "Guide"], ["tools/sputnik-clipboard", "Mac app"]];
-  var chip = document.querySelector("[data-chip]"), chipLabel = document.querySelector("[data-chip-label]"), chipOn = 0;
-  CHIP.forEach(function (c, k) { var im = document.createElement("img"); im.src = img(c[0], true); im.alt = ""; im.loading = "lazy"; if (!k) im.className = "on"; chip.appendChild(im); });
-  chipLabel.textContent = CHIP[0][1];
-  function nextChip() {
-    var ims = chip.querySelectorAll("img"); ims[chipOn].classList.remove("on");
-    chipOn = (chipOn + 1) % CHIP.length; ims[chipOn].classList.add("on"); chipLabel.textContent = CHIP[chipOn][1];
-  }
-  var bridgeA = document.querySelector("[data-bridge]");
-  bridgeA.addEventListener("click", function (e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); visit(WORK[0], bridgeA);
-  });
-
   /* ── the page of one piece ──
      Opening: the frame is lifted out of its place as a flying copy, the paper fades
      in behind it and the copy lands as the first frame of the page. Closing runs it back. */
@@ -873,8 +999,13 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   function mmss(t) { t = Math.round(t); return String(t / 60 | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }
   function build(it) {
     var h = "", n = 0, W = WALK[it.id], S = SYS[it.id];
-    /* under the first frame, one large line of what the piece is */
-    function add(name, inner, title, text, o) { o = o || {}; o.lead = !n; h += fr(++n, name, inner, title, text, o); if (n === 1 && it.line) h += '<p class="pj__lead">' + it.line + "</p>"; }
+    /* told as a case: the first frame, then the brief in one large line, then what he built */
+    function add(name, inner, title, text, o) {
+      o = o || {}; o.lead = !n;
+      if (n === 1) h += '<p class="pj__sec mono dim">What I built</p>';
+      h += fr(++n, name, inner, title, text, o);
+      if (n === 1 && it.line) h += '<p class="pj__lead"><span class="pj__k">The brief</span>' + it.line + "</p>";
+    }
     if (it.loop) add(it.loopn, vid(it), it.loopt, it.loopp, { href: it.url, label: it.name + ", opens the live site" });
     /* a picture opens large; the picture of something that can be tried (its sixth part says where) opens that, and says so */
     it.shots.forEach(function (s) {
@@ -895,6 +1026,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
         add("Opening", '<video muted loop playsinline preload="none" poster="arminak/preview/' + o[0] + '.jpg" data-src="arminak/preview/' + o[0] + '.mp4"></video>', o[1], o[2], { href: o[3], label: o[1] + ", opens full screen" });
       });
     }
+    /* and what came of it, with the client's own words, when there are some */
+    if (it.result || it.quote) h += '<div class="pj__result"><p class="pj__sec mono dim">Result</p>' + (it.result ? "<p>" + it.result + "</p>" : "") +
+      (it.quote ? "<blockquote>“" + it.quote[0] + "”<cite>" + it.quote[1] + "</cite></blockquote>" : "") + "</div>";
     return h;
   }
   /* the walk: the line and the lit chapter follow the film; a press on a chapter or on the line goes there */
@@ -924,6 +1058,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     q("[data-s-name]").textContent = it.name;
     q("[data-s-n]").textContent = pad(it.n) + "/" + pad(WORK.length);
     q("[data-s-sum]").textContent = it.sum;
+    var fx = q("[data-s-facts]"); fx.hidden = !it.for; fx.innerHTML = it.for ? facts(it, "x", true).replace(/^<dl class="x">|<\/dl>$/g, "") : "";
     var open = q("[data-s-open]"), where = q("[data-s-where]");
     if (it.url) {
       open.hidden = false; where.hidden = true; open.href = it.url;
@@ -951,7 +1086,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     [].forEach.call(sheet.querySelectorAll(".pj__next"), function (el) { el.classList.remove("rv", "in"); });
     if (!reduced) {
       sRv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sRv.unobserve(e.target); ready(e.target); } }); }, { root: sScroll, rootMargin: "0px 0px -6% 0px", threshold: .04 });
-      [].forEach.call(sheet.querySelectorAll(".frs > .fr:not(:first-child), .pj__sysh, .pj__lead, .pj__next"), function (el) { el.classList.add("rv"); sRv.observe(el); });
+      [].forEach.call(sheet.querySelectorAll(".frs > .fr:not(:first-child), .pj__sysh, .pj__lead, .pj__sec, .pj__result, .pj__next"), function (el) { el.classList.add("rv"); sRv.observe(el); });
     }
   }
   /* a frame further down fades up only once its picture is ready, so none arrives as an empty box */
@@ -1078,7 +1213,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     sheetMotion();
     var first = framesEl.querySelector(".fr__box"), lead = framesEl.querySelector(".fr"), done = function () { first.style.visibility = ""; sBusy = false; sOpen = true; q("[data-s-close]").focus({ preventScroll: true }); kick(); warm(); rest(true); };
     /* the page's film starts now, from where the column's had got to, so it is already running when the frame lands */
-    var hv = card.querySelector("video"), lv = first.querySelector("video");
+    var src = card._from || card, hv = src.querySelector("video"), lv = first.querySelector("video");
     if (lv) runAt(lv, same(hv, lv) ? hv.currentTime + .03 : null);
     if (!hasGsap) return done();
     var d0 = reduced ? 0 : 1;
@@ -1088,14 +1223,14 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       gsap.timeline({ onComplete: done })
         .fromTo(".sheet__bg", { yPercent: 100, opacity: 1 }, { yPercent: 0, duration: .7 * d0, ease: "expo.out" }, 0)
         .fromTo([".sheet__close", ".sheet__crumb"], { opacity: 0 }, { opacity: 1, duration: .3 * d0 }, .4 * d0)
-        .fromTo(sheet.querySelectorAll(".pj__name, .pj__meta > *"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .75 * d0, ease: "expo.out", stagger: .07 * d0 }, .28 * d0)
+        .fromTo(sheet.querySelectorAll(".pj__name, .pj__meta > *, .pj__facts"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .75 * d0, ease: "expo.out", stagger: .07 * d0 }, .28 * d0)
         .fromTo(lead, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9 * d0, ease: "expo.out", clearProps: "transform,opacity" }, .36 * d0)
         .fromTo(sheet.querySelectorAll(".pj__aside, .pj__next"), { opacity: 0 }, { opacity: 1, duration: .5 * d0, ease: "power1.out", clearProps: "opacity" }, .8 * d0);
       return;
     }
-    var from = card.querySelector("[data-flip]").getBoundingClientRect(), to = first.getBoundingClientRect(), fly = flyBox(it, to, hv);
+    var from = (src.querySelector("[data-flip]") || src).getBoundingClientRect(), to = first.getBoundingClientRect(), fly = flyBox(it, to, hv);
     first.style.visibility = "hidden";
-    var d = reduced ? 0 : 1, text = sheet.querySelectorAll(".pj__name, .pj__meta > *, .sheet__crumb");
+    var d = reduced ? 0 : 1, text = sheet.querySelectorAll(".pj__name, .pj__meta > *, .pj__facts, .sheet__crumb");
     /* once it has landed the copy gives way to the page's own film, as soon as that is running */
     var landed = function () {
       done();
@@ -1117,7 +1252,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     if (!sOpen || sBusy) return;
     sBusy = true;
     var d = reduced || !hasGsap ? 0 : 1, land = function () { sBusy = false; kick(); warm(); };
-    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetMotion(); sCard = pieces.querySelector('[data-id="' + it.id + '"]') || sCard; };
+    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetMotion(); sCard = cardOf(it) || sCard; };
     if (!hasGsap) { turnOver(); return land(); }
     gsap.to(".pj", { opacity: 0, y: -20, duration: .25 * d, ease: "power2.in", onComplete: function () {
       turnOver();
@@ -1227,7 +1362,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   var HOME = /^\/work\//.test(location.pathname) ? "/" : location.pathname + location.search, HOMET = document.title;
   function slugNow() { var m = location.pathname.match(/^\/work\/([a-z0-9-]+)\/?$/); return m ? m[1] : null; }
   function bySlug(g) { for (var i = 0; g && i < WORK.length; i++) if (WORK[i].slug === g) return WORK[i]; return null; }
-  function cardOf(it) { return pieces.querySelector('[data-id="' + it.id + '"]'); }
+  function cardOf(it) { return pieces.querySelector('[data-id="' + it.id + '"]') || allEl.querySelector('.row[data-id="' + it.id + '"]'); }
   function named(it) { document.title = it ? it.name + " · " + HOMET : HOMET; }
   function put(it, home) { try { history.pushState({ p: it ? it.slug : null, home: !!home }, "", it ? "/work/" + it.slug : HOME); } catch (e) {} named(it); }
   function visit(it, card) { if (sBusy || sOpen) return; put(it, true); openSheet(it, card); }
@@ -1313,7 +1448,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     shows.forEach(function (art, i) {
       if (i) gsap.fromTo(art.querySelector(".show__box"), { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: art, start: "top 92%", once: true } });
     });
-    gsap.utils.toArray(".chap").forEach(function (c) { gsap.fromTo(c, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 94%", once: true } }); });
+    gsap.fromTo(".all__head > *", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: ".all", start: "top 85%", once: true } });
+    gsap.set(".row", { y: 16, opacity: 0 });
+    ScrollTrigger.batch(".row", { start: "top 96%", once: true, onEnter: function (els) { gsap.to(els, { y: 0, opacity: 1, duration: .8, ease: "expo.out", stagger: .045, overwrite: true }); } });
     /* the bottom row leaves with the last piece and comes back with it */
     ScrollTrigger.create({ trigger: ".stage", start: "top top", end: "bottom 80%",
       onLeave: function () { gsap.to(foot, { opacity: 0, y: 12, duration: .4, overwrite: true }); },
@@ -1331,7 +1468,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       });
       c.parentNode.replaceChild(frag, c);
     });
-    var words = title.querySelectorAll(".hw"), credit = document.querySelector("[data-credit]"), first = document.querySelector(".show__box");
+    var words = title.querySelectorAll(".hw"), credit = document.querySelector("[data-credit]"), sub = document.querySelector("[data-sub]"), first = document.querySelector(".show__box");
     var navs = [].slice.call(document.querySelectorAll(".hdr a")), footL = document.querySelector('[data-foot="left"]'), footR = document.querySelector('[data-foot="right"]');
     /* on a phone nothing is blown up: at one and a half times its size the line is wider than
        the screen and is cut at both edges. There the words rise into place where they stand,
@@ -1344,6 +1481,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     var rise = small ? document.querySelector("#pieces") : first;
     gsap.set(rise, small ? { y: 56, opacity: 0 } : { y: "46vh", scale: 1.25, transformOrigin: "50% 0" });
     gsap.set(credit, { y: 70, opacity: 0 });
+    gsap.set(sub, { y: 30, opacity: 0 });
     navs.forEach(function (a) { var r = !!a.closest("nav"); gsap.set(a, small ? { opacity: 0, y: -10 } : { scale: 0, opacity: 0, x: r ? 48 : -48, transformOrigin: (r ? "right" : "left") + " top" }); });
     gsap.set(footL, { x: -48, scale: 0, opacity: 0, transformOrigin: "left bottom" });
     gsap.set(footR, { x: 48, scale: 0, opacity: 0, transformOrigin: "right bottom" });
@@ -1363,6 +1501,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       .to(words, small ? { opacity: 1, y: 0, duration: .9, ease: "expo.out", stagger: .07 } : { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: .09 }, 0)
       .to(title, { scale: 1, y: 0, duration: 1.3, ease: "expo.inOut" }, .85)
       .to(rise, small ? { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", clearProps: "transform,opacity" } : { y: 0, scale: 1, duration: 1.5, ease: "expo.out" }, small ? .8 : 1.0)
+      .to(sub, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out" }, small ? .45 : 1.55)
       .to(credit, { y: 0, opacity: 1, duration: 1, ease: "expo.out" }, small ? .55 : 1.15)
       .to(navs, small ? { opacity: 1, y: 0, duration: .7, ease: "expo.out", stagger: .05 } : { scale: 1, opacity: 1, x: 0, duration: .9, ease: "expo.out", stagger: .06 }, small ? .5 : 1.2)
       .to([footL, footR], { scale: 1, opacity: 1, x: 0, duration: 1, ease: "expo.out" }, 1.3)
@@ -1378,7 +1517,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     var mx = gsap.quickTo(cur, "x", { duration: .32, ease: "power3.out" }), my = gsap.quickTo(cur, "y", { duration: .32, ease: "power3.out" }), over = false;
     addEventListener("pointermove", function (e) {
       mx(e.clientX); my(e.clientY);
-      var t = e.target.closest && e.target.closest(".show__frame, [data-bridge], .fr__box[href], .walk__box, .zoom"), o = !!t;
+      var t = e.target.closest && e.target.closest(".show__frame, .fr__box[href], .walk__box, .zoom"), o = !!t;
       if (o) cur.firstChild.textContent = t.classList.contains("zoom") ? "Close" : t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.hasAttribute("data-zoom") ? "Enlarge" : t.hasAttribute("data-here") ? "Walk it" : t.classList.contains("fr__box") ? "Open ↗" : "View";
       if (o !== over) { over = o; cur.classList.toggle("on", o); }
     }, { passive: true });
@@ -1426,25 +1565,14 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   })();
 
   /* ── the deck falls into place the first time it comes into view ── */
-  cards.forEach(function (c, k) { gsap.set(c, { y: "-=" + (innerHeight * .9), rotation: (k % 2 ? 1 : -1) * (30 + k * 12), opacity: 0 }); });
+  /* until they fall the cards are hidden outright, not only clear, so they never catch a press meant for what is above them */
+  cards.forEach(function (c, k) { gsap.set(c, { y: "-=" + (innerHeight * .9), rotation: (k % 2 ? 1 : -1) * (30 + k * 12), autoAlpha: 0 }); });
   ScrollTrigger.create({ trigger: deck, start: "top 82%", once: true, onEnter: function () {
     cards.forEach(function (c, k) {
       var t = restOf(k), order = (k - svcOn + SVC.length) % SVC.length;
-      gsap.to(c, Object.assign({ opacity: 1, duration: 1.3, ease: "expo.out", delay: (SVC.length - 1 - order) * .14 }, t));
+      gsap.to(c, Object.assign({ autoAlpha: 1, duration: 1.3, ease: "expo.out", delay: (SVC.length - 1 - order) * .14 }, t));
     });
   } });
-
-  /* ── the bridge: each giant word comes in from its side as you scroll to it ── */
-  gsap.utils.toArray(".bridge .bw").forEach(function (w) {
-    var right = w.dataset.side === "right";
-    gsap.fromTo(w, { x: right ? 144 : -144, scale: .15, opacity: 0, transformOrigin: (right ? "right" : "left") + " top" },
-      { x: 0, scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: w, start: "top 98%", end: "top 70%", scrub: .5 } });
-  });
-  (function () {
-    var live = false, call = null;
-    function tick() { nextChip(); call = gsap.delayedCall(1.6, function () { if (live) tick(); else call = null; }); }
-    ScrollTrigger.create({ trigger: chip, start: "top bottom", end: "bottom top", onToggle: function (self) { live = self.isActive; if (live && !call) call = gsap.delayedCall(1.2, tick); } });
-  })();
 
 })();
 </script>
