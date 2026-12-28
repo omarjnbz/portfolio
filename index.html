@@ -214,8 +214,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 @media (hover:none){.cur{display:none}}
 
 /* ─── the page of one piece, on paper. Its name huge on the left; under it one row:
-   its number, what it is, and the way in. Then the frames, one under the other, the
-   first already at its full size; the ones after it fade up once as they arrive ─── */
+   its number, what it is, and the way in. The first frame waits small under the way in
+   and travels to the left, growing to its full size, as you scroll. The frames after it
+   stand one under the other and fade up once as they arrive ─── */
 .sheet{position:fixed;inset:0;z-index:100;color:var(--ink);--fg:var(--ink);--grey:#6b6862;--line:rgba(5,5,5,.12)}
 .sheet[hidden]{display:none}
 .sheet__bg{position:absolute;inset:0;background:var(--paper)}
@@ -256,6 +257,15 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 .is-tight .cred__list dt,.is-tight .cred__list dd{font-size:clamp(.95rem,1.08vw,1.12rem)}
 .is-tight .cred__rows li{padding:.34rem 0;font-size:.86rem;line-height:1.24}
 .fr__box{display:block;background:var(--ink);padding:3.2% 3.9%;container-type:inline-size}
+/* the first frame. Standing: the picture, then its words. Staged (a pointer, a wide screen,
+   motion welcome): held on the screen by the browser while you scroll, the picture moved
+   from where it starts to where it ends, its words under it once it has arrived */
+.fr--lead{display:block}
+.fr--lead .fr__cap{margin-top:.85rem}
+.is-staged{width:100%}
+.is-staged .stage__pin{position:sticky;z-index:1}
+.is-staged .fr__box{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
+.is-staged .fr__cap{position:absolute;left:0;margin:0}
 /* a chapter of its own inside the page, such as the system behind a site */
 .pj__sysh{width:var(--fw,100%);margin-top:clamp(1rem,4vh,2.5rem);padding-top:1.4rem;border-top:1px solid var(--ink)}
 .pj__h2{margin:0;font-size:clamp(2rem,4vw,4.2rem);font-weight:500;line-height:.94;letter-spacing:-.05em}
@@ -295,8 +305,18 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 .zoom__close{position:absolute;top:.75rem;right:var(--gutter);text-transform:uppercase;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;color:var(--ink);background:var(--paper);border:0;padding:.55rem .8rem;cursor:pointer}
 .zoom__close:hover{opacity:.8}
 .fr__box[data-zoom]{cursor:zoom-in}
+/* a frame that opens something to use, and not a larger picture, says so on the picture */
+.fr__go{position:absolute;left:0;bottom:0;z-index:1;padding:.5rem .7rem;background:var(--paper);color:var(--ink);font-size:.62rem;line-height:1.2}
+/* a film the phone would not start by itself, because it is saving power: the frame says so, and the first touch starts it */
+.scr.is-still::after{content:"Play";position:absolute;left:0;bottom:0;z-index:1;padding:.5rem .7rem;background:var(--paper);color:var(--ink);font-family:var(--f-mono);font-size:.62rem;letter-spacing:.02em;line-height:1.2;text-transform:uppercase;pointer-events:none}
+/* the ways in to a piece that can be tried, one under the other where the address of a live site would stand */
+.pj__live{display:block;margin-bottom:.7rem}
+.pj__live[hidden]{display:none}
+.pj__live a{display:block;padding:.1rem 0}
+/* on a phone they stand in a line, so the film under them is still on the first screen: the words once, then each name with its arrow */
+@media (max-width:860px){.pj__live{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.1rem 0 .35rem}.pj__live a{padding:.5rem 0}.pj__live b{color:var(--grey)}.pj__live a+a b{display:none}.pj__live .dim{color:var(--ink)}.pj__live .dim::after{content:" →"}}
 .fly{position:fixed;z-index:101;background:var(--ink);padding:0;pointer-events:none;will-change:transform;overflow:hidden}
-.fly img{position:absolute;left:3.9%;top:5.1%;width:92.2%;height:89.8%;object-fit:cover;object-position:top}
+.fly img,.fly canvas,.fly video{position:absolute;left:3.9%;top:5.1%;width:92.2%;height:89.8%;object-fit:cover;object-position:top}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
@@ -306,6 +326,8 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   .frs{gap:clamp(3rem,9vh,5rem)}
   .fr__cap{display:flex;flex-direction:column;gap:.55rem}
   .fr .fr__cap{order:0}
+  /* the first frame leads with its picture, so a page opens on something that moves and not on a screen of words */
+  .frs>.fr:first-child .fr__cap{order:2}
   .pj__body{margin-top:clamp(2rem,6vh,3rem)}
   .pj__aside{position:static;margin-top:clamp(3.5rem,10vh,6rem);padding-top:1.4rem;border-top:1px solid var(--ink)}
   .cred__list,.cred__rows{padding-left:0}
@@ -406,7 +428,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       <div class="pj__meta g12">
         <p class="pj__n dim" data-s-n></p>
         <p class="pj__sum" data-s-sum></p>
-        <p class="pj__link"><a data-s-open target="_blank" rel="noopener"><b data-s-openl>View site</b><span class="dim" data-s-url></span></a><span class="dim" data-s-where hidden></span></p>
+        <p class="pj__link"><a data-s-open target="_blank" rel="noopener"><b data-s-openl>View site</b><span class="dim" data-s-url></span></a><span class="pj__live" data-s-live hidden></span><span class="dim" data-s-where hidden></span></p>
       </div>
       <div class="pj__body g12">
         <div class="frs" data-s-frames></div>
@@ -445,16 +467,14 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
      title, its sentence, and its shape when it is not 16 by 10 ── */
   var WORK = [
     { id: "hero_3dtours", sum: "Homes that are not built yet, open to walk through. Built to order, from your brochure", group: "Web", name: "3D Property Tours", cat: "Feature_Built to order", where: "Built to order_From your brochure", loop: true,
+      live: [["Tower district", "/tours/district/"], ["City tower", "/tours/tower/"], ["Beach villa", "/tours/villa/"]],
       cap: "Send a brochure, get a home buyers can walk through",
       line: "Send the brochure of a project that is not built yet, and its buyers can walk through it in the browser: the whole site from outside, a floor or a room to pick, and the home itself. Three examples: a tower district, a city tower and a beach villa",
       loopn: "Film", loopt: "Three projects, three ways in", loopp: "A label on the 22nd floor, a window on the 28th, a living room by the beach: one click, and the camera flies inside. Recorded from the tours themselves",
       shots: [
-        ["tours3d/plans", "Plan", "It starts from a floor plan", "The plan in the brochure is all it needs. Heights, furniture and finishes are estimated, and the tour says so on screen"],
-        ["tours3d/district", "District", "A whole district, from outside", "Twelve towers you can turn and bring closer. Point at one for its floors, click a label to enter a home"],
-        ["tours3d/tower", "Tower", "Pick a window, and fly in", "Every open floor lights up under the pointer and names the room behind the glass"],
-        ["tours3d/villa", "Villa", "A villa, its garden and the sea", "Two floors, a pool and the beach. Click the living room and the camera goes in through its door"],
-        ["tours3d/balcony", "Inside", "Walk it, and use it", "Lights, curtains, sofas, beds, a seat on the balcony, a pool to get into. A map in the corner shows where you stand"],
-        ["tours3d/phone", "Phone", "It is a link, not an app", "The same tours on a phone: a circle to walk, a finger to look"]
+        ["tours3d/district", "District", "A whole district, from outside", "Twelve towers you can turn and bring closer. Point at one for its floors, click a label to enter a home", 0, "/tours/district/"],
+        ["tours3d/tower", "Tower", "Pick a window, and fly in", "Every open floor lights up under the pointer and names the room behind the glass", 0, "/tours/tower/"],
+        ["tours3d/villa", "Villa", "A villa, its garden and the sea", "Two floors, a pool and the beach. Click the living room and the camera goes in through its door", 0, "/tours/villa/"]
       ],
       does: ["Turns the floor plan in a brochure into a home you can walk through", "Shows the project from outside: a district, a single tower or a row of villas", "Opens homes by floor, by window or by room, each with its own view", "Lights, curtains, seats, beds and pools you can use", "Runs in the browser on a phone or a computer, with no app", "Opens inside an existing website or as its own link, in more than one language"],
       tech: [["3D", "Three.js, every scene generated in code"], ["Light", "Bounced light worked out ahead and stored in the model"], ["Size", "One file per tour, 1.4 to 2.8 MB"]] },
@@ -466,9 +486,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       shots: [
         ["damst/ed-guide", "Guide", "It answers, then shows you", "“Warehouses in Paraná”: none are listed, so it says so, turns the page to Industrial and offers a broker"],
         ["damst/ed-enquiry", "Enquiry", "Ready to send, never sent for you", "A city, a name and a WhatsApp number become an enquiry with a reference. It leaves only when you press Send"],
-        ["damst/ed-reach", "Reach", "Four territories, one brokerage", "São Paulo, Paraná, Santa Catarina and Paraguay, on one line drawn across the page"],
-        ["damst/ed-list", "The list", "Twenty-four developments, with prices", "From the developers' own tables, from R$ 232,000. A broker confirms each one"],
-        ["damst/ed-residency", "Residency", "A property can be a way in", "Residency in Brazil from R$ 1,000,000 in property, or in Paraguay from US$ 70,000 through a company"],
         ["damst/ed-phones", "Phone", "The same on a phone", "The first screen, the guide's answer at Industrial, and residency, at 390 pixels wide"]
       ],
       does: ["Press / or Ask DAMST on any screen, and type one line", "It says plainly when something is not on the site, rather than guess", "It asks only for what is missing: buy or lease, where, a name, a way to reach you", "Prices go to a broker, residency cases to an adviser", "Each answer ends with the next questions worth asking"],
@@ -479,7 +496,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       loopn: "Live", loopt: "Ask for a building, and it builds it", loopp: "The question, then a 14-storey office with shops rising on the empty plot. Recorded on the live site",
       shots: [
         ["damst/sun-ask", "Ask", "One line, and no chat window", "Press / and ask. The sun is the agent: it answers by moving the scene, with a caption for the words"],
-        ["damst/sun-build", "Build", "It builds what you describe", "“A 14-storey office with shops” is raised floor by floor on the empty plot. Eight kinds of building, and it says that it is an illustration"],
         ["damst/sun-show", "Show", "It takes you there", "“Warehouses near Curitiba” flies to industrial and logistics and opens what the firm does there"],
         ["damst/sun-light", "Light", "It studies the light", "Ask about a west-facing balcony at 5 pm in June: it sets the clock and the calendar, turns the camera to that side, and reads out the real sun data"]
       ],
@@ -514,10 +530,8 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       line: "Imagine the entire IVR and OBD operation, from the first script to the launch. Every step that used to be done by hand is now done by an AI agent, with a person approving",
       loopn: "Film", loopt: "Every feature, one at a time", loopp: "Recorded in the running app on a sample flow. The picture moves in on each part as it is used: the script and its voices, the flow, the Copilot, a test call, the three reviewers and what ships",
       shots: [
-        ["tools/ivr2-studio", "Studio", "Write it, tag it, voice it", "A library of prompts, the script with its delivery cues, three voice providers to choose from, and background music under the voice"],
         ["tools/ivr2-canvas", "Flow Builder", "Every call is a flow you can open", "IVR and OBD calls drawn as nodes. Open one and its words, its audio and its keys are beside it"],
         ["tools/ivr2-copilot", "Copilot", "Say the change, and it edits the flow", "It says what it can do and what it won't: it builds steps, rewrites lines and sets parameters, and never invents a price or a keypress"],
-        ["tools/ivr2-simulator", "Simulator", "Call it yourself before a caller does", "A handset that plays the call step by step, with test callers who hang up, stay silent or press the wrong key"],
         ["tools/ivr2-checks", "Three reviewers", "Checked before a client hears it", "Wiring, test calls and the script are each reviewed, and a failure keeps the flow from reaching the client"]
       ],
       does: ["Studio: write a prompt, tag its delivery, voice it with any of three providers, add background music", "Flow Builder: IVR and OBD calls as flows you draw, import or describe", "A Copilot on every page: say the change in plain words and it edits the flow", "A simulator that plays the call on a handset, with test callers", "Three reviewers before a client hears it: wiring, test calls and the script", "One bundle to ship: the voiced audio, the flow file, the PDF and the sign-off", "Analysis agents that read the daily numbers and say which prompt to fix first"],
@@ -529,8 +543,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       shots: [
         ["tools/pulse-brief", "Brief", "For anyone with a minute", "Four number tiles, then every account grouped by status with its go-live, phase, open work and blocker"],
         ["tools/pulse-account", "Account", "Where it's stuck", "One account: a strip of numbers, the blocker, and a chart of plan, time past plan, revised date and go-live beside the chosen task in full"],
-        ["tools/pulse-deployments", "Deployments", "Every account, worst first", "Filters by status, manager and product, and under the list every deployment on the road to its go-live"],
-        ["tools/pulse-ongoing", "Ongoing", "Whose is it, and for how long", "A card per deployment with a line per open task: who has it, how many days, and whether it affects the go-live"]
+        ["tools/pulse-deployments", "Deployments", "Every account, worst first", "Filters by status, manager and product, and under the list every deployment on the road to its go-live"]
       ],
       does: ["Four number tiles, and every one is a way in", "Red, amber and green used only for status, as a dot or a tag", "One floating glass bar for the whole app, on desktop and on a phone", "A chart that shows where each account is stuck, with the chosen task in full beside it", "Light and dark, and a first-visit guide in four steps", "Plain wording by rule: the pages state facts and never raise their voice"],
       tech: [["Front end", "Next.js 15, React 19, TypeScript, Tailwind 4"], ["Charts", "Recharts"], ["Motion", "Motion"], ["Data", "Read straight from the team's sheet"], ["Tests", "Vitest, every rule covered"]] },
@@ -541,7 +554,6 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       shots: [
         ["tools/dailytrack-today", "Today", "What needs you, and the next step for each", "Every card is one thing that needs you, with its reason and a way to act on it. Under them, what is happening and the day's meetings"],
         ["tools/dailytrack-teams", "Teams", "Every team on one screen", "What is open, what needs you and what to watch, who leads it, and one press to ask what to do"],
-        ["tools/dailytrack-people", "People", "Who carries what", "The teams as a tree: each person's open work, and whether it is on time"],
         ["tools/dailytrack-task", "One task", "Why it is here", "The reasons it was raised, the facts from the board, the last update, and your own handling of it, which stays on the Mac"]
       ],
       does: ["One window for every department: what needs you, team by team and person by person", "Built to connect task boards, calendar, mail and CRM: add an API and it is in", "Maya, the AI agent: ask her anything about the teams, in English, Hindi or Hinglish", "She answers out loud, and you can interrupt her by talking", "“Brief me” says it in order: how many things need you, the first three and who has them, what is past its deadline, which teams need attention", "Every card has its next step: nudge the owner, prepare a check-in, draft a reply", "Pages for accounts, people, breaches and the checklist, and ⌘K reaches all of them", "Mark an item seen, snooze it or leave a note; all of it stays on the Mac", "The rules are yours to read and change: a blocker left open, a date moved three times, fourteen days without movement", "Her voice is a setting: expressive, or fast enough to start in a fifth of a second", "Nothing goes to a board until you press send"],
@@ -552,10 +564,8 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       line: "Hold a key and talk. It types what you say, types it in another language, or does what you tell it with the selected text. Your clipboard history and translation sit at the cursor too, and everything runs on the Mac",
       shots: [
         ["tools/sputnik-dictation", "Dictation", "Hold fn, talk, let go", "It's typed where you are. With Shift it comes out in another language; with Control you tell it what to do with the selected text", 1.5],
-        ["tools/sputnik-hero-dark", "Overview", "Three things, right at your cursor", "Clipboard history, a translation card and the dictation bar, the way they sit over whatever you are doing", 1.714],
         ["tools/sputnik-clipboard", "Clipboard", "Your clipboard history, at the cursor", "Tap Option twice. Search it, paste with Return or ⌘1 to 9, paste several at once, keep snippets and secrets", 1.5],
-        ["tools/sputnik-translate", "Translate", "Translate the selected text, in any app", "Tap Control twice. The translation opens in a card with Copy and Replace", 1.5],
-        ["tools/sputnik-actions", "Actions", "⌘K: actions for any item", "Paste, edit, translate, save as a secret, and message, call or add to Calendar when the text has a number or a date", 1.5]
+        ["tools/sputnik-translate", "Translate", "Translate the selected text, in any app", "Tap Control twice. The translation opens in a card with Copy and Replace", 1.5]
       ],
       does: ["Hold fn, talk, let go: it's typed where you are", "Talk in one language and have it typed in another", "Tell it what to do with the selected text: make it shorter, translate it", "Clipboard history that opens at the cursor", "Translate or proofread the selected text in any app", "Secrets behind Touch ID; copied passwords disappear after 10 minutes", "Any of 20 languages", "No account, no cloud, no tracking"],
       tech: [["App", "Swift 6, SwiftUI and AppKit"], ["Speech", "Apple's on-device recognition"], ["Translation", "Apple's on-device translation"], ["Licence", "MIT, open source"]] }
@@ -647,6 +657,21 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     function set() { want = Math.max(0, Math.min(1, getP())) * (dur - .08); if (on && !raf) raf = requestAnimationFrame(tick); }
     return { set: set, live: function (x) { on = x; if (x) set(); } };
   }
+  /* a film starts by itself while it is on the screen. A phone that is saving power refuses that and leaves the picture standing:
+     then the frame says Play, and the first touch anywhere starts every film that was refused and is still on the screen */
+  var still = [];
+  function start(v) {
+    if (!v.src) v.src = v.dataset.src;
+    if (!v._w) { v._w = true; v.addEventListener("playing", function () { v.parentNode.classList.remove("is-still"); still = still.filter(function (x) { return x !== v; }); }); }
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== "NotAllowedError" || !v.isConnected) return; v.parentNode.classList.add("is-still"); if (still.indexOf(v) < 0) still.push(v); });
+  }
+  ["touchend", "click", "keydown"].forEach(function (ev) {
+    addEventListener(ev, function () {
+      still = still.filter(function (v) { return v.isConnected; });
+      still.forEach(function (v) { var r = v.getBoundingClientRect(), pr; if (r.bottom > 0 && r.top < innerHeight && !v._held) { pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } });
+    }, true);
+  });
   function vid(it, extra) { return '<video muted loop playsinline preload="none" poster="img/loop/' + it.id + '.jpg" data-src="img/loop/' + it.id + '.mp4" aria-hidden="true"' + (extra || "") + "></video>"; }
   /* the picture a piece is known by: what flies when its page opens */
   function picOf(it) { return it.loop ? "img/loop/" + it.id + ".jpg" : it.panel ? "" : it.shots && it.shots.length ? img(it.shots[0][0], touch) : img(it.id, touch); }
@@ -657,7 +682,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   var vio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (e.isIntersecting) start(v);
       else v.pause();
     });
   }, { rootMargin: "25% 0px", threshold: .01 }) : null;
@@ -687,7 +712,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       /* from the top of the page until its frame has left the screen */
       var bx = art.querySelector(".show__box");
       scrubs.push(scrubber(v, function () { return scrollY / Math.max(1, bx.getBoundingClientRect().bottom + scrollY); }, it.scrub.main[1]));
-    } else if (v) { if (vio) vio.observe(v); else { v.src = v.dataset.src; v.play(); } }
+    } else if (v) { if (vio) vio.observe(v); else start(v); }
     pieces.appendChild(art); shows.push(art);
   });
   orbWire(pieces);
@@ -838,19 +863,23 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   /* one frame of the page: the picture, and under it its number, its name and its words */
   function fr(n, name, inner, title, text, o) {
     o = o || {};
-    var open = o.href ? '<a class="fr__box" href="' + o.href + '"' + (o.zoom ? " data-zoom" : ' target="_blank" rel="noopener"') + ' aria-label="' + (o.label || title || name) + '">' : '<div class="fr__box' + (o.cls || "") + '"' + (o.attr || "") + ">";
+    var open = o.href ? '<a class="fr__box" href="' + o.href + '"' + (o.zoom ? " data-zoom" : o.here ? " data-here" : ' target="_blank" rel="noopener"') + ' aria-label="' + (o.label || title || name) + '">' : '<div class="fr__box' + (o.cls || "") + '"' + (o.attr || "") + ">";
     var words = '<span class="mono dim">' + two(n) + "_" + name + (o.sub || "") + "</span>" + (title ? '<b class="fr__t">' + title + '</b><span class="fr__x">' + text + "</span>" : "") + (o.side || "");
     var pic = open + '<div class="scr" style="aspect-ratio:' + (o.r || 1.6) + '">' + inner + "</div>" + (o.href ? "</a>" : "</div>");
+    /* the first frame stands on a stage of its own: the picture, and its words under it */
+    if (o.lead) return '<figure class="fr fr--lead"><div class="stage__pin"><div class="fr__main">' + pic + (o.after || "") + '</div><figcaption class="fr__cap">' + words + "</figcaption></div></figure>";
     return '<figure class="fr"><figcaption class="fr__cap">' + words + '</figcaption><div class="fr__main">' + pic + (o.after || "") + "</div></figure>";
   }
   function mmss(t) { t = Math.round(t); return String(t / 60 | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }
   function build(it) {
     var h = "", n = 0, W = WALK[it.id], S = SYS[it.id];
     /* under the first frame, one large line of what the piece is */
-    function add(name, inner, title, text, o) { h += fr(++n, name, inner, title, text, o); if (n === 1 && it.line) h += '<p class="pj__lead">' + it.line + "</p>"; }
+    function add(name, inner, title, text, o) { o = o || {}; o.lead = !n; h += fr(++n, name, inner, title, text, o); if (n === 1 && it.line) h += '<p class="pj__lead">' + it.line + "</p>"; }
     if (it.loop) add(it.loopn, vid(it), it.loopt, it.loopp, { href: it.url, label: it.name + ", opens the live site" });
+    /* a picture opens large; the picture of something that can be tried (its sixth part says where) opens that, and says so */
     it.shots.forEach(function (s) {
-      add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">', s[2], s[3], { r: s[4], href: img(s[0]), zoom: true, label: s[1] + ", opens large" });
+      add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">' + (s[5] ? '<span class="fr__go mono">Walk through it →</span>' : ""), s[2], s[3],
+        s[5] ? { r: s[4], href: s[5], here: true, label: s[2] + ". Opens it, to walk through" } : { r: s[4], href: img(s[0]), zoom: true, label: s[1] + ", opens large" });
     });
     if (it.panel) add("Maya", MAYA, "One press, and the day is read aloud", "She says how many things need you, the first three and who has them, what is past its deadline, and which teams need attention");
     if (!n) add("Home", '<img src="' + img(it.id, touch) + '" alt="' + it.name + '" loading="lazy">', "The first screen", "As it opens on the live site", { href: it.url, label: it.name + ", opens the live site" });
@@ -872,7 +901,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   function wireWalk(it) {
     var W = WALK[it.id], vd = q("[data-walk-vid]"); if (!W || !vd) return;
     var bx = q("[data-walk-box]"), bar = q("[data-walk-bar]"), fill = bar.firstChild, list = q("[data-walk-ch]"), on = -1, raf = 0;
-    function go() { if (!vd.src) vd.src = vd.dataset.src; var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function go() { start(vd); }
     function tick() {
       raf = 0;
       var t = vd.currentTime || 0, d = vd.duration || W[0], k = 0;
@@ -900,6 +929,8 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       open.hidden = false; where.hidden = true; open.href = it.url;
       q("[data-s-url]").textContent = it.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
     } else { open.hidden = true; where.hidden = false; where.textContent = (it.where || "").replace(/_/g, " · "); }
+    var live = q("[data-s-live]"); live.hidden = !it.live;
+    live.innerHTML = (it.live || []).map(function (l) { return '<a href="' + l[1] + '"><b>Walk through</b><span class="dim">' + l[0] + "</span></a>"; }).join("");
     framesEl.innerHTML = build(it);
     q("[data-s-rows]").innerHTML = it.does.map(function (t) { return "<li>" + t + "</li>"; }).join("");
     q("[data-s-spec]").innerHTML = it.tech.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
@@ -912,44 +943,120 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     sIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting && sOpen && !v._held) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (e.isIntersecting && sOpen && !v._held) start(v);
         else if (!e.isIntersecting) v.pause();
       });
-    }, { root: sScroll, threshold: .35 });
+    }, { root: sScroll, threshold: .2 });
     [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { sIO.observe(v); });
     [].forEach.call(sheet.querySelectorAll(".pj__next"), function (el) { el.classList.remove("rv", "in"); });
     if (!reduced) {
-      sRv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); sRv.unobserve(e.target); } }); }, { root: sScroll, rootMargin: "0px 0px -6% 0px", threshold: .04 });
+      sRv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sRv.unobserve(e.target); ready(e.target); } }); }, { root: sScroll, rootMargin: "0px 0px -6% 0px", threshold: .04 });
       [].forEach.call(sheet.querySelectorAll(".frs > .fr:not(:first-child), .pj__sysh, .pj__lead, .pj__next"), function (el) { el.classList.add("rv"); sRv.observe(el); });
     }
   }
-  /* the column on the right stays beside the frames as they pass. If it is too long for
-     the screen it is set a size smaller, and what still does not fit comes up slowly as
-     the frames go by. Nothing else on the page is tied to the scroll */
+  /* a frame further down fades up only once its picture is ready, so none arrives as an empty box */
+  function ready(el) {
+    var im = el.querySelector && el.querySelector(".fr__box img"), went = false, go = function () { if (!went) { went = true; el.classList.add("in"); } };
+    if (!im || !im.decode) return go();
+    im.decode().then(go, go); setTimeout(go, 1200);
+  }
+  /* the pictures further down are fetched and made ready as soon as the page has landed, not when they are reached */
+  function warm() { [].forEach.call(framesEl.querySelectorAll('img[loading="lazy"]'), function (im) { im.loading = "eager"; if (im.decode) im.decode().catch(function () {}); }); }
+  /* while a page is open, the films of the column under it rest; when it closes, the ones on the screen run again */
+  function rest(on) {
+    [].forEach.call(pieces.querySelectorAll("video:not([data-scrub])"), function (v) { if (on) { if (vio) vio.unobserve(v); v.pause(); } else if (vio) vio.observe(v); });
+    if (on && vio) vio.takeRecords();
+  }
+  /* the page's motion, measured once it is on the screen. With a pointer and a wide screen
+     the first frame is held while you scroll: it waits small under the way in, then travels
+     to the left and grows into place, and its words and the column on the right come in once
+     it has arrived. The browser holds the frame on the screen, and where the frame stands in
+     it depends only on a smoothed reading of the scroll, so it glides and never shakes.
+     The column on the right stays beside the frames as they pass. If it is too long for the
+     screen it is set a size smaller, and what still does not fit comes up slowly as the
+     frames go by. On a phone the frames simply stand */
   var sMove = [];
-  function sheetFit() {
-    sMove.forEach(function (m) { m.kill(); }); sMove = [];
-    var aside = q("[data-s-aside]"), body = q(".pj__body");
+  function stage(fig, vh, body, aside) {
+    var pin = fig.querySelector(".stage__pin"), box = fig.querySelector(".fr__box"), side = fig.querySelector(".fr__cap");
+    fig.classList.add("is-staged");
+    /* it starts as wide as the column under the way in, and ends as wide as the left column,
+       or as tall as the screen allows with its words under it. Every frame after it keeps
+       that width, and the column on the right stands level with its top */
+    var CW = body.clientWidth, W0 = body.getBoundingClientRect().left + CW - q(".pj__link").getBoundingClientRect().left, W1 = framesEl.clientWidth;
+    box.style.width = side.style.width = W1 + "px";
+    var H1 = box.offsetHeight, sideH = side.offsetHeight, maxH = vh - 84 - 14 - sideH - 30;
+    if (H1 > maxH) { W1 = Math.max(320, W1 * maxH / H1); box.style.width = side.style.width = W1 + "px"; H1 = box.offsetHeight; sideH = side.offsetHeight; }
+    framesEl.style.setProperty("--fw", Math.round(W1) + "px");
+    var endTop = Math.max(84, Math.round((vh - H1 - 14 - sideH) / 2));
+    aside.style.setProperty("--aside-top", endTop + "px");
+    /* held from the first turn of the wheel where it stands when the page opens, and let go
+       once it has arrived and stood a moment */
+    var top0 = Math.round(fig.getBoundingClientRect().top - sScroll.getBoundingClientRect().top + sScroll.scrollTop);
+    var travel = Math.round(vh * .95), end = travel + Math.round(vh * .45);
+    pin.style.top = top0 + "px"; pin.style.height = Math.max(1, vh - top0) + "px";
+    fig.style.height = (end + vh - top0) + "px";
+    var s0 = W0 / W1, x0 = CW - W0, dy = endTop - top0, ease = gsap.parseEase("power2.inOut"), proxy = { p: 0 };
+    side.style.top = (dy + H1 + 14) + "px";
+    function place() {
+      var e = ease(proxy.p), a = Math.max(0, Math.min(1, (proxy.p - .7) / .3));
+      gsap.set(box, { x: x0 * (1 - e), y: dy * e, scale: s0 + (1 - s0) * e, force3D: true });
+      gsap.set([side, aside], { autoAlpha: a, y: (1 - a) * 28 });
+    }
+    sMove.push(gsap.to(proxy, { p: 1, ease: "none", onUpdate: place, scrollTrigger: { scroller: sScroll, start: 0, end: travel, scrub: .9 } }));
+    place();
+    sMove.push({ kill: function () {
+      fig.classList.remove("is-staged"); fig.style.height = pin.style.top = pin.style.height = "";
+      box.style.width = side.style.width = side.style.top = "";
+      framesEl.style.removeProperty("--fw"); aside.style.removeProperty("--aside-top");
+      gsap.set([box, side, aside], { clearProps: "transform,opacity,visibility" });
+    } });
+    return end;
+  }
+  function sheetMotion() {
+    sMove.forEach(function (m) { if (m.scrollTrigger) m.scrollTrigger.kill(); m.kill(); }); sMove = [];
+    var aside = q("[data-s-aside]"), body = q(".pj__body"), fig = framesEl.querySelector(".fr--lead");
     aside.classList.remove("is-tight"); aside.style.removeProperty("--drift");
     if (innerWidth <= 860) return;
-    var vh = sScroll.clientHeight, top = parseFloat(getComputedStyle(aside).top) || 96, room = vh - top - 28;
+    var vh = sScroll.clientHeight, held = fig && scrubOK() ? stage(fig, vh, body, aside) : 0;
+    var top = parseFloat(getComputedStyle(aside).top) || 96, room = vh - top - 28;
     if (aside.offsetHeight > room) aside.classList.add("is-tight");
     var over = Math.max(0, aside.offsetHeight - room);
     if (!over) return;
-    var y0 = aside.getBoundingClientRect().top - sScroll.getBoundingClientRect().top + sScroll.scrollTop - top;
+    var y0 = Math.max(held, aside.getBoundingClientRect().top - sScroll.getBoundingClientRect().top + sScroll.scrollTop - top);
     var y1 = Math.max(y0 + 1, body.offsetTop + body.offsetHeight - vh - 40);
     var drift = function () { aside.style.setProperty("--drift", Math.round(over * Math.max(0, Math.min(1, (sScroll.scrollTop - y0) / (y1 - y0)))) + "px"); };
     sScroll.addEventListener("scroll", drift, { passive: true }); drift();
     sMove.push({ kill: function () { sScroll.removeEventListener("scroll", drift); aside.classList.remove("is-tight"); aside.style.removeProperty("--drift"); } });
   }
   q("[data-s-next]").addEventListener("click", function () { if (!sOpen || sBusy) return; var nx = WORK[sIt.n % WORK.length]; put(nx, false); swapTo(nx); });
-  function kick() { [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { var r = v.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > 0 && !v._held) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }); }
-  function flyBox(it, r) {
-    var f = document.createElement("div"), p = picOf(it); f.className = "fly";
-    if (p) f.innerHTML = '<img src="' + p + '" alt="">';
+  function kick() { [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { var r = v.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0 && !v._held) start(v); }); }
+  /* a film started from a given moment, so the page's copy of a film runs on from where the column's stood */
+  function runAt(v, t) {
+    if (!v.src) v.src = v.dataset.src;
+    if (t != null) { if (v.readyState >= 1) v.currentTime = t; else v.addEventListener("loadedmetadata", function () { v.currentTime = t; }, { once: true }); }
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  /* the same film in the column and on the page (a film that follows the scroll is another one) */
+  function same(a, b) { return !!(a && b && !a.hasAttribute("data-scrub") && a.currentSrc && b.dataset.src && a.currentSrc.indexOf(b.dataset.src) >= 0); }
+  /* the flying copy carries the frame as it stands at that moment: the film's own picture,
+     running on from there, and under it that moment held, until the running copy has caught up */
+  function flyBox(it, r, v) {
+    var f = document.createElement("div"), p = picOf(it), c, m; f.className = "fly";
+    if (v && v.readyState >= 2 && v.videoWidth) {
+      try { c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext("2d").drawImage(v, 0, 0); f.appendChild(c); } catch (e) {}
+      if (!v.paused && v.currentSrc && !v.hasAttribute("data-scrub")) {
+        m = document.createElement("video"); m.muted = true; m.loop = true; m.setAttribute("muted", ""); m.setAttribute("playsinline", ""); m.setAttribute("aria-hidden", "true");
+        m.style.opacity = 0; m.addEventListener("playing", function () { m.style.opacity = ""; }, { once: true });
+        m.src = v.currentSrc; runAt(m, v.currentTime + .03); f.appendChild(m);
+      }
+    }
+    if (!f.firstChild && p) f.innerHTML = '<img src="' + p + '" alt="">';
     f.style.left = r.left + "px"; f.style.top = r.top + "px"; f.style.width = r.width + "px"; f.style.height = r.height + "px";
     document.body.appendChild(f); return f;
   }
+  /* a page left open while the window changes size is measured again */
+  var sRz = 0;
+  addEventListener("resize", function () { if (!sOpen || sBusy) return; clearTimeout(sRz); sRz = setTimeout(function () { if (sOpen && !sBusy) sheetMotion(); }, 180); });
   function openSheet(it, card, instant) {
     if (sBusy || sOpen) return;
     sCard = card; sBusy = true;
@@ -962,14 +1069,17 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       var went = false, land = function () {
         if (went) return; went = true;
         var r = card.getBoundingClientRect(); scrollTo(0, Math.max(0, scrollY + r.top - innerHeight * .2));
-        sheetFit(); sBusy = false; sOpen = true; kick();
+        sheetMotion(); sBusy = false; sOpen = true; kick(); warm(); rest(true);
       };
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(land, land);
       setTimeout(land, 1200);
       return;
     }
-    sheetFit();
-    var first = framesEl.querySelector(".fr__box"), lead = framesEl.querySelector(".fr"), done = function () { first.style.visibility = ""; sBusy = false; sOpen = true; q("[data-s-close]").focus({ preventScroll: true }); kick(); };
+    sheetMotion();
+    var first = framesEl.querySelector(".fr__box"), lead = framesEl.querySelector(".fr"), done = function () { first.style.visibility = ""; sBusy = false; sOpen = true; q("[data-s-close]").focus({ preventScroll: true }); kick(); warm(); rest(true); };
+    /* the page's film starts now, from where the column's had got to, so it is already running when the frame lands */
+    var hv = card.querySelector("video"), lv = first.querySelector("video");
+    if (lv) runAt(lv, same(hv, lv) ? hv.currentTime + .03 : null);
     if (!hasGsap) return done();
     var d0 = reduced ? 0 : 1;
     if (innerWidth <= 860) {
@@ -983,23 +1093,31 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
         .fromTo(sheet.querySelectorAll(".pj__aside, .pj__next"), { opacity: 0 }, { opacity: 1, duration: .5 * d0, ease: "power1.out", clearProps: "opacity" }, .8 * d0);
       return;
     }
-    var from = card.querySelector("[data-flip]").getBoundingClientRect(), to = first.getBoundingClientRect(), fly = flyBox(it, to);
+    var from = card.querySelector("[data-flip]").getBoundingClientRect(), to = first.getBoundingClientRect(), fly = flyBox(it, to, hv);
     first.style.visibility = "hidden";
     var d = reduced ? 0 : 1, text = sheet.querySelectorAll(".pj__name, .pj__meta > *, .sheet__crumb");
-    gsap.timeline({ onComplete: function () { fly.remove(); done(); } })
+    /* once it has landed the copy gives way to the page's own film, as soon as that is running */
+    var landed = function () {
+      done();
+      var gone = false, off = function () { if (gone) return; gone = true; gsap.to(fly, { opacity: 0, duration: .25 * d, ease: "power1.out", onComplete: function () { fly.remove(); } }); };
+      if (!lv || (!lv.paused && lv.readyState >= 3)) return off();
+      lv.addEventListener("playing", off, { once: true }); setTimeout(off, 700);
+    };
+    var tl = gsap.timeline({ onComplete: landed })
       .fromTo(".sheet__bg", { opacity: 0 }, { opacity: 1, duration: .3 * d, ease: "power2.out" }, 0)
       .fromTo(fly, { x: from.left - to.left, y: from.top - to.top, scaleX: from.width / to.width, scaleY: from.height / to.height, transformOrigin: "0 0" },
         { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .7 * d, ease: "expo.out" }, 0)
       .fromTo(".sheet__close", { opacity: 0 }, { opacity: 1, duration: .25 * d }, .2 * d)
-      .fromTo(text, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 * d, ease: "expo.out", stagger: .06 * d }, .15 * d)
-      .fromTo([lead.querySelector(".fr__cap"), q("[data-s-aside]")], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6 * d, ease: "expo.out", stagger: .08 * d, clearProps: "transform,opacity" }, .45 * d);
+      .fromTo(text, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 * d, ease: "expo.out", stagger: .06 * d }, .15 * d);
+    /* a staged frame brings its words and the column on the right in itself, once it has travelled */
+    if (!lead.classList.contains("is-staged")) tl.fromTo([lead.querySelector(".fr__cap"), q("[data-s-aside]")], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6 * d, ease: "expo.out", stagger: .08 * d, clearProps: "transform,opacity" }, .45 * d);
   }
   /* the next piece takes the page over in place and starts from the top */
   function swapTo(it) {
     if (!sOpen || sBusy) return;
     sBusy = true;
-    var d = reduced || !hasGsap ? 0 : 1, land = function () { sBusy = false; kick(); };
-    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetFit(); sCard = pieces.querySelector('[data-id="' + it.id + '"]') || sCard; };
+    var d = reduced || !hasGsap ? 0 : 1, land = function () { sBusy = false; kick(); warm(); };
+    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetMotion(); sCard = pieces.querySelector('[data-id="' + it.id + '"]') || sCard; };
     if (!hasGsap) { turnOver(); return land(); }
     gsap.to(".pj", { opacity: 0, y: -20, duration: .25 * d, ease: "power2.in", onComplete: function () {
       turnOver();
@@ -1009,14 +1127,17 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   function closeSheet() {
     if (!sOpen || sBusy) return;
     sBusy = true;
-    [].forEach.call(sheet.querySelectorAll("video"), function (v) { v.pause(); });
+    var first = framesEl.querySelector(".fr__box"), lv = first && first.querySelector("video"), hv = sCard.querySelector("video");
     var end = function () {
       sheet.hidden = true; document.documentElement.style.overflow = ""; document.body.classList.remove("sheet-open");
-      sMove.forEach(function (m) { m.kill(); }); sMove = [];
-      sBusy = false; sOpen = false; framesEl.innerHTML = "";
+      sMove.forEach(function (m) { if (m.scrollTrigger) m.scrollTrigger.kill(); m.kill(); }); sMove = [];
+      sBusy = false; sOpen = false; framesEl.innerHTML = ""; rest(false);
       var f = sCard.querySelector(".show__frame") || sCard; if (f.focus) f.focus({ preventScroll: true });
     };
-    if (!hasGsap) return end();
+    /* the column's film picks up from where the page's had got to */
+    if (same(hv, lv) && !lv.paused) runAt(hv, lv.currentTime + .03);
+    var hush = function () { [].forEach.call(sheet.querySelectorAll("video"), function (v) { v.pause(); }); };
+    if (!hasGsap) { hush(); return end(); }
     if (innerWidth <= 860) {
       /* and it goes back down the way it came */
       var dd = reduced ? 0 : 1;
@@ -1025,13 +1146,15 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
         .to(".sheet__bg", { yPercent: 100, duration: .45 * dd, ease: "power3.in" }, .1 * dd);
       return;
     }
-    var first = framesEl.querySelector(".fr__box"), from = first.getBoundingClientRect(), to = sCard.querySelector("[data-flip]").getBoundingClientRect(), fly = flyBox(sIt, from);
-    first.style.visibility = "hidden";
+    var from = first.getBoundingClientRect(), to = sCard.querySelector("[data-flip]").getBoundingClientRect(), fly = flyBox(sIt, from, lv);
+    first.style.visibility = "hidden"; hush();
     var d = reduced ? 0 : 1;
+    /* it lands on the column's frame and gives way to it as it settles */
     gsap.timeline({ onComplete: function () { fly.remove(); end(); } })
       .to([".pj", ".sheet__close", ".sheet__crumb"], { opacity: 0, duration: .15 * d }, 0)
       .to(fly, { x: to.left - from.left, y: to.top - from.top, scaleX: to.width / from.width, scaleY: to.height / from.height, transformOrigin: "0 0", duration: .5 * d, ease: "expo.out" }, .05 * d)
       .to(".sheet__bg", { opacity: 0, duration: .25 * d, ease: "power2.in" }, .15 * d)
+      .to(fly, { opacity: 0, duration: .15 * d, ease: "power1.in" }, .4 * d)
       .set([".pj", ".sheet__close", ".sheet__crumb"], { opacity: 1 });
   }
   q("[data-s-close]").addEventListener("click", function () { leave(); });
@@ -1256,7 +1379,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     addEventListener("pointermove", function (e) {
       mx(e.clientX); my(e.clientY);
       var t = e.target.closest && e.target.closest(".show__frame, [data-bridge], .fr__box[href], .walk__box, .zoom"), o = !!t;
-      if (o) cur.firstChild.textContent = t.classList.contains("zoom") ? "Close" : t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.hasAttribute("data-zoom") ? "Enlarge" : t.classList.contains("fr__box") ? "Open ↗" : "View";
+      if (o) cur.firstChild.textContent = t.classList.contains("zoom") ? "Close" : t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.hasAttribute("data-zoom") ? "Enlarge" : t.hasAttribute("data-here") ? "Walk it" : t.classList.contains("fr__box") ? "Open ↗" : "View";
       if (o !== over) { over = o; cur.classList.toggle("on", o); }
     }, { passive: true });
   })();
