@@ -214,14 +214,13 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 @media (hover:none){.cur{display:none}}
 
 /* ─── the page of one piece, on paper. Its name huge on the left; under it one row:
-   its number, what it is, and the way in. The first frame waits small under the
-   way in and grows to the full width as you scroll, leaning a little on the way.
-   The frames after it take the right and the left in turn, their words beside them ─── */
+   its number, what it is, and the way in. Then the frames, one under the other, the
+   first already at its full size; the ones after it fade up once as they arrive ─── */
 .sheet{position:fixed;inset:0;z-index:100;color:var(--ink);--fg:var(--ink);--grey:#6b6862;--line:rgba(5,5,5,.12)}
 .sheet[hidden]{display:none}
 .sheet__bg{position:absolute;inset:0;background:var(--paper)}
 .sheet__scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
-.sheet::after{content:"";position:absolute;left:0;right:0;top:0;height:3.5rem;z-index:2;pointer-events:none;background:linear-gradient(var(--paper) 30%,rgba(248,246,242,0))}
+.sheet::after{content:"";position:absolute;left:0;right:0;top:0;height:4.75rem;z-index:2;pointer-events:none;background:linear-gradient(var(--paper) 58%,rgba(248,246,242,0))}
 .pj{width:min(100%,1760px);margin:0 auto;padding:clamp(6rem,17vh,11rem) var(--gutter) 0}
 .pj__name{margin:0;font-size:clamp(3rem,7.4vw,8rem);font-weight:500;line-height:.92;letter-spacing:-.055em}
 .pj__meta{align-items:start;margin-top:clamp(1.6rem,4.5vh,3rem)}
@@ -238,9 +237,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 .frs{grid-column:1/8;display:flex;flex-direction:column;gap:clamp(2.6rem,7vh,4.5rem);min-width:0}
 .fr{margin:0;display:flex;flex-direction:column;gap:.85rem;width:var(--fw,100%)}
 .fr__main{order:1;min-width:0}
-.fr__cap,.stage__side{order:2;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:.4rem var(--gap);align-items:start}
-.fr__cap>.mono,.stage__side>.mono{grid-column:1;grid-row:1/span 4;padding-top:.28rem}
-.fr__cap>:not(.mono),.stage__side>:not(.mono){grid-column:2}
+.fr__cap{order:2;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:.4rem var(--gap);align-items:start}
+.fr__cap>.mono{grid-column:1;grid-row:1/span 4;padding-top:.28rem}
+.fr__cap>:not(.mono){grid-column:2}
 .fr__t{font-size:clamp(1.15rem,1.5vw,1.5rem);font-weight:500;line-height:1.08;letter-spacing:-.035em}
 .fr__x{max-width:44ch;font-size:.98rem;line-height:1.4;color:var(--grey)}
 .pj__aside{grid-column:9/-1;position:sticky;top:calc(var(--aside-top,6rem) - var(--drift,0px));display:flex;flex-direction:column;gap:clamp(1.8rem,5vh,3rem);min-width:0}
@@ -256,20 +255,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 .is-tight .tagc{margin-bottom:.6rem}
 .is-tight .cred__list dt,.is-tight .cred__list dd{font-size:clamp(.95rem,1.08vw,1.12rem)}
 .is-tight .cred__rows li{padding:.34rem 0;font-size:.86rem;line-height:1.24}
-.fr__box{display:block;background:var(--ink);padding:3.2% 3.9%;container-type:inline-size;will-change:transform}
-/* the first frame. Standing: the picture, then its words. Staged (a pointer, a wide
-   screen, motion welcome): held on the screen, the picture set where it will end and
-   moved from where it starts, its words beside it */
-.fr--lead{display:block}
-.stage__side{margin-top:.85rem}
-.is-staged{width:100%}
-.is-staged .stage__pin{position:sticky;top:0;height:100svh}
-.is-staged .fr__box{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden}
-.is-staged .stage__side{position:absolute;left:0;margin:0}
-.tour{margin-top:.5rem}
-.tour__bar{height:2px;background:rgba(5,5,5,.14)}
-.tour__bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
-.tour p{display:flex;justify-content:space-between;gap:1rem;margin:.5rem 0 0}
+.fr__box{display:block;background:var(--ink);padding:3.2% 3.9%;container-type:inline-size}
 /* a chapter of its own inside the page, such as the system behind a site */
 .pj__sysh{width:var(--fw,100%);margin-top:clamp(1rem,4vh,2.5rem);padding-top:1.4rem;border-top:1px solid var(--ink)}
 .pj__h2{margin:0;font-size:clamp(2rem,4vw,4.2rem);font-weight:500;line-height:.94;letter-spacing:-.05em}
@@ -318,8 +304,9 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   .pj__n,.pj__sum,.pj__link,.frs,.pj__aside{grid-column:1/-1;grid-row:auto}
   .pj__sum{max-width:34ch}
   .frs{gap:clamp(3rem,9vh,5rem)}
-  .fr__cap,.stage__side{display:flex;flex-direction:column;gap:.55rem}
+  .fr__cap{display:flex;flex-direction:column;gap:.55rem}
   .fr .fr__cap{order:0}
+  .pj__body{margin-top:clamp(2rem,6vh,3rem)}
   .pj__aside{position:static;margin-top:clamp(3.5rem,10vh,6rem);padding-top:1.4rem;border-top:1px solid var(--ink)}
   .cred__list,.cred__rows{padding-left:0}
 }
@@ -457,19 +444,21 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   /* ── the work, in the order it passes. shots: picture, its short name, its
      title, its sentence, and its shape when it is not 16 by 10 ── */
   var WORK = [
-    { id: "hero_damsted", sum: "The same firm as an editorial site, with a guide that takes you there", group: "Web", name: "DAMST · Editorial", cat: "New work_Editorial site", url: "https://damst-editorial.vercel.app/", loop: true,
-      cap: "Scroll, and the site scrolls with you",
-      scrub: { main: ["img/loop/hero_damsted_s.mp4", 10.3], tour: ["img/walk/hero_damsted_tour.mp4", 29] },
-      loopn: "Film", loopt: "The whole site, in one scroll", loopp: "The live site from its first screen to its last. With a pointer, it moves as you scroll",
-      line: "The same firm as an editorial site. Its guide answers from the firm's own material, moves the page to what you asked about, and takes your enquiry",
+    { id: "hero_damsted", sum: "A São Paulo brokerage as an editorial site, with a guide you ask in one line", group: "Web", name: "DAMST · Editorial", cat: "New work_Editorial site", url: "https://damst-editorial.vercel.app/", loop: true,
+      cap: "Ask, and the page goes there",
+      scrub: { main: ["img/loop/hero_damsted_s.mp4", 10.3], cap: "Scroll, and the site scrolls with you" },
+      loopn: "Film", loopt: "Ask, and the page goes there", loopp: "Recorded on the live site: one question, the page turns to Industrial, and two more lines make an enquiry. Nothing was sent",
+      line: "An editorial site for DAMST Realty, a brokerage in São Paulo that also works in Paraná, Santa Catarina and Paraguay. Its guide answers from the firm's own pages, turns the page to what you asked about and writes your enquiry for a broker",
       shots: [
-        ["damst/ed-ai-show", "Guide", "Ask, and the page goes there", "“Warehouses in Paraná”: the guide answers from the firm's material and moves the page to Industrial"],
-        ["damst/ed-ai-brief", "Enquiry", "It takes the enquiry for you", "“I want to talk to a broker”: it asks for a name and a way to reach you and fills in the form. Nothing is sent until you press"],
-        ["damst/ed-services", "Services", "Buying, selling or leasing, in any of the five markets", "Six services over one photograph, each a line you can open"],
-        ["damst/ed-markets", "Markets", "From the capital to the coast", "The five markets, one view at a time"]
+        ["damst/ed-guide", "Guide", "It answers, then shows you", "“Warehouses in Paraná”: none are listed, so it says so, turns the page to Industrial and offers a broker"],
+        ["damst/ed-enquiry", "Enquiry", "Ready to send, never sent for you", "A city, a name and a WhatsApp number become an enquiry with a reference. It leaves only when you press Send"],
+        ["damst/ed-reach", "Reach", "Four territories, one brokerage", "São Paulo, Paraná, Santa Catarina and Paraguay, on one line drawn across the page"],
+        ["damst/ed-list", "The list", "Twenty-four developments, with prices", "From the developers' own tables, from R$ 232,000. A broker confirms each one"],
+        ["damst/ed-residency", "Residency", "A property can be a way in", "Residency in Brazil from R$ 1,000,000 in property, or in Paraguay from US$ 70,000 through a company"],
+        ["damst/ed-phones", "Phone", "The same on a phone", "The first screen, the guide's answer at Industrial, and residency, at 390 pixels wide"]
       ],
-      does: ["Ask in one line, from any page", "The guide answers from the firm's own material and nothing else", "Ask about a market and the page moves there", "It takes your enquiry and fills in the form; nothing is sent until you press", "Prices go to a broker, your own case to an adviser"],
-      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["Hosting", "Vercel"]] },
+      does: ["Press / or Ask DAMST on any screen, and type one line", "It says plainly when something is not on the site, rather than guess", "It asks only for what is missing: buy or lease, where, a name, a way to reach you", "Prices go to a broker, residency cases to an adviser", "Each answer ends with the next questions worth asking"],
+      tech: [["Front end", "Vite, HTML, CSS and JavaScript"], ["Motion", "GSAP, ScrollTrigger and Lenis"], ["Guide", "An AI model behind the site's own endpoint, given only the firm's material"], ["Its actions", "Turn the page to a market, open the enquiry and fill it in"], ["Enquiry", "Sent from the visitor's own WhatsApp or email"], ["Hosting", "Vercel"]] },
     { id: "hero_damst", sum: "A real estate site told as one day, with a guide that moves the page", group: "Web", name: "DAMST · One Sun", cat: "New work_Interactive 3D", url: "https://damst-one-sun.vercel.app/", loop: true,
       cap: "A 14-storey office rises, floor by floor",
       line: "A real estate site told as one day under one sun, with a guide that answers by moving the page: it flies you there, sets the light, and raises the building you describe",
@@ -567,6 +556,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
 
   /* a walk through the live site, recorded as a film; each chapter is the moment its part comes up */
   var WALK = {
+    hero_damsted: [29.08, [[0, "The first screen"], [4.4, "Four commitments to every client"], [7.2, "The guide, set into the page"], [8.2, "São Paulo, Brazil and Paraguay"], [13, "Five markets, one at a time"], [14.3, "From the list: twenty-four developments"], [15.5, "Services, over one photograph"], [23.6, "Residency by investment"], [27.2, "Start a conversation"]]],
     hero_kash: [8.73, [[0, "The first screen"], [2.13, "The latest EP and the record crate"], [3.85, "Press and promo kit, photos ready to download"], [5.7, "One selector, two signals: KAS5H and MØRF"], [7.67, "Bookings, with every link a promoter needs"]]],
     hero_arminak: [7.87, [[0, "The first screen"], [2.28, "Shop by category: grains, oils, dairy and sugar"], [3.99, "Trade corridors and waypoints on the 3D globe"], [5.04, "Who it suits, as a checklist for buyers"], [6.14, "The quotation desk: send your supply requirements"]]],
     hero_ariana: [13.27, [[0, "The first screen"], [2.66, "Built on trust, with the numbers that back it"], [3.8, "The portfolio, live from the CRM, for sale and to rent"], [7.66, "Sell your property: book a valuation"]]],
@@ -669,7 +659,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       '<a class="show__frame" href="' + href + '" aria-label="' + it.name + ", " + it.cat.replace(/_/g, ", ") + '. Show the details"><div class="show__box" data-flip><div class="scr' + (stack ? " scr--stack" : "") + '">' +
         (it.panel && !it.loop ? MAYA : sc ? '<video muted playsinline preload="auto" poster="img/loop/' + it.id + '.jpg" data-src="' + it.scrub.main[0] + '" data-scrub aria-hidden="true"></video>' : it.loop ? vid(it) : '<img class="on" src="' + picOf(it) + '" alt="" loading="' + (i ? "lazy" : "eager") + '">') +
       "</div></div></a>" +
-      '<p class="show__cap mono dim" data-cap aria-hidden="true">' + (it.cap || (stack ? "01/" + two(it.shots.length) + "_" + it.shots[0][1] : "")) + "</p>" +
+      '<p class="show__cap mono dim" data-cap aria-hidden="true">' + ((sc && it.scrub.cap) || it.cap || (stack ? "01/" + two(it.shots.length) + "_" + it.shots[0][1] : "")) + "</p>" +
       '<a class="show__view" href="' + href + '" aria-label="' + it.name + '. Show the details"><i>→</i><span>View</span></a>';
     var frame = art.querySelector(".show__frame"), v = art.querySelector("video");
     [frame, art.querySelector(".show__view")].forEach(function (a) {
@@ -809,7 +799,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   addEventListener("resize", function () { layDeck(0); });
 
   /* ── the bridge: a small picture changes among the giant words; it opens the first piece ── */
-  var CHIP = [["damst/sun-build", "Built as you ask"], ["tools/pulse-brief", "Dashboard"], ["tools/ivr2-canvas", "Flow builder"], ["damst/ed-ai-show", "Guide"], ["tools/sputnik-clipboard", "Mac app"]];
+  var CHIP = [["damst/sun-build", "Built as you ask"], ["tools/pulse-brief", "Dashboard"], ["tools/ivr2-canvas", "Flow builder"], ["damst/ed-guide", "Guide"], ["tools/sputnik-clipboard", "Mac app"]];
   var chip = document.querySelector("[data-chip]"), chipLabel = document.querySelector("[data-chip-label]"), chipOn = 0;
   CHIP.forEach(function (c, k) { var im = document.createElement("img"); im.src = img(c[0], true); im.alt = ""; im.loading = "lazy"; if (!k) im.className = "on"; chip.appendChild(im); });
   chipLabel.textContent = CHIP[0][1];
@@ -830,28 +820,20 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
   function q(sel) { return sheet.querySelector(sel); }
   var sScroll = q(".sheet__scroll"), framesEl = q("[data-s-frames]");
   var sOpen = false, sCard = null, sBusy = false, sIt = null, sIO = null, sRv = null;
-  /* one frame of the page: the picture, and beside it its number, its name and its
-     words. The first frame leads; the ones after it take the right and the left in turn */
+  /* one frame of the page: the picture, and under it its number, its name and its words */
   function fr(n, name, inner, title, text, o) {
     o = o || {};
     var open = o.href ? '<a class="fr__box" href="' + o.href + '"' + (o.zoom ? " data-zoom" : ' target="_blank" rel="noopener"') + ' aria-label="' + (o.label || title || name) + '">' : '<div class="fr__box' + (o.cls || "") + '"' + (o.attr || "") + ">";
     var words = '<span class="mono dim">' + two(n) + "_" + name + (o.sub || "") + "</span>" + (title ? '<b class="fr__t">' + title + '</b><span class="fr__x">' + text + "</span>" : "") + (o.side || "");
     var pic = open + '<div class="scr" style="aspect-ratio:' + (o.r || 1.6) + '">' + inner + "</div>" + (o.href ? "</a>" : "</div>");
-    /* the first frame is a stage of its own: the picture, and its words under it once it has arrived */
-    if (o.lead) return '<figure class="fr fr--lead' + (o.tour ? " fr--tour" : "") + '"><div class="stage__pin">' + pic + '<figcaption class="stage__side">' + words + (o.after || "") + "</figcaption></div></figure>";
     return '<figure class="fr"><figcaption class="fr__cap">' + words + '</figcaption><div class="fr__main">' + pic + (o.after || "") + "</div></figure>";
   }
   function mmss(t) { t = Math.round(t); return String(t / 60 | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }
   function build(it) {
     var h = "", n = 0, W = WALK[it.id], S = SYS[it.id];
     /* under the first frame, one large line of what the piece is */
-    function add(name, inner, title, text, o) { o = o || {}; o.lead = !n; h += fr(++n, name, inner, title, text, o); if (n === 1 && it.line) h += '<p class="pj__lead">' + it.line + "</p>"; }
-    if (it.loop) {
-      var tour = !!it.scrub && scrubOK();
-      add(it.loopn, tour ? '<video muted playsinline preload="auto" poster="img/loop/' + it.id + '.jpg" data-src="' + it.scrub.tour[0] + '" data-scrub aria-hidden="true"></video>' : vid(it), it.loopt, it.loopp, {
-        href: it.url, label: it.name + ", opens the live site", tour: tour,
-        after: tour ? '<div class="tour"><div class="tour__bar"><i data-tour-fill></i></div><p class="mono dim"><span>Keep scrolling</span><span data-tour-t>00:00/' + mmss(it.scrub.tour[1]) + "</span></p></div>" : "" });
-    }
+    function add(name, inner, title, text, o) { h += fr(++n, name, inner, title, text, o); if (n === 1 && it.line) h += '<p class="pj__lead">' + it.line + "</p>"; }
+    if (it.loop) add(it.loopn, vid(it), it.loopt, it.loopp, { href: it.url, label: it.name + ", opens the live site" });
     it.shots.forEach(function (s) {
       add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">', s[2], s[3], { r: s[4], href: img(s[0]), zoom: true, label: s[1] + ", opens large" });
     });
@@ -909,7 +891,8 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     q("[data-s-nextn]").textContent = "Next · " + pad(next.n) + "/" + pad(WORK.length);
     q("[data-s-nextname]").textContent = next.name;
     wireWalk(it); orbWire(framesEl);
-    /* films play while they are on the screen; the closing parts come up as they arrive */
+    /* films play while they are on the screen; every frame after the first, and the closing
+       parts, fade and rise once as they arrive, and then stand still */
     if (sIO) sIO.disconnect(); if (sRv) sRv.disconnect();
     sIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -922,93 +905,27 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     [].forEach.call(sheet.querySelectorAll(".pj__next"), function (el) { el.classList.remove("rv", "in"); });
     if (!reduced) {
       sRv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); sRv.unobserve(e.target); } }); }, { root: sScroll, rootMargin: "0px 0px -6% 0px", threshold: .04 });
-      [].forEach.call(sheet.querySelectorAll(".pj__sysh, .pj__lead, .pj__next"), function (el) { el.classList.add("rv"); sRv.observe(el); });
+      [].forEach.call(sheet.querySelectorAll(".frs > .fr:not(:first-child), .pj__sysh, .pj__lead, .pj__next"), function (el) { el.classList.add("rv"); sRv.observe(el); });
     }
   }
-  /* the page's motion, made once it is on the screen so it can be measured.
-     The first frame is held on the screen while you scroll: it waits small in the last
-     column, under the way in, then travels to the left and grows as it goes, leaning a
-     little on the way; when it has arrived its words come in beside it. A film that
-     follows the scroll starts to run then, and the frame stays until it has played.
-     Where it stands on the screen depends only on a smoothed reading of the scroll, so
-     it never jerks. Every frame after it turns upright as it comes up. On a phone the
-     frames simply stand */
+  /* the column on the right stays beside the frames as they pass. If it is too long for
+     the screen it is set a size smaller, and what still does not fit comes up slowly as
+     the frames go by. Nothing else on the page is tied to the scroll */
   var sMove = [];
-  function sheetMotion() {
-    sMove.forEach(function (m) { if (m.scrollTrigger) m.scrollTrigger.kill(); m.kill(); }); sMove = [];
-    var boxes = [].slice.call(framesEl.querySelectorAll(".fr__box")), fig = framesEl.querySelector(".fr--lead");
-    if (hasGsap) boxes.forEach(function (b) { gsap.set(b, { clearProps: "transform" }); });
-    if (!animate || !fig) return;
-    if (innerWidth <= 860) {
-      /* on a phone the first frame arrives with the page; each one after it comes up from
-         below, small and leaning, and stands as it reaches the middle of the screen */
-      boxes.slice(1).forEach(function (b, k) {
-        sMove.push(gsap.fromTo(b, { rotation: k % 2 ? 2.2 : -2.2, scale: .9, y: 64, opacity: .35 }, { rotation: 0, scale: 1, y: 0, opacity: 1, ease: "none",
-          scrollTrigger: { scroller: sScroll, trigger: b.closest(".fr"), start: "top 98%", end: "top 60%", scrub: .6 } }));
-      });
-      return;
-    }
-    var pin = fig.querySelector(".stage__pin"), box = fig.querySelector(".fr__box"), side = fig.querySelector(".stage__side");
-    var body = q(".pj__body"), aside = q("[data-s-aside]");
-    fig.classList.add("is-staged");
-    var vh = sScroll.clientHeight, CW = body.clientWidth;
-    /* it starts as wide as the last column, under the way in, and ends as wide as the left
-       column, or as tall as the screen allows with its words under it. Every frame after it
-       keeps that width, and the column on the right stands level with its top */
-    var W0 = body.getBoundingClientRect().left + CW - q(".pj__link").getBoundingClientRect().left, W1 = framesEl.clientWidth;
-    box.style.width = side.style.width = W1 + "px";
-    var H1 = box.offsetHeight, sideH = side.offsetHeight, maxH = vh - 84 - 14 - sideH - 30;
-    if (H1 > maxH) { W1 = Math.max(320, W1 * maxH / H1); box.style.width = side.style.width = W1 + "px"; H1 = box.offsetHeight; sideH = side.offsetHeight; }
-    framesEl.style.setProperty("--fw", Math.round(W1) + "px");
-    var endTop = Math.max(84, Math.round((vh - H1 - 14 - sideH) / 2));
-    box.style.top = endTop + "px";
-    side.style.top = (endTop + H1 + 14) + "px";
-    /* the column on the right stands level with the frame. If it is too long for the screen
-       it is set a size smaller, and what still does not fit comes up slowly as the frames pass */
+  function sheetFit() {
+    sMove.forEach(function (m) { m.kill(); }); sMove = [];
+    var aside = q("[data-s-aside]"), body = q(".pj__body");
     aside.classList.remove("is-tight"); aside.style.removeProperty("--drift");
-    var room = vh - endTop - 28;
+    if (innerWidth <= 860) return;
+    var vh = sScroll.clientHeight, top = parseFloat(getComputedStyle(aside).top) || 96, room = vh - top - 28;
     if (aside.offsetHeight > room) aside.classList.add("is-tight");
     var over = Math.max(0, aside.offsetHeight - room);
-    aside.style.setProperty("--aside-top", endTop + "px");
-    var top0 = fig.getBoundingClientRect().top - sScroll.getBoundingClientRect().top + sScroll.scrollTop;
-    var film = fig.classList.contains("fr--tour") ? box.querySelector("video[data-scrub]") : null;
-    var travel = Math.round(vh * .95), run = Math.round(vh * (film ? 3 : .45));
-    fig.style.height = (vh + Math.max(0, travel - top0) + run) + "px";
-    var s0 = W0 / W1, x0 = CW - W0, ease = gsap.parseEase("power2.inOut"), proxy = { p: 0 };
-    function place() {
-      var p = proxy.p, e = ease(p), lean = Math.sin(Math.PI * p), a = Math.max(0, Math.min(1, (p - .7) / .3));
-      gsap.set(box, { x: x0 * (1 - e), y: top0 + (endTop - top0) * e - Math.max(0, top0 - sScroll.scrollTop) - endTop, scale: s0 + (1 - s0) * e,
-        rotationY: -7 * lean, rotationZ: -1.1 * lean, transformPerspective: 1800, transformOrigin: "0 0" });
-      gsap.set([side, aside], { autoAlpha: a, y: (1 - a) * 28 });
-    }
-    sMove.push(gsap.to(proxy, { p: 1, ease: "none", onUpdate: place, scrollTrigger: { scroller: sScroll, start: 0, end: travel, scrub: .9 } }));
-    sScroll.addEventListener("scroll", place, { passive: true });
-    place();
-    var drift = null;
-    if (over) {
-      var d0 = fig.offsetHeight - vh, d1 = Math.max(d0 + 1, body.offsetTop + body.offsetHeight - vh - 40);
-      drift = function () { aside.style.setProperty("--drift", Math.round(over * Math.max(0, Math.min(1, (sScroll.scrollTop - d0) / (d1 - d0)))) + "px"); };
-      sScroll.addEventListener("scroll", drift, { passive: true }); drift();
-    }
-    sMove.push({ kill: function () {
-      sScroll.removeEventListener("scroll", place); if (drift) sScroll.removeEventListener("scroll", drift);
-      aside.classList.remove("is-tight"); aside.style.removeProperty("--drift");
-      fig.classList.remove("is-staged"); fig.style.height = ""; box.style.width = box.style.top = ""; side.style.width = side.style.top = "";
-      framesEl.style.removeProperty("--fw"); aside.style.removeProperty("--aside-top");
-      gsap.set([box, side, aside], { clearProps: "all" });
-    } });
-    if (film) {
-      var bar = fig.querySelector("[data-tour-fill]"), clock = fig.querySelector("[data-tour-t]"), dur = sIt.scrub.tour[1];
-      var sb = scrubber(film, function () { return (sScroll.scrollTop - travel * .7) / (run + travel * .3 - vh * .15); }, dur,
-        function (t, d) { bar.style.transform = "scaleX(" + (t / d).toFixed(4) + ")"; clock.textContent = mmss(t) + "/" + mmss(d); });
-      var follow = function () { sb.set(); };
-      sScroll.addEventListener("scroll", follow, { passive: true }); sb.set();
-      sMove.push({ kill: function () { sScroll.removeEventListener("scroll", follow); sb.live(false); } });
-    }
-    boxes.slice(1).forEach(function (b, k) {
-      sMove.push(gsap.fromTo(b, { rotation: k % 2 ? -1.6 : 1.6, scale: .93, y: 60 }, { rotation: 0, scale: 1, y: 0, ease: "none",
-        scrollTrigger: { scroller: sScroll, trigger: b.closest(".fr"), start: "top 98%", end: "top 52%", scrub: .5 } }));
-    });
+    if (!over) return;
+    var y0 = aside.getBoundingClientRect().top - sScroll.getBoundingClientRect().top + sScroll.scrollTop - top;
+    var y1 = Math.max(y0 + 1, body.offsetTop + body.offsetHeight - vh - 40);
+    var drift = function () { aside.style.setProperty("--drift", Math.round(over * Math.max(0, Math.min(1, (sScroll.scrollTop - y0) / (y1 - y0)))) + "px"); };
+    sScroll.addEventListener("scroll", drift, { passive: true }); drift();
+    sMove.push({ kill: function () { sScroll.removeEventListener("scroll", drift); aside.classList.remove("is-tight"); aside.style.removeProperty("--drift"); } });
   }
   q("[data-s-next]").addEventListener("click", function () { if (!sOpen || sBusy) return; var nx = WORK[sIt.n % WORK.length]; put(nx, false); swapTo(nx); });
   function kick() { [].forEach.call(framesEl.querySelectorAll("video:not([data-scrub])"), function (v) { var r = v.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > 0 && !v._held) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }); }
@@ -1030,27 +947,25 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       var went = false, land = function () {
         if (went) return; went = true;
         var r = card.getBoundingClientRect(); scrollTo(0, Math.max(0, scrollY + r.top - innerHeight * .2));
-        sheetMotion(); sBusy = false; sOpen = true; kick();
+        sheetFit(); sBusy = false; sOpen = true; kick();
       };
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(land, land);
       setTimeout(land, 1200);
       return;
     }
-    sheetMotion();
-    var first = framesEl.querySelector(".fr__box"), done = function () { first.style.visibility = ""; sBusy = false; sOpen = true; q("[data-s-close]").focus({ preventScroll: true }); kick(); };
+    sheetFit();
+    var first = framesEl.querySelector(".fr__box"), lead = framesEl.querySelector(".fr"), done = function () { first.style.visibility = ""; sBusy = false; sOpen = true; q("[data-s-close]").focus({ preventScroll: true }); kick(); };
     if (!hasGsap) return done();
     var d0 = reduced ? 0 : 1;
     if (innerWidth <= 860) {
       /* on a phone the page comes up from the foot of the screen like a sheet of paper; its
-         name and its line rise after it, and the first frame arrives leaning and stands */
+         name and its line rise after it, then the first frame, upright from the start */
       gsap.timeline({ onComplete: done })
         .fromTo(".sheet__bg", { yPercent: 100, opacity: 1 }, { yPercent: 0, duration: .7 * d0, ease: "expo.out" }, 0)
         .fromTo([".sheet__close", ".sheet__crumb"], { opacity: 0 }, { opacity: 1, duration: .3 * d0 }, .4 * d0)
         .fromTo(sheet.querySelectorAll(".pj__name, .pj__meta > *"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .75 * d0, ease: "expo.out", stagger: .07 * d0 }, .28 * d0)
-        .fromTo(first, { y: 130, scale: .86, rotation: -4 }, { y: 0, scale: 1, rotation: 0, duration: 1.15 * d0, ease: "power3.out" }, .34 * d0)
-        .fromTo(first, { opacity: 0 }, { opacity: 1, duration: .3 * d0, ease: "power1.out" }, .34 * d0)
-        .fromTo(sheet.querySelectorAll(".stage__side"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 * d0, ease: "expo.out" }, .8 * d0)
-        .fromTo(sheet.querySelectorAll(".frs > *:not(:first-child), .pj__aside, .pj__next"), { opacity: 0 }, { opacity: 1, duration: .5 * d0, ease: "power1.out", clearProps: "opacity" }, .95 * d0);
+        .fromTo(lead, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9 * d0, ease: "expo.out", clearProps: "transform,opacity" }, .36 * d0)
+        .fromTo(sheet.querySelectorAll(".pj__aside, .pj__next"), { opacity: 0 }, { opacity: 1, duration: .5 * d0, ease: "power1.out", clearProps: "opacity" }, .8 * d0);
       return;
     }
     var from = card.querySelector("[data-flip]").getBoundingClientRect(), to = first.getBoundingClientRect(), fly = flyBox(it, to);
@@ -1061,14 +976,15 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
       .fromTo(fly, { x: from.left - to.left, y: from.top - to.top, scaleX: from.width / to.width, scaleY: from.height / to.height, transformOrigin: "0 0" },
         { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .7 * d, ease: "expo.out" }, 0)
       .fromTo(".sheet__close", { opacity: 0 }, { opacity: 1, duration: .25 * d }, .2 * d)
-      .fromTo(text, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 * d, ease: "expo.out", stagger: .06 * d }, .15 * d);
+      .fromTo(text, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7 * d, ease: "expo.out", stagger: .06 * d }, .15 * d)
+      .fromTo([lead.querySelector(".fr__cap"), q("[data-s-aside]")], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6 * d, ease: "expo.out", stagger: .08 * d, clearProps: "transform,opacity" }, .45 * d);
   }
   /* the next piece takes the page over in place and starts from the top */
   function swapTo(it) {
     if (!sOpen || sBusy) return;
     sBusy = true;
     var d = reduced || !hasGsap ? 0 : 1, land = function () { sBusy = false; kick(); };
-    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetMotion(); sCard = pieces.querySelector('[data-id="' + it.id + '"]') || sCard; };
+    var turnOver = function () { fill(it); sScroll.scrollTop = 0; sheetFit(); sCard = pieces.querySelector('[data-id="' + it.id + '"]') || sCard; };
     if (!hasGsap) { turnOver(); return land(); }
     gsap.to(".pj", { opacity: 0, y: -20, duration: .25 * d, ease: "power2.in", onComplete: function () {
       turnOver();
@@ -1081,7 +997,7 @@ body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper)
     [].forEach.call(sheet.querySelectorAll("video"), function (v) { v.pause(); });
     var end = function () {
       sheet.hidden = true; document.documentElement.style.overflow = ""; document.body.classList.remove("sheet-open");
-      sMove.forEach(function (m) { if (m.scrollTrigger) m.scrollTrigger.kill(); m.kill(); }); sMove = [];
+      sMove.forEach(function (m) { m.kill(); }); sMove = [];
       sBusy = false; sOpen = false; framesEl.innerHTML = "";
       var f = sCard.querySelector(".show__frame") || sCard; if (f.focus) f.focus({ preventScroll: true });
     };
