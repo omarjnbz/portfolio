@@ -4,24 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#080807">
+<meta name="theme-color" content="#f8f6f2">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <title>Not found — Omar</title>
 <style>
-@font-face{font-family:"Archivo";font-weight:400 900;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/martian-mono-latin.woff2) format("woff2")}
+:root{--paper:#f8f6f2;--ink:#050505;--grey:#6b6862;--snap:cubic-bezier(.5,.6,0,1);--gutter:clamp(1rem,2.4vw,2.5rem)}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#080807;color:#e8e8e3;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.25rem,5vw,4rem)}
-h1{margin:0;font-size:clamp(3rem,1.5rem + 9vw,9rem);font-weight:900;line-height:.9;letter-spacing:-.05em}
-p{margin:1.25rem 0 0;color:#8b857c;font-size:1.05rem}
-a{display:inline-block;margin-top:1.5rem;padding:.8rem 0;color:#e8e8e3;text-decoration:none;border-bottom:1px solid #2a2723;font-weight:600}
-a:hover,a:focus-visible{border-color:#8c8c73}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--gutter)}
+.lab{margin:0 0 1.2rem;font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
+h1{margin:0;font-size:clamp(3rem,1rem + 9vw,10rem);font-weight:500;line-height:.9;letter-spacing:-.055em}
+p.say{margin:1.4rem 0 1.8rem;max-width:26ch;color:var(--grey);font-size:1.05rem;font-weight:500;letter-spacing:-.015em;line-height:1.3}
+/* the site's one button */
+.b{align-self:flex-start;display:inline-flex;align-items:center;gap:.7em;padding:.42rem .6rem .4rem;background:var(--ink);color:var(--paper);font-family:"Martian Mono",ui-monospace,Menlo,monospace;font-size:.66rem;letter-spacing:.02em;line-height:1;text-transform:uppercase;text-decoration:none}
+.b i{margin-right:.6em;font-style:normal;color:#e7906f}
+.nr{position:relative;display:inline-block;vertical-align:top;perspective:14em}
+.nr__a,.nr__b{display:block;backface-visibility:hidden;transform-origin:50% 50% -.5em;transition:transform .45s var(--snap),opacity .45s var(--snap)}
+.nr__b{position:absolute;left:0;top:0;width:100%;transform:rotateX(-100deg);opacity:0}
+.b:hover .nr__a,.b:focus-visible .nr__a{transform:rotateX(100deg);opacity:0}
+.b:hover .nr__b,.b:focus-visible .nr__b{transform:none;opacity:1}
+.b:focus{outline:none}
+.b:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<h1>404</h1>
-<p>That page doesn't exist</p>
-<a href="/">Back to the sites</a>
+<p class="lab">404_Not found</p>
+<h1>Nothing here.</h1>
+<p class="say">That page does not exist, or it moved. The work is all on the front page.</p>
+<a class="b" href="/"><span class="nr"><span class="nr__a"><i>←</i>Back to the work</span><span class="nr__b" aria-hidden="true"><i>←</i>Back to the work</span></span></a>
 </main>
 </body>
 </html>

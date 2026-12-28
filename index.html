@@ -72,7 +72,14 @@ button{font:inherit;color:inherit}
 
 /* ─── header ─── */
 body.loading .hdr{opacity:0}
-.hdr{position:fixed;left:0;right:0;top:0;z-index:50;overflow-x:clip;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--gutter);font-size:.64rem;color:var(--ink);transition:opacity .6s var(--soft),color .5s var(--soft)}
+.hdr{position:fixed;left:0;right:0;top:0;z-index:50;overflow-x:clip;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--gutter) 1.5rem;font-size:.64rem;color:var(--ink);pointer-events:none;transition:opacity .6s var(--soft),color .5s var(--soft)}
+.hdr>*{pointer-events:auto}
+/* the page fades out beneath the bar, in paper or, over the dark end, in ink */
+.hdr::before,.hdr::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .5s var(--soft)}
+.hdr::before{background:linear-gradient(var(--paper) 58%,rgba(248,246,242,0))}
+.hdr::after{background:linear-gradient(var(--ink) 58%,rgba(5,5,5,0));opacity:0}
+body.dark .hdr::before{opacity:0}
+body.dark .hdr::after{opacity:1}
 body.dark .hdr{color:var(--paper)}
 html.lenis,html.lenis body{height:auto}
 .lenis-smooth{scroll-behavior:auto!important}
@@ -80,19 +87,33 @@ html.lenis,html.lenis body{height:auto}
 .hdr nav{display:flex;gap:clamp(.3rem,1vw,1rem);align-items:center}
 /* each word rolls over like the face of a die: the word turns away upward as its copy turns in from below.
    The part of the page on screen keeps its word on a soft pill */
-.hdr nav a{position:relative;padding:.25rem .45rem;transition:background-color .25s var(--snap)}
-.hdr nav a.is-on{background:rgba(5,5,5,.075)}
-body.dark .hdr nav a.is-on{background:rgba(248,246,242,.14)}
 .nr{position:relative;display:inline-block;vertical-align:top;perspective:14em}
 .nr__a,.nr__b{display:block;backface-visibility:hidden;transform-origin:50% 50% -.5em;transition:transform .45s var(--snap),opacity .45s var(--snap)}
 .nr__b{position:absolute;left:0;top:0;width:100%;transform:rotateX(-100deg);opacity:0}
 .hdr a:hover .nr__a,.hdr a:focus-visible .nr__a{transform:rotateX(100deg);opacity:0}
 .hdr a:hover .nr__b,.hdr a:focus-visible .nr__b{transform:none;opacity:1}
-.hdr .talk{background:var(--ink);color:var(--paper);padding:.25rem .45rem;transition:background .5s var(--soft),color .5s var(--soft)}
-body.dark .hdr .talk{background:var(--paper);color:var(--ink)}
+/* one button for the whole site, the bar's: mono capitals in a plain rectangle whose word rolls over on
+   hover. Solid for the main action, a light tint for what is chosen or where you are, bare for the rest,
+   paper on a dark ground. A label that is not a button has no box at all */
+.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7em;margin:0;padding:.42rem .6rem .4rem;border:0;border-radius:0;background:transparent;color:inherit;font-family:var(--f-mono);font-size:.66rem;font-weight:400;font-variant-numeric:slashed-zero;letter-spacing:.02em;line-height:1;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .3s var(--snap),color .3s var(--snap)}
+.b--solid{background:var(--ink);color:var(--paper)}
+.b--paper{background:var(--paper);color:var(--ink)}
+.b--tint,.b.is-on,.b[aria-pressed="true"]{background:rgba(5,5,5,.075)}
+body.dark .hdr .b--solid{background:var(--paper);color:var(--ink)}
+body.dark .hdr .b.is-on{background:rgba(248,246,242,.14)}
+.b--tag{cursor:default}
+
+.b i{margin-left:.6em;font-style:normal;color:var(--clay)}
+.b .n{margin-left:.6em;opacity:.5}
+.b:focus{outline:none}
+.b:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+.b:hover .nr__a,.b:focus-visible .nr__a{transform:rotateX(100deg);opacity:0}
+.b:hover .nr__b,.b:focus-visible .nr__b{transform:none;opacity:1}
+.lab{display:block;margin:0;font-family:var(--f-mono);font-size:.66rem;font-weight:400;font-variant-numeric:slashed-zero;letter-spacing:.02em;line-height:1.4;text-transform:uppercase;color:var(--grey)}
+.hdr .talk{transition:background .5s var(--soft),color .5s var(--soft)}
 .hdr .talk::after{display:none}
 /* on a phone the work passes right under the bar, so there the bar fades the page out beneath it */
-@media (max-width:760px){.hdr nav a,.hdr .talk{padding-block:.75rem}.hdr .talk{padding-inline:.6rem}.hdr{padding-bottom:1.4rem;background:linear-gradient(var(--paper) 60%,rgba(248,246,242,0))}body.dark .hdr{background:linear-gradient(var(--ink) 60%,rgba(5,5,5,0))}}
+@media (max-width:760px){.hdr nav a,.hdr .talk{padding-block:.75rem}.hdr .talk{padding-inline:.6rem}}
 @media (max-width:980px){.hdr nav a[href="#index"],.hdr nav a[href="#services"]{display:none}}
 @media (max-width:560px){.hdr nav{gap:.9rem}.hdr nav a[href="#index"]{display:none}}
 
@@ -137,9 +158,8 @@ html{-webkit-tap-highlight-color:transparent}
 .show__facts dt{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.02em;text-transform:uppercase;color:var(--grey);padding-top:.18rem}
 .show__facts dd{margin:0;font-size:.86rem;font-weight:500;letter-spacing:-.01em;line-height:1.25}
 .show__frame{grid-column:2;grid-row:1;display:block;position:relative}
-.show__view{grid-column:3;grid-row:1;display:flex;justify-content:space-between;align-items:center;padding-left:clamp(1.2rem,4.5vw,4.5rem);font-size:clamp(1.4rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.035em}
-.show__view i{font-style:normal;color:var(--clay);transition:transform .5s var(--soft)}
-.show__view:hover i{transform:translateX(5px)}
+.show__view{grid-column:3;grid-row:1;display:flex;justify-content:flex-end;gap:.7rem;align-items:center;padding-left:clamp(1.2rem,4.5vw,4.5rem);font-size:clamp(1.4rem,2.3vw,2.2rem);font-weight:500;letter-spacing:-.035em}
+.show__view:hover .wl__arrow{transform:translateX(.25em)}
 .show__cap{grid-column:2;grid-row:2;margin:.7rem 0 0;min-height:1.1rem;text-align:center}
 /* the bezel: a black screen with the picture inset, like a monitor */
 .show__box{background:var(--ink);padding:6.2% 7.4%;container-type:inline-size;transition:transform .9s var(--soft),box-shadow .9s var(--soft);will-change:transform}
@@ -196,7 +216,7 @@ html{-webkit-tap-highlight-color:transparent}
 .card__t{margin:0;font-size:clamp(1rem,1.25vw,1.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.05}
 .card__n{display:block;margin-bottom:.4rem;color:#6b6862}
 .card__d{margin:0;max-width:24ch;font-size:.82rem;line-height:1.4;color:#3d3b37}
-.card__go{display:inline-flex;align-items:center;gap:.7em;margin-top:.7rem;padding:.42rem .6rem;border:0;background:var(--ink);color:var(--paper);font-size:.6rem;cursor:pointer}
+.card__go{margin-top:.7rem}
 .card__go i{font-style:normal;color:#e7906f}
 .card svg.ic{width:22px;height:22px;flex:none}
 
@@ -206,20 +226,14 @@ html{-webkit-tap-highlight-color:transparent}
 .all__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 2rem;margin-bottom:clamp(1.8rem,5vh,3rem)}
 .all__head .label{width:100%;margin:0}
 .all__title{margin:0;font-size:var(--t-2xl);font-weight:500;line-height:.9;letter-spacing:-.055em}
-.all__tabs{display:flex;flex-wrap:wrap;gap:.4rem}
-.all__tabs button{border:1px solid rgba(5,5,5,.18);border-radius:99px;background:none;padding:.45rem .85rem .48rem;font-size:.88rem;font-weight:500;letter-spacing:-.01em;line-height:1;cursor:pointer;transition:background .35s var(--soft),color .35s var(--soft),border-color .35s var(--soft)}
-.all__tabs button:hover{border-color:var(--ink)}
-.all__tabs button sup{font-family:var(--f-mono);font-size:.56rem;margin-left:.35em;color:var(--grey);vertical-align:.4em}
-.all__tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.all__tabs button[aria-pressed="true"] sup{color:rgba(248,246,242,.6)}
-.all__tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.all__tabs{display:flex;flex-wrap:wrap;gap:.25rem;margin-right:-.6rem}
 /* ─── all work: every piece on its own line, its name large with what it is and who it was for,
    and under it a strip of its frames, numbered through the whole list. While its strip is on
    screen the line stays at the top, and the next one takes its place. Over a frame its film plays ─── */
 .wl{list-style:none;margin:0;padding:0}
 .wl__item{position:relative;padding-bottom:var(--s-5);cursor:pointer}
 .wl__item[hidden]{display:none}
-.wl__head{position:sticky;top:2.6rem;z-index:2;display:flex;align-items:flex-end;gap:var(--s-2) var(--gap);padding:1rem 0 1.1rem;background:var(--paper);border-top:1px solid var(--line)}
+.wl__head{position:relative;display:flex;align-items:flex-end;gap:var(--s-2) var(--gap);padding:1rem 0 1.1rem;background:var(--paper);border-top:1px solid var(--line)}
 .wl__n{align-self:flex-start;min-width:2.4rem;padding-top:.35rem;color:var(--grey)}
 .wl__name{position:relative;margin:0;font-size:var(--t-2xl);font-weight:500;line-height:.9;letter-spacing:-.055em;white-space:nowrap}
 .wl__name a{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em;transition:transform .55s var(--snap)}
@@ -249,7 +263,6 @@ html{-webkit-tap-highlight-color:transparent}
 .wl__strip--one img,.wl__strip--one video{object-position:50% 50%}
 .wl__f.is-play .wl__box{transform:translateY(-6px)}
 .wl__f.is-play .wl__fn{color:var(--clay)}
-.night .tagc{border-color:rgba(248,246,242,.24)}
 
 /* ─── the last chapter: the ask in big words over the whole width, small words turning between
    them, and the way in, whose arrow rebuilds itself on the other side ─── */
@@ -285,7 +298,7 @@ html{-webkit-tap-highlight-color:transparent}
 .ft__col ul{display:flex;flex-direction:column;align-items:inherit;gap:.05rem;margin:0;padding:0;list-style:none}
 /* a link: a paper pill turns up behind it, out of the line below, and the word goes to ink */
 .lk{position:relative;display:inline-block;padding:.06em .3em;margin:0 -.3em;color:var(--grey);font-size:clamp(1.05rem,.95rem + .35vw,1.3rem);font-weight:500;letter-spacing:-.02em;line-height:1.35;text-decoration:none;perspective:14em;transition:color .3s var(--snap)}
-.lk::before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:.22rem;opacity:0;transform:rotateX(-110deg);transform-origin:50% 100%;transition:transform .42s var(--snap),opacity .22s var(--snap)}
+.lk::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:0;transform:rotateX(-110deg);transform-origin:50% 100%;transition:transform .42s var(--snap),opacity .22s var(--snap)}
 .lk>span{position:relative}
 .lk:hover,.lk:focus-visible{color:var(--ink);outline:none}
 .lk:hover::before,.lk:focus-visible::before{opacity:1;transform:none}
@@ -319,14 +332,12 @@ html{-webkit-tap-highlight-color:transparent}
 .ab__in{padding:0 clamp(1.25rem,3.2vw,3.25rem) 1.2rem}
 .ab__top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0 .9rem;background:var(--paper)}
 .ab__top p{margin:0}
-.ab__close{padding:.5rem .65rem;margin:-.5rem -.65rem;border:0;background:none;color:var(--ink);cursor:pointer}
-.ab__close:hover .nr__a,.ab__close:focus-visible .nr__a{transform:rotateX(100deg);opacity:0}
-.ab__close:hover .nr__b,.ab__close:focus-visible .nr__b{transform:none;opacity:1}
+.ab__close{margin:-.42rem -.6rem;color:var(--ink)}
 .ab__title{margin:var(--s-4) 0 var(--s-6);max-width:19ch;font-size:var(--t-xl);font-weight:500;line-height:1.02;letter-spacing:-.045em}
 .ab__m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .ab__m>span{display:inline-block}
 .ab__sec{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,9.6fr);gap:var(--gap);padding-bottom:var(--s-6)}
-.ab__tag{justify-self:start;align-self:start;margin:.2rem 0 0;padding:.45rem .6rem .4rem;background:rgba(5,5,5,.06);line-height:1}
+.ab__tag{justify-self:start;align-self:start;margin:.2rem 0 0}
 .ab__body{min-width:0}
 .ab__lead{display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:var(--s-2);align-items:start}
 .ab__mk{display:block;width:2.25rem;height:2.25rem;margin-top:.15rem;color:var(--clay)}
@@ -351,9 +362,8 @@ html{-webkit-tap-highlight-color:transparent}
 .ab__links{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
 .ab__links a{color:var(--ink);font-size:var(--t-m);font-weight:500;letter-spacing:-.015em;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--snap)}
 .ab__links a:hover,.ab__links a:focus-visible{background-size:100% 1px;outline:none}
-.ab__copy{margin-top:.55rem;padding:.45rem .6rem .4rem;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .3s,color .3s}
-.ab__copy:hover{border-color:var(--ink)}
-.ab__copy.is-done{border-color:var(--clay);color:var(--clay)}
+.ab__copy{margin-top:.55rem;color:var(--ink)}
+.ab__copy.is-done{color:var(--clay)}
 .ab__clock{display:flex;flex-direction:column;align-items:center;gap:.6rem;justify-self:start;margin:0}
 .ab__clock svg{display:block;width:clamp(5rem,6.5vw,6.5rem);height:auto}
 .ab__clock .hd{transform-box:view-box;transform-origin:50px 50px}
@@ -395,7 +405,7 @@ html{-webkit-tap-highlight-color:transparent}
 
 /* the cursor: over a piece it becomes a tag that follows the pointer */
 .cur{position:fixed;left:0;top:0;z-index:120;pointer-events:none;will-change:transform}
-.cur__in{display:block;padding:.6rem .85rem;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--soft)}
+.cur__in{display:block;padding:.42rem .6rem .4rem;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--soft)}
 .cur.on .cur__in{transform:translate(-50%,-50%) scale(1)}
 body.dark:not(.sheet-open) .cur__in,body.zoomed .cur__in{background:var(--paper);color:var(--ink)}
 .cur.lt .cur__in{background:var(--paper);color:var(--ink)}
@@ -437,9 +447,13 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 .pj__result p{margin:0;max-width:30ch;font-size:clamp(1.6rem,2.6vw,2.6rem);font-weight:500;line-height:1.06;letter-spacing:-.04em}
 .pj__result blockquote{margin:1.4rem 0 0;max-width:46ch;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.42;color:var(--grey)}
 .pj__result cite{display:block;margin-top:.5rem;font-style:normal;font-weight:500;color:var(--ink)}
-.pj__link b{font-weight:500;margin-right:.6em}
-.pj__link .dim{transition:color .35s var(--soft)}
-.pj__link a:hover .dim{color:var(--ink)}
+.pj__go{display:inline-flex;align-items:center;gap:.55em;color:var(--ink);font-size:clamp(1.4rem,.9rem + 1.1vw,2rem);font-weight:500;letter-spacing:-.035em;line-height:1.05;text-decoration:none}
+.pj__go[hidden]{display:none}
+.pj__go .wl__arrow{width:.72em;height:.72em}
+.pj__go:hover .wl__arrow,.pj__go:focus-visible .wl__arrow{transform:translate(.12em,-.12em)}
+.pj__go:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.pj__host{margin-top:.55rem}
+.pj__host:empty{display:none}
 /* the page under the name: the frames in one column on the left, one under the other,
    and on the right what it is built with and what it does, which stays while they pass */
 .pj__body{align-items:start;margin-top:.8rem}
@@ -452,7 +466,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 .fr__t{font-size:clamp(1.15rem,1.5vw,1.5rem);font-weight:500;line-height:1.08;letter-spacing:-.035em}
 .fr__x{max-width:44ch;font-size:.98rem;line-height:1.4;color:var(--grey)}
 .pj__aside{grid-column:9/-1;position:sticky;top:calc(var(--aside-top,6rem) - var(--drift,0px));display:flex;flex-direction:column;gap:clamp(1.8rem,5vh,3rem);min-width:0}
-.tagc{display:inline-block;margin:0 0 .9rem;padding:.24rem .5rem .28rem;border:1px solid rgba(5,5,5,.16);border-radius:5px;font-size:.84rem;font-weight:500;letter-spacing:-.01em;line-height:1}
+.tagc{margin:0 0 .9rem}
 .cred__list,.cred__rows{margin:0;padding:0 0 0 .95rem;list-style:none}
 .cred__list{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.3rem var(--gap)}
 .cred__list dt,.cred__list dd{margin:0;font-size:clamp(1.02rem,1.32vw,1.42rem);font-weight:500;line-height:1.16;letter-spacing:-.032em}
@@ -493,16 +507,14 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 .pj__next{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(.8rem,2vw,2rem);margin-top:clamp(4rem,12vh,8rem);padding:1.4rem 0 clamp(5rem,14vh,9rem);border:0;border-top:1px solid var(--ink);background:none;width:100%;text-align:left;cursor:pointer}
 .pj__next .pj__k{flex:0 0 100%}
 .pj__nextname,.pj__next i{font-size:var(--t-3xl);font-weight:500;line-height:.92;letter-spacing:-.055em}
-.pj__next i{font-style:normal;color:var(--clay);transition:transform .6s var(--soft)}
+.pj__next i{display:inline-block;align-self:center;width:.62em;height:.62em;font-style:normal;color:var(--clay);transition:transform .6s var(--soft)}
+.pj__next i svg{display:block;width:100%;height:100%}
+.pj__next i rect{fill:currentColor}
 .pj__next:hover i{transform:translateX(.12em)}
 /* where you are, kept at the top: Work, which takes you back, and the piece you are in */
-.sheet__crumb{position:absolute;left:var(--gutter);top:.75rem;z-index:3;display:flex;align-items:center;gap:.45rem;margin:0;font-size:.8rem;font-weight:500;letter-spacing:-.005em}
-.sheet__crumb button{border:0;background:none;padding:.3rem 0;color:var(--grey);cursor:pointer;transition:color .35s var(--soft)}
-.sheet__crumb button:hover{color:var(--ink)}
-.sheet__crumb b{font-weight:500;padding:.3rem .5rem;background:#e9e6df}
-.sheet__close{position:fixed;top:.75rem;right:var(--gutter);z-index:3;text-transform:uppercase;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;color:var(--paper);background:var(--ink);border:0;padding:.55rem .8rem;cursor:pointer}
-.sheet__close:hover{opacity:.8}
-.sheet__close:focus:not(:focus-visible){outline:none}
+.sheet__crumb{position:absolute;left:calc(var(--gutter) - .6rem);top:.75rem;z-index:3;display:flex;align-items:center;gap:.25rem;margin:0}
+.sheet__crumb b{max-width:60vw;overflow:hidden;text-overflow:ellipsis}
+.sheet__close{position:fixed;top:.75rem;right:var(--gutter);z-index:3}
 /* a picture opened large, over the page it belongs to */
 .zoom{position:fixed;inset:0;z-index:6;background:rgba(5,5,5,.94);cursor:zoom-out}
 .zoom[hidden]{display:none}
@@ -510,19 +522,17 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 .zoom__pan img{display:block;flex:none;max-width:none;margin:auto;background:var(--frame);will-change:transform}
 .zoom__cap{position:absolute;left:var(--gutter);right:var(--gutter);bottom:.95rem;margin:0;color:rgba(248,246,242,.6);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zoom__cap b{font-weight:400;color:var(--paper)}
-.zoom__close{position:absolute;top:.75rem;right:var(--gutter);text-transform:uppercase;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.02em;color:var(--ink);background:var(--paper);border:0;padding:.55rem .8rem;cursor:pointer}
-.zoom__close:hover{opacity:.8}
+.zoom__close{position:absolute;top:.75rem;right:var(--gutter)}
 .fr__box[data-zoom]{cursor:zoom-in}
 /* a frame that opens something to use, and not a larger picture, says so on the picture */
-.fr__go{position:absolute;left:0;bottom:0;z-index:1;padding:.5rem .7rem;background:var(--paper);color:var(--ink);font-size:.62rem;line-height:1.2}
+.fr__go{position:absolute;left:0;bottom:0;z-index:1}
 /* a film the phone would not start by itself, because it is saving power: the frame says so, and the first touch starts it */
 .scr.is-still::after{content:"Play";position:absolute;left:0;bottom:0;z-index:1;padding:.5rem .7rem;background:var(--paper);color:var(--ink);font-family:var(--f-mono);font-size:.62rem;letter-spacing:.02em;line-height:1.2;text-transform:uppercase;pointer-events:none}
 /* the ways in to a piece that can be tried, one under the other where the address of a live site would stand */
-.pj__live{display:block;margin-bottom:.7rem}
+.pj__live{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;margin-bottom:.8rem}
 .pj__live[hidden]{display:none}
-.pj__live a{display:block;padding:.1rem 0}
 /* on a phone they stand in a line, so the film under them is still on the first screen: the words once, then each name with its arrow */
-@media (max-width:860px){.pj__live{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.1rem 0 .35rem}.pj__live a{padding:.5rem 0}.pj__live b{color:var(--grey)}.pj__live a+a b{display:none}.pj__live .dim{color:var(--ink)}.pj__live .dim::after{content:" →"}}
+@media (max-width:860px){.pj__live{margin:.1rem 0 .5rem}}
 .fly{position:fixed;z-index:101;background:var(--ink);padding:0;pointer-events:none;will-change:transform;overflow:hidden}
 .fly img,.fly canvas,.fly video{position:absolute;left:3.9%;top:5.1%;width:92.2%;height:89.8%;object-fit:cover;object-position:top}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -581,11 +591,11 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 <header class="hdr mono">
   <a href="#top"><b class="hdr__me">Omar</b><span data-clock>--:--</span></a>
   <nav>
-    <a href="#work">Work</a>
-    <a href="#index">Index</a>
-    <a href="#services">Services</a>
-    <a href="/about" data-about-open>About</a>
-    <a class="talk" href="/about" data-about-open="contact">Get in touch</a>
+    <a class="b" href="#work">Work</a>
+    <a class="b" href="#index">Index</a>
+    <a class="b" href="#services">Services</a>
+    <a class="b" href="/about" data-about-open>About</a>
+    <a class="talk b b--solid" href="/about" data-about-open="contact">Get in touch</a>
   </nav>
 </header>
 
@@ -669,18 +679,18 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   <div class="ab__panel" data-ab-panel>
     <div class="ab__scroll" data-ab-scroll>
       <div class="ab__in">
-        <div class="ab__top"><p class="mono dim">About_Omar</p><button class="ab__close mono" type="button" data-ab-close><span class="nr"><span class="nr__a">Close</span><span class="nr__b" aria-hidden="true">Close</span></span></button></div>
+        <div class="ab__top"><p class="mono dim">About_Omar</p><button class="ab__close b" type="button" data-ab-close><span class="nr"><span class="nr__a">Close</span><span class="nr__b" aria-hidden="true">Close</span></span></button></div>
         <h2 class="ab__title" id="abTitle" data-ab-title>I’m Omar. I design it, I build it, and I make things happen.</h2>
 
         <section class="ab__sec" data-ab-sec="about">
-          <p class="ab__tag mono">About</p>
+          <p class="ab__tag lab">01_About</p>
           <div class="ab__body">
             <div class="ab__lead"><span class="ab__mk" data-mk aria-hidden="true"></span><p class="ab__say">I work across code, image, video and voice. No fixed playbook, no creative limits: just ideas and the obsession to build something different.</p></div>
           </div>
         </section>
 
         <section class="ab__sec" data-ab-sec="work">
-          <p class="ab__tag mono">Ways to work</p>
+          <p class="ab__tag lab">02_Ways to work</p>
           <div class="ab__body">
             <p class="ab__p">Every project includes design, interaction, 3D, development, automation, AI and the system behind it.</p>
             <div class="ab__row"><p class="ab__rt">A website</p><p class="ab__rd">For a brand, a launch or a business that sells. Designed one screen at a time and built in code, with the system behind it.</p><div class="ab__smp" data-sample="hero_damsted"></div></div>
@@ -690,17 +700,17 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
         </section>
 
         <section class="ab__sec" data-ab-sec="contact">
-          <p class="ab__tag mono">Contact</p>
+          <p class="ab__tag lab">03_Contact</p>
           <div class="ab__body">
             <p class="ab__p">The quickest way to reach me is email. I’m also on Instagram and LinkedIn.</p>
-            <div class="ab__row"><p class="ab__rt">Email</p><div class="ab__links"><a href="mailto:Omarjnbz@gmail.com">Omarjnbz@gmail.com</a><button class="ab__copy mono" type="button" data-copy="Omarjnbz@gmail.com"><span>Copy email</span></button></div></div>
+            <div class="ab__row"><p class="ab__rt">Email</p><div class="ab__links"><a href="mailto:Omarjnbz@gmail.com">Omarjnbz@gmail.com</a><button class="ab__copy b b--tint" type="button" data-copy="Omarjnbz@gmail.com"><span data-lab>Copy email</span></button></div></div>
             <div class="ab__row"><p class="ab__rt">Elsewhere</p><div class="ab__links"><a href="https://www.instagram.com/omarjnbz/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/omarjnbz" target="_blank" rel="noopener">LinkedIn</a></div>
               <figure class="ab__clock" data-ab-clock><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#050505"/><g data-ab-ticks fill="#f8f6f2"></g><rect class="hd" data-h x="47.5" y="27" width="5" height="25" fill="#f8f6f2"/><rect class="hd" data-m x="48.5" y="13" width="3" height="39" fill="#f8f6f2"/><g class="hd" data-s fill="#b8573a"><rect x="49.25" y="9" width="1.5" height="51"/></g><rect x="46.5" y="46.5" width="7" height="7" fill="#b8573a"/></svg><figcaption class="mono dim">Dubai_<span data-clock>--:--</span></figcaption></figure></div>
           </div>
         </section>
 
         <section class="ab__sec" data-ab-sec="answers">
-          <p class="ab__tag mono">Answers</p>
+          <p class="ab__tag lab">04_Answers</p>
           <div class="ab__body">
             <ol class="ab__faq">
               <li class="ab__q"><button class="ab__qb" type="button" aria-expanded="false" aria-controls="abA1"><span class="ab__qn mono">01</span><span class="ab__qt">Do you design and build, or only one of them?</span><span class="ab__qo mono">Open</span></button><div class="ab__ans" id="abA1" hidden><p>Both, end to end. Everything on this page was designed and built by me, from the first screen to the running product.</p></div></li>
@@ -723,25 +733,25 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
       <h3 class="pj__name" id="sheetName" data-s-name></h3>
       <div class="pj__meta g12">
         <p class="pj__n dim" data-s-n></p>
-        <p class="pj__link"><a data-s-open target="_blank" rel="noopener"><b data-s-openl>View the live project ↗</b><span class="dim" data-s-url></span></a><span class="pj__live" data-s-live hidden></span><span class="dim" data-s-where hidden></span></p>
+        <p class="pj__link"><a class="pj__go" data-s-open target="_blank" rel="noopener"><span>View the live project</span><span class="wl__arrow" data-px-up></span></a><span class="pj__host lab" data-s-url></span><span class="pj__live" data-s-live hidden></span><span class="dim" data-s-where hidden></span></p>
         <div class="pj__intro"><p class="pj__sum" data-s-sum></p><dl class="pj__facts" data-s-facts hidden></dl></div>
       </div>
       <div class="pj__body g12">
         <div class="frs" data-s-frames></div>
         <aside class="pj__aside" data-s-aside aria-label="Details">
-          <div><p class="tagc">Built with</p><dl class="cred__list" data-s-spec></dl></div>
-          <div><p class="tagc">What it does</p><ul class="cred__rows" data-s-rows></ul></div>
+          <div><p class="tagc lab">Built with</p><dl class="cred__list" data-s-spec></dl></div>
+          <div><p class="tagc lab">What it does</p><ul class="cred__rows" data-s-rows></ul></div>
         </aside>
       </div>
-      <button type="button" class="pj__next" data-s-next><span class="pj__k" data-s-nextn></span><span class="pj__nextname" data-s-nextname></span><i>→</i></button>
+      <button type="button" class="pj__next" data-s-next><span class="pj__k" data-s-nextn></span><span class="pj__nextname" data-s-nextname></span><i data-px-right></i></button>
     </article>
   </div>
-  <p class="sheet__crumb"><button type="button" data-s-back>Work</button><b data-s-crumb></b></p>
-  <button class="sheet__close" type="button" data-s-close>Close_Esc</button>
+  <p class="sheet__crumb"><button type="button" class="b" data-s-back>Work</button><b class="b b--tint b--tag" data-s-crumb></b></p>
+  <button class="sheet__close b b--solid" type="button" data-s-close>Close_Esc</button>
   <div class="zoom" data-zoom-view data-lenis-prevent hidden role="dialog" aria-modal="true" aria-label="The picture, large">
     <div class="zoom__pan" data-zoom-pan><img data-zoom-img alt=""></div>
     <p class="zoom__cap mono" data-zoom-cap></p>
-    <button class="zoom__close" type="button" data-zoom-close>Close_Esc</button>
+    <button class="zoom__close b b--paper" type="button" data-zoom-close>Close_Esc</button>
   </div>
 </div>
 
@@ -750,6 +760,14 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
 <script src="vendor/lenis.min.js"></script>
 <script>
 (function () {
+  /* the arrows of the mark, drawn in its pixels */
+  var ARROW = ["..XXXXX", ".....XX", "....X.X", "...X..X", "..X....", ".X.....", "X......"];
+  var RIGHT = ["...X...", "....X..", ".....X.", "XXXXXXX", ".....X.", "....X..", "...X..."];
+  /* a button's word, twice: one turns away as the other turns in */
+  function roll(el) {
+    if (el.querySelector(".nr")) return;
+    var h = el.innerHTML; el.innerHTML = '<span class="nr"><span class="nr__a">' + h + '</span><span class="nr__b" aria-hidden="true">' + h + "</span></span>";
+  }
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var touch = matchMedia("(hover:none)").matches;
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
@@ -1020,7 +1038,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
         (it.panel && !it.loop ? MAYA : sc ? '<video muted playsinline preload="auto" poster="img/loop/' + it.id + '.jpg" data-src="' + it.scrub.main[0] + '" data-scrub aria-hidden="true"></video>' : it.loop ? vid(it) : '<img class="on" src="' + picOf(it) + '" alt="" loading="' + (first ? "eager" : "lazy") + '">') +
       "</div></div></a>" +
       '<p class="show__cap mono dim" data-cap aria-hidden="true">' + ((sc && it.scrub.cap) || it.cap || (stack ? "01/" + two(it.shots.length) + "_" + it.shots[0][1] : "")) + "</p>" +
-      '<a class="show__view" href="' + href + '" aria-label="' + it.name + '. Show the details"><i>→</i><span>View</span></a>';
+      '<a class="show__view" href="' + href + '" aria-label="' + it.name + '. Show the details"><span>View</span><span class="wl__arrow">' + pxSvg(ARROW) + "</span></a>";
     var frame = art.querySelector(".show__frame"), v = art.querySelector("video");
     [frame, art.querySelector(".show__view")].forEach(function (a) {
       a.addEventListener("click", function (e) {
@@ -1070,11 +1088,10 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
      live site for a piece with no page ── */
   var allEl = document.querySelector("[data-all]"), tabsEl = document.querySelector("[data-tabs]");
   var ROWS = WORK.concat(MORE.map(function (m) { return Object.assign({ ext: true, loop: true, shots: [] }, m); }));
-  /* the arrow of the mark, drawn in its pixels */
-  var ARROW = ["..XXXXX", ".....XX", "....X.X", "...X..X", "..X....", ".X.....", "X......"];
   function pxSvg(rows) { var r = ""; rows.forEach(function (row, y) { for (var x = 0; x < 7; x++) if (row[x] === "X") r += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>'; }); return '<svg viewBox="0 0 7 7" aria-hidden="true">' + r + "</svg>"; }
   /* a piece's frames: its film, its walk-through, its stills, then what else there is of it */
-  var EXTRA = { hero_kash: ["kash_hero", "kash_deck", "kash_book", "kash_press"], hero_arminak: ["ac_brand", "ac_cms_list", "ac_cms_edit", "ac_handover"] };
+  var EXTRA = { hero_kash: ["kash_hero", "kash_deck", "kash_book", "kash_press"], hero_arminak: ["ac_brand", "ac_cms_list", "ac_cms_edit", "ac_handover"],
+    hero_eam: ["eam_plan", "eam_visa", "eam_move"], hero_unheard: ["unheard_exp", "unheard_lineup", "unheard_passes"] };
   var HOMEPIC = { hero_kash: 1, hero_ariana: 1, hero_nurelite: 1, hero_eam: 1, hero_arminak: 1, hero_unheard: 1 };
   /* a walk-through opens on the same screen as the film beside it, so its frame shows a still
      from further in, and its film starts from there; some pieces get a second and third still */
@@ -1082,12 +1099,12 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   var STILLS = { hero_ariana: ["b", "c"], hero_nurelite: ["b", "c"] };
   function mediaOf(it) {
     var m = [];
+    if (HOMEPIC[it.id] && !it.loop) m.push({ p: "img/" + it.id + ".jpg" });
     if (it.loop) m.push({ v: "img/loop/" + it.id + ".mp4", p: "img/loop/" + it.id + ".jpg" });
     if (WALK[it.id]) m.push(STILL[it.id] != null ? { v: "img/walk/" + it.id + ".mp4", p: "img/walk/" + it.id + "-a.jpg", t: STILL[it.id] } : { v: "img/walk/" + it.id + ".mp4", p: "img/walk/" + it.id + ".jpg" });
     (STILLS[it.id] || []).forEach(function (k) { m.push({ p: "img/walk/" + it.id + "-" + k + ".jpg" }); });
     (it.shots || []).forEach(function (sh) { m.push({ p: img(sh[0], true) }); });
     (EXTRA[it.id] || []).forEach(function (n) { m.push({ p: "img/sm/" + n + ".jpg" }); });
-    if (HOMEPIC[it.id] && !it.loop) m.push({ p: "img/" + it.id + ".jpg" });
     return m.slice(0, 6);
   }
   allEl.innerHTML = ROWS.map(function (it, k) {
@@ -1108,7 +1125,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   var KINDS = [["all", "All"], ["web", "Websites"], ["tools", "Tools and apps"], ["concept", "Concepts"]];
   tabsEl.innerHTML = KINDS.map(function (k, j) {
     var n = ROWS.filter(function (r) { return k[0] === "all" || r.kind === k[0]; }).length;
-    return '<button type="button" data-k="' + k[0] + '" aria-pressed="' + (j ? "false" : "true") + '">' + k[1] + "<sup>" + two(n) + "</sup></button>";
+    return '<button type="button" class="b" data-k="' + k[0] + '" aria-pressed="' + (j ? "false" : "true") + '">' + k[1] + '<span class="n">' + two(n) + "</span></button>";
   }).join("");
   tabsEl.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("button"); if (!b) return;
@@ -1211,7 +1228,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   SVC.forEach(function (v, k) {
     var c = document.createElement("div"); c.className = "card"; c.setAttribute("aria-hidden", k ? "true" : "false");
     c.innerHTML = '<div class="card__f" data-flip><div class="card__top"><p class="card__t"><span class="card__n mono">0' + (k + 1) + "</span>" + v[0] + "</p>" + icon(v[2], "#b8573a") + "</div>" +
-      '<div class="card__m"><p class="card__d">' + v[1] + "</p>" + (v[3] ? '<button type="button" class="card__go mono" data-go="' + v[3][0] + '">' + v[3][1] + "<i>→</i></button>" : "") + "</div>" +
+      '<div class="card__m"><p class="card__d">' + v[1] + "</p>" + (v[3] ? '<button type="button" class="card__go b b--solid" data-go="' + v[3][0] + '">' + v[3][1] + "<i>→</i></button>" : "") + "</div>" +
       '<div class="card__bot"><p class="card__t">' + v[0] + "</p>" + icon(v[2], "#b8573a") + "</div></div>" +
       '<div class="card__b">' + ORN + "</div>";
     c.addEventListener("click", function (e) {
@@ -1278,7 +1295,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
     if (it.loop) add(it.loopn, vid(it), it.loopt, it.loopp, { href: it.url, label: it.name + ", opens the live site" });
     /* a picture opens large; the picture of something that can be tried (its sixth part says where) opens that, and says so */
     it.shots.forEach(function (s) {
-      add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">' + (s[5] ? '<span class="fr__go mono">Walk through it →</span>' : ""), s[2], s[3],
+      add(s[1], '<img src="' + img(s[0], touch) + '" alt="' + it.name + ": " + s[2] + '" loading="lazy">' + (s[5] ? '<span class="fr__go b b--paper">Walk through it<i>→</i></span>' : ""), s[2], s[3],
         s[5] ? { r: s[4], href: s[5], here: true, label: s[2] + ". Opens it, to walk through" } : { r: s[4], href: img(s[0]), zoom: true, label: s[1] + ", opens large" });
     });
     if (it.panel) add("Maya", MAYA, "One press, and the day is read aloud", "She says how many things need you, the first three and who has them, what is past its deadline, and which teams need attention");
@@ -1333,11 +1350,10 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
       var host = it.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
       open.hidden = false; where.hidden = true; open.href = it.url;
       open.setAttribute("aria-label", "View the live project, " + it.name + ", in a new tab");
-      q("[data-s-openl]").textContent = "View the live project ↗";
       q("[data-s-url]").textContent = /\.vercel\.app$/.test(host) ? "" : host;
-    } else { open.hidden = true; where.hidden = false; where.textContent = (it.where || "").replace(/_/g, " · "); }
+    } else { open.hidden = true; q("[data-s-url]").textContent = ""; where.hidden = false; where.textContent = (it.where || "").replace(/_/g, " · "); }
     var live = q("[data-s-live]"); live.hidden = !it.live;
-    live.innerHTML = (it.live || []).map(function (l) { return '<a href="' + l[1] + '"><b>Walk through</b><span class="dim">' + l[0] + "</span></a>"; }).join("");
+    live.innerHTML = (it.live || []).map(function (l) { return '<a class="pj__go" href="' + l[1] + '"><span>Walk through ' + l[0] + '</span><span class="wl__arrow">' + pxSvg(ARROW) + "</span></a>"; }).join("");
     framesEl.innerHTML = build(it);
     q("[data-s-rows]").innerHTML = it.does.map(function (t) { return "<li>" + t + "</li>"; }).join("");
     q("[data-s-spec]").innerHTML = it.tech.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
@@ -1705,9 +1721,14 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
   }
 
   /* ── the bar: each word rolls over when the pointer comes, and the part of the page on screen keeps its word on a pill ── */
-  [].forEach.call(document.querySelectorAll(".hdr nav a"), function (a) {
-    var t = a.textContent; a.innerHTML = '<span class="nr"><span class="nr__a">' + t + '</span><span class="nr__b" aria-hidden="true">' + t + "</span></span>";
+  [].forEach.call(document.querySelectorAll("[data-px-up]"), function (i) { i.innerHTML = pxSvg(ARROW); });
+  document.addEventListener("pointerover", function (e) {
+    var a = e.target.closest && e.target.closest(".pj__go");
+    if (!a || (e.relatedTarget && a.contains(e.relatedTarget)) || !window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(a.querySelectorAll(".wl__arrow rect"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .35, ease: "power3.out", stagger: { each: .022, from: "random" }, overwrite: true });
   });
+  [].forEach.call(document.querySelectorAll(".b:not(.b--tag)"), roll);
+  [].forEach.call(document.querySelectorAll("[data-px-right]"), function (i) { i.innerHTML = pxSvg(RIGHT); });
   [["#work", "#work"], ["#index", "#index"], ["#services", "#services"]].forEach(function (m) {
     var sec = document.querySelector(m[0]), link = document.querySelector('.hdr nav a[href="' + m[1] + '"]');
     if (!sec || !link) return;
@@ -1805,7 +1826,7 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
       mx(e.clientX); my(e.clientY);
       var t = e.target.closest && e.target.closest(".show__frame, .fr__box[href], .walk__box, .zoom, .ab__veil, .ft__next, .ab__th"), o = !!t;
       cur.classList.toggle("lt", !!t && t.classList.contains("ab__veil")); cur.classList.toggle("dk", !!t && t.classList.contains("ab__th"));
-      if (o) cur.firstChild.textContent = t.classList.contains("ab__veil") ? "Close" : t.classList.contains("ft__next") ? "Next" : t.classList.contains("ab__th") ? "Open" : t.classList.contains("zoom") ? "Close" : t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.hasAttribute("data-zoom") ? "Enlarge" : t.hasAttribute("data-here") ? "Walk it" : t.classList.contains("fr__box") ? "Open ↗" : "View";
+      if (o) cur.firstChild.textContent = t.classList.contains("ab__veil") ? "Close" : t.classList.contains("ft__next") ? "Next" : t.classList.contains("ab__th") ? "Open" : t.classList.contains("zoom") ? "Close" : t.classList.contains("walk__box") ? (t.querySelector("video").paused ? "Play" : "Pause") : t.hasAttribute("data-zoom") ? "Enlarge" : t.hasAttribute("data-here") ? "Walk it" : t.classList.contains("fr__box") ? "Open →" : "View";
       if (o !== over) { over = o; cur.classList.toggle("on", o); }
     }, { passive: true });
   })();
@@ -1855,7 +1876,6 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
      takes itself apart pixel by pixel and builds itself again on the far side of the word ── */
   (function () {
     var lc = document.querySelector("[data-lc]"); if (!lc) return;
-    var RIGHT = ["...X...", "....X..", ".....X.", "XXXXXXX", ".....X.", "....X..", "...X..."];
     var go = lc.querySelector(".lc__go"), run = lc.querySelector(".lc__run"), aL = lc.querySelector(".lc__a--l"), aR = lc.querySelector(".lc__a--r");
     aL.innerHTML = pxSvg(RIGHT); aR.innerHTML = pxSvg(RIGHT);
     if (!animate) { go.classList.add("no-px"); return; }
@@ -1971,10 +1991,10 @@ html body .cur.dk .cur__in{background:var(--ink);color:var(--paper)}
     });
     /* the email copies itself, and says so */
     [].forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
-      var lab = b.querySelector("span"), t0 = lab.textContent, tm;
+      var labs = b.querySelectorAll("[data-lab]"), t0 = labs[0].textContent, tm, say = function (t) { [].forEach.call(labs, function (l) { l.textContent = t; }); };
       b.addEventListener("click", function () {
         var v = b.dataset.copy;
-        function done() { lab.textContent = "Copied"; b.classList.add("is-done"); clearTimeout(tm); tm = setTimeout(function () { lab.textContent = t0; b.classList.remove("is-done"); }, 1800); }
+        function done() { say("Copied"); b.classList.add("is-done"); clearTimeout(tm); tm = setTimeout(function () { say(t0); b.classList.remove("is-done"); }, 1800); }
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { location.href = "mailto:" + v; });
         else location.href = "mailto:" + v;
       });
